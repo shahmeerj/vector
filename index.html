@@ -300,6 +300,11 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
 .done{margin-top:72px;max-width:44ch}
 .done b{display:block;font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.035em}
 .done p{color:var(--ash)}
+.booking{margin-top:32px;height:700px;border-radius:20px;overflow:hidden;background:#fff}
+.booking[hidden]{display:none}
+.bk-fb{margin:0;padding:28px;color:#0A0A0F}
+.bk-fb a{text-decoration:underline}
+@media (max-width:860px){.booking{height:1000px}}
 @media (max-width:860px){.form{grid-template-columns:1fr}}
 
 .foot{border-top:1px solid var(--line);padding-block:56px 40px}
@@ -1142,15 +1147,16 @@ main > #pov{border-top:0;padding-top:clamp(40px,4vw,64px)}
 <section class="sec cta" id="call">
   <div class="wrap">
     <h2 data-rv>Let's look at your pipeline.</h2>
-    <p class="sub" data-rv>Tell us where you are. We reply within two business days, and if we're not the right fit, we'll say so.</p>
+    <p class="sub" data-rv>Tell us where you are, then pick a time for a call. If we're not the right fit, we'll say so.</p>
     <form class="form" id="form" novalidate data-rv>
       <div class="f"><label for="a-name">Name</label><input id="a-name" autocomplete="name" placeholder="Jordan Lee"><span class="err"></span></div>
       <div class="f"><label for="a-email">Work email</label><input id="a-email" type="email" autocomplete="email" placeholder="jordan@company.com"><span class="err"></span></div>
       <div class="f"><label for="a-site">Company website</label><input id="a-site" autocomplete="url" placeholder="company.com"><span class="err"></span></div>
       <div class="f hp" aria-hidden="true"><label for="a-phone">Phone</label><input id="a-phone" name="company_phone" tabindex="-1" autocomplete="off"></div>
-      <div class="form-foot"><button class="btn btn-blue" type="submit" id="formBtn"><span class="fb-t">Request a call</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><p id="formNote">20 minutes. No deck, no pitch.</p></div>
+      <div class="form-foot"><button class="btn btn-blue" type="submit" id="formBtn"><span class="fb-t">Request a call</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><p id="formNote">30 minutes. No deck, no pitch.</p></div>
     </form>
-    <div class="done" id="done" hidden><b>Thanks, <span id="dn"></span>.</b><p>We'll look at your site before we reply, within two business days. If we're not the right fit, we'll say so.</p></div>
+    <div class="done" id="done" hidden><b>Thanks, <span id="dn"></span>. Pick a time below.</b><p>We'll look at your site before the call.</p></div>
+    <div class="booking" id="booking" hidden></div>
   </div>
 </section>
 </main>
@@ -1169,6 +1175,7 @@ main > #pov{border-top:0;padding-top:clamp(40px,4vw,64px)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="assets/leads.js"></script>
+<script src="assets/booking.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1350,7 +1357,7 @@ $$('.fq').forEach(f=>{const b=f.querySelector('button');b.addEventListener('clic
     if(!res||!res.ok){note.textContent='Something went wrong on our side. Please try again in a moment.';note.classList.add('is-err');return;}
     try{localStorage.removeItem('vx_cta');localStorage.removeItem('vx_cta_page');}catch(err){}
     (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_id:'request_call',cta_id:payload.cta||'',cta_page:payload.cta_page||''});
-    $('#dn').textContent=payload.name.split(' ')[0];form.hidden=true;done.hidden=false;if(MOTION)gsap.from(done,{opacity:0,y:18,filter:'blur(6px)',duration:1.1,ease:EASE});});
+    $('#dn').textContent=payload.name.split(' ')[0];form.hidden=true;done.hidden=false;if(window.VectorBooking)VectorBooking.show($('#booking'),{name:payload.name,email:payload.email,website:payload.website,form_id:'request_call',cta_page:payload.cta_page});if(MOTION)gsap.from(done,{opacity:0,y:18,filter:'blur(6px)',duration:1.1,ease:EASE});});
 })();
 
 
