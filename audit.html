@@ -1256,7 +1256,7 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
 .tw-s{margin-top:9px!important;font-size:11px;line-height:1.4;color:#e7e9ea}
 .tw-t{margin-top:11px!important;font-size:9px;color:#71767b}
 </style>
-<style>.form-foot p.is-err{color:#F87171}.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}form.busy button[type=submit]{opacity:.7;pointer-events:none}</style>
+<style>.form-foot p.is-err{color:#F87171}.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}form.busy button[type=submit]{opacity:.7;pointer-events:none}.booking{margin-top:32px;height:700px;border-radius:20px;overflow:hidden;background:#fff}.booking[hidden]{display:none}.bk-fb{margin:0;padding:28px;color:#0A0A0F}.bk-fb a{text-decoration:underline}@media (max-width:860px){.booking{height:1000px}}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -1491,7 +1491,8 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
 <div class="hp" aria-hidden="true"><label for="fp">Phone</label><input id="fp" name="company_phone" tabindex="-1" autocomplete="off"></div>
 <div class="form-foot"><button class="btn btn-blue" id="formBtn" type="submit">Book the call <svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></button><p id="formNote">A 30-minute call. The readout a few days later.</p></div>
 </form>
-<div class="sent" hidden="" id="done"><b data-k="228">Thanks. We’ll be in touch within one working day.</b><p data-k="229">We’ll send a few times for the 30-minute call.</p></div>
+<div class="sent" hidden="" id="done"><b data-k="228">Thanks. Pick a time below.</b><p data-k="229">We’ll look at your site before the 30-minute call.</p></div>
+<div class="booking" id="booking" hidden></div>
 </div>
 </section>
 </main>
@@ -1506,6 +1507,7 @@ table.t{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
 </footer>
 
 <script src="/assets/leads.js"></script>
+<script src="/assets/booking.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -1613,7 +1615,7 @@ $$('.fq').forEach(f=>{const b=f.querySelector('button');b.addEventListener('clic
     const n=$('#fn'),em=$('#fe'),w=$('#fw');let ok=true;
     const set=(id,msg)=>{$('#'+id).textContent=msg||'';if(msg)ok=false;};
     set('fnE',n.value.trim().length>1?'':'Add your name.');
-    set('feE',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())?'':'Add a work email so we can send times for the call.');
+    set('feE',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())?'':'Add a work email so we can confirm the call.');
     set('fwE',/\.[a-z]{2,}/i.test(w.value.trim())?'':'Add your website so we can look before the call.');
     if(!ok)return;
     form.classList.add('busy');note.textContent='Sending…';note.classList.remove('is-err');
@@ -1626,7 +1628,7 @@ $$('.fq').forEach(f=>{const b=f.querySelector('button');b.addEventListener('clic
     try{localStorage.removeItem('vx_cta');localStorage.removeItem('vx_cta_page');}catch(err){}
     (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_id:'audit_form',cta_id:payload.cta||'',cta_page:payload.cta_page||''});
     form.hidden=true;const d=$('#done');d.hidden=false;
-    $('b',d).textContent='Thanks, '+n.value.trim().split(' ')[0]+'. We’ll be in touch within one working day.';
+    $('b',d).textContent='Thanks, '+n.value.trim().split(' ')[0]+'. Pick a time below.';if(window.VectorBooking)VectorBooking.show($('#booking'),{name:payload.name,email:payload.email,website:payload.website,form_id:'audit_form',cta_page:payload.cta_page});
   });
 })();
 
