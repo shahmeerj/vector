@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+/* Consent defaults: off in the EEA, UK and Switzerland (no consent banner yet); a Global Privacy Control signal turns off advertising use everywhere. */
+(function(){var g=navigator.globalPrivacyControl===true?'denied':'granted';
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:'granted'});})();
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HTP7QW4');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E-commerce ads, email and SMS · Vector</title>
+<meta name="description" content="Vector runs Google, Meta, email and SMS for e-commerce brands, and judges all of it by the orders in your store. Get a free audit.">
+<link rel="canonical" href="https://meetvector.co/ecommerce">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vector">
+<meta property="og:url" content="https://meetvector.co/ecommerce">
+<meta property="og:title" content="Vector · Your ads should turn a profit.">
+<meta property="og:description" content="Google, Meta, email and SMS for e-commerce brands, judged by the orders in your store.">
+<meta property="og:image" content="https://meetvector.co/assets/og-ecommerce.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vector: Your ads should turn a profit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://meetvector.co/assets/og-ecommerce.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/vector.css">
+<style>
+/* E-commerce landing page. Vector's frame (vector.css) plus one object, the receipt. */
+:root{--leak:#E5484D;--mute:#8E8E99}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+main>section+section{border-top:1px solid var(--line)}
+.sec{padding-block:clamp(88px,10vw,150px)}
+.h2{max-width:16ch}
+.fine{margin:0;font-size:14px;line-height:1.55;color:var(--mute);max-width:62ch}
+.btn{min-height:48px}
+.nav .btn{min-height:44px}
+
+/* hero */
+.hero{padding-top:clamp(120px,12vw,168px);padding-bottom:clamp(48px,5vw,72px);overflow:hidden}
+.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(48px,6vw,96px);align-items:center}
+.kicker{font-size:15px;color:var(--ash);margin:0}
+.hero h1{font-size:clamp(50px,7.5vw,108px);line-height:.96;letter-spacing:-.055em;margin-top:22px}
+.hero-sub{color:var(--ash);font-size:clamp(17px,1.45vw,20px);max-width:40ch;margin:30px 0 0}
+.ctas span{color:var(--ash);font-size:15px}
+
+.rc{position:relative;width:100%;max-width:400px;margin-inline:auto;transform:rotate(1.6deg);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.rc-p{clip-path:inset(0 0 2px 0);background:var(--bone);color:#0A0A0F;padding:30px 28px 44px;font:500 14px/1.4 var(--m);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.rc-r{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+.rc-r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-h{font:500 22px/1.2 var(--f);letter-spacing:-.03em;margin:0 0 12px}
+.rc-q{margin:16px 0 4px;padding-top:18px;border-top:1.5px dashed #b9b9b0;color:#55555e}
+.rc-r i{display:inline-flex;width:18px;height:18px;margin-right:10px;vertical-align:-4px}
+.rc-r i svg{width:18px;height:18px}
+.rc-t{margin-top:10px;padding-top:14px;border-top:1.5px dashed #b9b9b0}
+.rc-bad{color:#C4282E}
+.rc-ok{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px -12px 0;padding:14px 12px;background:#0A0A0F;color:var(--bone)}
+.rc-ok b{font:500 30px/1 var(--f);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+  .js .rc-p{animation:feed 2.6s cubic-bezier(.3,.1,.2,1) .25s both}
+  @keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 2px 0)}}
+  .js .rc-ok{animation:stamp .5s var(--e) 2.7s both}
+  @keyframes stamp{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+}
+.logos{margin-top:clamp(64px,7vw,104px)}
+.logos p{font-size:14px;color:var(--mute);margin:0 0 24px}
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
+.logo-row img{display:block;width:auto;opacity:.62}
+@media (max-width:1020px){.hero-g{grid-template-columns:minmax(0,1fr) 330px;gap:40px}.rc-p{padding-inline:20px;font-size:13px}}
+@media (max-width:760px){.hero-g{grid-template-columns:1fr;gap:48px}.rc{margin-inline:0}}
+@media (max-width:920px){.logo-row{justify-content:flex-start;gap:26px 34px}}
+@media (max-width:460px){.rc-p{padding-inline:20px;font-size:13px}}
+
+/* orders claimed */
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end}
+.two .sub{margin:0}
+.orders{display:grid;grid-template-columns:10fr 7fr;gap:clamp(8px,1vw,14px);margin-top:clamp(52px,6vw,84px)}
+.og{display:grid;gap:clamp(6px,1vw,14px)}
+.og.a{grid-template-columns:repeat(10,minmax(0,1fr))}
+.og.b{grid-template-columns:repeat(7,minmax(0,1fr))}
+.og svg{display:block;width:100%;height:auto;overflow:visible}
+.og.a{color:var(--bone)}
+.og.b{color:var(--leak)}
+.og p{grid-column:1/-1;margin:16px 0 0;padding-top:16px;border-top:2px solid currentColor;font-size:clamp(17px,1.6vw,21px);line-height:1.3;letter-spacing:-.015em;color:inherit}
+.orders+.fine{margin-top:44px}
+.og.b svg{transition:opacity .6s var(--e),transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.js .wait .og.b svg{opacity:0;transform:translateY(-14px)}
+@media (max-width:760px){.two{grid-template-columns:1fr}.orders{grid-template-columns:1fr;gap:34px}.og.a{grid-template-columns:repeat(10,minmax(0,1fr))}.og.b{grid-template-columns:repeat(10,minmax(0,1fr))}}
+
+/* searches */
+.srch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px clamp(48px,7vw,110px);align-items:start}
+.terms{list-style:none;margin:0;padding:0}
+.terms li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line)}
+.terms b{font-weight:500;font-size:clamp(19px,1.9vw,26px);line-height:1.25;letter-spacing:-.025em}
+.terms .no b span{background:linear-gradient(var(--leak),var(--leak)) 0 56%/100% 2px no-repeat;transition:background-size .6s var(--e),color .6s;transition-delay:calc(var(--i)*170ms)}
+.terms em{font-style:normal;font-size:15px;color:var(--ash);text-align:right;transition:opacity .5s;transition-delay:calc(var(--i)*170ms + 250ms)}
+.terms .no b{color:var(--mute)}
+.terms .yes em{color:#7FB0FF}
+.js .wait .terms .no b span{background-size:0 2px;color:var(--bone)}
+.js .wait .terms em{opacity:0}
+.terms+.fine{margin-top:18px}
+.drop{margin:48px 0 0}
+.drop div{margin-top:20px}
+.drop dt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px;color:var(--ash)}
+.drop dt b{font:500 clamp(34px,3.4vw,46px)/1 var(--f);letter-spacing:-.045em;color:var(--bone);font-variant-numeric:tabular-nums}
+.drop dd{margin:12px 0 0;height:10px;background:var(--line)}
+.drop dd i{display:block;height:100%;transform-origin:left;transition:transform 1.2s var(--e)}
+.js .wait .drop dd i{transform:scaleX(0)}
+.drop+.fine{margin-top:24px;max-width:46ch}
+@media (max-width:900px){.srch{grid-template-columns:1fr}}
+@media (max-width:560px){.terms li{grid-template-columns:1fr}.terms em{text-align:left}}
+
+/* sale week: the one light band */
+.sale{background:var(--bone);color:#0A0A0F}
+.sale .sub{color:#4B4B55}
+.days{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(52px,6vw,80px)}
+.days::before,.days::after{content:"";position:absolute;left:0;top:10px;height:2px;width:100%;background:#CFCFC6}
+.days::after{background:#2563EB;width:calc((var(--d,2) + 0)*100%/6 + 11px);transition:width .7s var(--e)}
+.days button{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;padding:38px 12px 14px 0;min-height:44px;font:500 clamp(15px,1.3vw,18px)/1.25 var(--f);letter-spacing:-.01em;color:#5C5C66;transition:color .3s}
+.days button::before{content:"";position:absolute;left:0;top:0;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--bone);border:2px solid #B4B4AB;transition:background .4s,border-color .4s}
+.days button:hover{color:#0A0A0F}
+.days button.past::before{border-color:#2563EB}
+.days button[aria-selected=true]{color:#0A0A0F}
+.days button[aria-selected=true]::before{background:#2563EB;border-color:#2563EB}
+.days button:focus-visible{outline:2px solid #2563EB;outline-offset:4px}
+.day{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(40px,6vw,90px);margin-top:44px;padding-top:40px;border-top:1px solid #D8D8CF}
+.day[hidden]{display:none}
+.day h3{font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.045em;max-width:13ch}
+.day dl{margin:0}
+.day dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid #D8D8CF}
+.day dl div:first-child{padding-top:4px}
+.day dl div:last-child{border-bottom:0}
+.day dt{font-weight:500}
+.day dd{margin:0;color:#3E3E47}
+@media (prefers-reduced-motion:no-preference){.js .day.in dl div,.js .day.in h3{animation:dayin .5s var(--e) both;animation-delay:calc(var(--i,0)*50ms)}@keyframes dayin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}}
+@media (max-width:860px){
+  .days{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}
+  .days::-webkit-scrollbar{display:none}
+  .days::before,.days::after{display:none}
+  .days button{flex:none;padding:12px 18px;min-height:46px;border-bottom:2px solid #CFCFC6;white-space:nowrap}
+  .days button::before{display:none}
+  .days button[aria-selected=true]{border-bottom-color:#2563EB}
+  .day{grid-template-columns:1fr;margin-top:8px;border-top:0}
+  .day{min-height:560px;align-content:start}
+}
+@media (max-width:520px){.day dl div{grid-template-columns:1fr}}
+
+/* what we run */
+.run{margin:clamp(48px,5vw,72px) 0 0}
+.run div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:8px 48px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+.run div:last-child{border-bottom:1px solid var(--line)}
+.run dt{font-size:clamp(25px,2.9vw,42px);line-height:1.08;letter-spacing:-.042em;font-weight:500}
+.run dd{margin:0;color:var(--ash);max-width:48ch}
+@media (max-width:760px){.run div{grid-template-columns:1fr}}
+
+/* break-even */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px clamp(48px,7vw,110px);margin-top:clamp(48px,6vw,80px);align-items:start}
+.sl{padding:18px 0 10px;border-top:1px solid var(--line)}
+.sl:last-child{border-bottom:1px solid var(--line)}
+.sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sl label{color:var(--ash);font-size:16px}
+.sl output{font:500 21px/1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--vblue-2) var(--p,50%),var(--line-2) var(--p,50%))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bone);margin-top:-10px}
+.sl input::-moz-range-track{height:2px;background:var(--line-2)}
+.sl input::-moz-range-progress{height:2px;background:var(--vblue-2)}
+.sl input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--bone)}
+.r-k{margin:0;color:var(--ash)}
+.r-big{font:500 clamp(56px,8vw,120px)/1 var(--f);letter-spacing:-.06em;margin:10px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-big.neg{color:#FF6166}
+.r-msg{margin:22px 0 0;font-size:clamp(18px,1.6vw,22px);line-height:1.42;letter-spacing:-.015em;max-width:40ch}
+.scale{position:relative;margin:76px 0 0;height:14px;background:linear-gradient(90deg,var(--leak) var(--be),var(--vblue) var(--be))}
+.scale span{position:absolute;white-space:nowrap;font-size:15px;line-height:1.2}
+.scale .you{bottom:24px;left:var(--you);transform:translateX(calc(var(--yk)*-1));color:var(--bone);font-weight:500}
+.scale .be{top:26px;left:var(--be);transform:translateX(calc(var(--bk)*-1));color:var(--ash)}
+.scale i{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--bone);left:var(--you);outline:3px solid var(--ink)}
+.calc .lnk{margin-top:76px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+
+/* quote */
+.quote{margin:0;font-size:clamp(28px,3.6vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:25ch;text-indent:-.42em}
+.who{display:flex;align-items:center;gap:18px;margin-top:40px}
+.who img{height:38px;width:auto}
+.who b{display:block;font-weight:500}
+.who small{color:var(--ash);font-size:15px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 64px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:23px 0;cursor:pointer;list-style:none;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:#7FB0FF}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/1.5px 100% no-repeat;transition:transform .5s var(--e)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details p{margin:0;padding:0 40px 26px 0;color:var(--ash);max-width:58ch}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* form */
+.cta h2{font-size:clamp(44px,6.6vw,104px);line-height:.98;letter-spacing:-.055em;max-width:13ch}
+.cta .wrap{position:relative}
+.aud{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;margin-top:44px}
+.aud p{margin:0;color:var(--ash);max-width:38ch}
+.aud ul{margin:0;padding:0;list-style:none;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.015em;line-height:1.35}
+.aud li{padding:13px 0;border-bottom:1px solid var(--line)}
+.aud li:first-child{padding-top:0}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:64px}
+.form[hidden],.booking[hidden]{display:none}
+.f{display:flex;flex-direction:column;gap:8px}
+.f label{font-size:15px;color:var(--ash)}
+.f input{width:100%;border:0;border-bottom:1px solid #5a5a64;background:transparent;color:var(--bone);font:400 20px/1.3 var(--f);padding:10px 0 14px;border-radius:0;outline:none}
+.f input::placeholder{color:#73737e}
+.f input:focus{border-bottom-color:var(--vblue-2);box-shadow:0 1px 0 var(--vblue-2)}
+.f .err{font-size:14px;color:#FF6166;min-height:20px}
+.f.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.form-foot p{margin:0;color:var(--ash);font-size:15px}
+.form-foot p.is-err{color:#FF6166}
+.form.busy .btn{opacity:.6;pointer-events:none}
+.done{margin-top:64px;max-width:44ch}
+.done b{display:block;font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.done p{color:var(--ash)}
+.booking{margin-top:32px;height:700px;border-radius:20px;overflow:hidden;background:#fff}
+.bk-fb{margin:0;padding:28px;color:#0A0A0F}
+.bk-fb a{text-decoration:underline}
+@media (max-width:860px){.form,.aud{grid-template-columns:1fr}.booking{height:1000px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HTP7QW4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="m-gads" viewBox="0 0 24 24"><path d="M12.7 4.8l6.4 11.3" fill="none" stroke-width="4.8" stroke-linecap="round" style="stroke:var(--mono,#4285F4)"/><path d="M11.3 4.8L6.6 13" fill="none" stroke-width="4.8" stroke-linecap="round" style="stroke:var(--mono,#FBBC04)"/><circle cx="5.2" cy="18.4" r="2.8" style="fill:var(--mono,#34A853)"/></symbol>
+<symbol id="m-meta" viewBox="0 0 24 24"><path d="M12 12c-2-3.2-3.6-5.6-5.6-5.6C4.3 6.4 2.8 8.9 2.8 12s1.5 5.6 3.6 5.6c2 0 3.6-2.4 5.6-5.6s3.6-5.6 5.6-5.6c2.1 0 3.6 2.5 3.6 5.6s-1.5 5.6-3.6 5.6c-2 0-3.6-2.4-5.6-5.6z" fill="none" stroke-width="2.5" style="stroke:var(--mono,#0866FF)"/></symbol>
+<symbol id="parcel" viewBox="0 0 48 44"><path d="M2 12 9 2h30l7 10v30H2z" fill="currentColor"/><path d="M2 12h44M20 2l-2 10v9h12v-9L28 2" fill="none" stroke="#0A0A0F" stroke-width="2"/></symbol>
+<symbol id="ghost" viewBox="0 0 48 44"><path d="M2 12 9 2h30l7 10v30H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></symbol>
+</svg>
+
+<nav class="nav solid" aria-label="Main">
+  <div class="wrap">
+    <a href="/" class="wordmark" aria-label="Vector home"><svg class="wm" width="115" height="30" viewBox="10 12.5 144 37.5" aria-hidden="true"><defs><linearGradient id="ewn" x1="12" x2="46" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B82F6" stop-opacity="0"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M20.5 26.9L31 43.66L41.5 26.9M49.70 37.10H71.20M68.50 37.10A9.40 9.40 0 1 0 66.09 43.39M93.10 31.06A9.40 9.40 0 1 0 93.10 43.14M103.10 16.6V48.8M96.10 28.10H110.60M133.70 37.10A9.40 9.40 0 1 0 114.90 37.10A9.40 9.40 0 1 0 133.70 37.10ZM141.90 25.4V48.8M141.90 39.10C141.90 29.30 145.40 28.10 151.40 28.10" fill="none" stroke="#F5F5F0" stroke-width="5.4" stroke-miterlimit="10"/><g class="wm-s"><path d="M12 17.5H46" stroke="url(#ewn)" stroke-width="3.4" stroke-linecap="round"/><circle cx="47" cy="17.5" r="4.1" fill="#3B82F6"/></g></svg></a>
+    <a href="#call" class="btn btn-blue" data-cta="ecom-nav">Get a free audit</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <p class="kicker">Performance marketing for e-commerce brands</p>
+        <h1>Your ads should turn a profit.</h1>
+        <p class="hero-sub">We run Google, Meta, email and SMS for online stores. We judge all of it by the orders in your store, not the ones the platforms claim.</p>
+        <div class="ctas"><a href="#call" class="btn btn-blue" data-cta="ecom-hero">Get a free audit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+      </div>
+      <div class="rc" role="img" aria-label="Example receipt. One $84 order is claimed in full by Google Ads, Meta and email, so the platforms report $252 in sales. The store sold $84.">
+        <div class="rc-p" aria-hidden="true">
+          <p class="rc-h">Order 4127</p>
+          <div class="rc-r"><span>Linen shirt, navy, M</span><span>$84.00</span></div>
+          <div class="rc-r rc-q"><span>Who says they sold it</span></div>
+          <div class="rc-r"><span><i><svg><use href="#m-gads"/></svg></i>Google Ads</span><span>$84.00</span></div>
+          <div class="rc-r"><span><i><svg><use href="#m-meta"/></svg></i>Meta</span><span>$84.00</span></div>
+          <div class="rc-r"><span><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="#0A0A0F" stroke-width="2"/></svg></i>Email</span><span>$84.00</span></div>
+          <div class="rc-r rc-t rc-bad"><span>Platforms report</span><span>$252.00</span></div>
+          <div class="rc-ok"><span>You sold</span><b>$84.00</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="logos">
+      <p>Brands our team has worked with</p>
+      <div class="logo-row"><img src="assets/logos/unilever.png" alt="Unilever" style="height:40px"><img src="assets/logos/pg.png" alt="P&amp;G" style="height:26px"><img src="assets/logos/nokia.png" alt="Nokia" style="height:18px"><img src="assets/logos/tcl.png" alt="TCL" style="height:26px"><img src="assets/logos/infinix.png" alt="Infinix" style="height:19px"><img src="assets/logos/microsoft.png" alt="Microsoft" style="height:22px"><img src="assets/logos/dell.png" alt="Dell" style="height:32px"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="orders" data-seq>
+  <div class="wrap">
+    <div class="two">
+      <h2 class="h2">Google claimed 17 orders. The store credits it with 10.</h2>
+      <p class="sub">That's the ratio in one client's account over 13 days. Google and Meta each count a sale when a shopper saw or clicked their ad, so one order gets claimed more than once.</p>
+    </div>
+    <div class="orders">
+      <div class="og a"><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><p>10 orders the store credits to Google</p></div>
+      <div class="og b"><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:0"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:1"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:2"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:3"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:4"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:5"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:6"><use href="#ghost"/></svg><p>7 more that only Google claims</p></div>
+    </div>
+    <p class="fine">A fashion retailer whose Google Ads we run, 3 to 15 December 2026. The store credits the last click, which can undercount, so our reports show both numbers side by side.</p>
+  </div>
+</section>
+
+<section class="sec" id="searches" data-seq>
+  <div class="wrap srch">
+    <div>
+      <h2 class="h2">We cut the searches that don't sell.</h2>
+      <p class="sub">We read what shoppers typed before every click you paid for, block what you can't sell to, and move the rest to the right campaign.</p>
+      <dl class="drop">
+        <div><dt>November average <b>58%</b></dt><dd><i style="width:58%;background:var(--leak)"></i></dd></div>
+        <div><dt>7 to 13 December <b>24%</b></dt><dd><i style="width:24%;background:var(--vblue-2)"></i></dd></div>
+      </dl>
+      <p class="fine">Share of search spend, outside brand campaigns, that went to searches off-topic for the ad. Same retailer, 2026.</p>
+    </div>
+    <div>
+      <ul class="terms">
+        <li class="yes" style="--i:0"><b><span>linen co-ord set</span></b><em>Keep</em></li>
+        <li class="no" style="--i:1"><b><span>winter sweaters for women</span></b><em>You don't sell sweaters</em></li>
+        <li class="no" style="--i:2"><b><span>which brands have a sale today</span></b><em>Browsing, not buying</em></li>
+        <li class="yes" style="--i:3"><b><span>embroidered midi dress</span></b><em>Keep</em></li>
+        <li class="no" style="--i:4"><b><span>party wear for boys</span></b><em>You only sell girls' sizes</em></li>
+        <li class="no" style="--i:5"><b><span>another brand's name + sale</span></b><em>Looking for someone else</em></li>
+        <li class="yes" style="--i:6"><b><span>your brand + new arrivals</span></b><em>Move to the brand campaign</em></li>
+      </ul>
+      <p class="fine">Example searches for a womenswear store.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sale" id="sale">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="h2">How we run a sale.</h2>
+      <p class="sub">Ads, creative, email and SMS change together, because one team runs them. Pick a day.</p>
+    </div>
+    <div class="days" role="tablist" aria-label="Stages of a sale"><button type="button" role="tab" id="t0" aria-controls="d0" aria-selected="false" tabindex="-1" class=past>The week before</button><button type="button" role="tab" id="t1" aria-controls="d1" aria-selected="false" tabindex="-1" class=past>The night before</button><button type="button" role="tab" id="t2" aria-controls="d2" aria-selected="true" tabindex="0">Launch day</button><button type="button" role="tab" id="t3" aria-controls="d3" aria-selected="false" tabindex="-1">Mid-sale</button><button type="button" role="tab" id="t4" aria-controls="d4" aria-selected="false" tabindex="-1">Last day</button><button type="button" role="tab" id="t5" aria-controls="d5" aria-selected="false" tabindex="-1">The day after</button></div>
+    <div class="day" role="tabpanel" id="d0" aria-labelledby="t0" hidden><h3>Everything is built before it's needed.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Sale campaigns are written, approved by the platforms and waiting.</dd></div><div style="--i:2"><dt>Creative</dt><dd>One look across every size: feed, story, search, email and pop-up.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Buyers are grouped by what they buy and how often. Dead addresses come off the list.</dd></div><div style="--i:4"><dt>Store</dt><dd>We check discounts product by product, so no ad says 50% off a 25% item.</dd></div></dl></div>
+    <div class="day" role="tabpanel" id="d1" aria-labelledby="t1" hidden><h3>Your regulars hear first.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Budgets and bids are set for the morning.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Teasers go out with no discount given away.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Repeat customers get the teaser. A pop-up collects new emails for launch.</dd></div><div style="--i:4"><dt>Store</dt><dd>Sale links and pages are tested on a phone.</dd></div></dl></div>
+    <div class="day" role="tabpanel" id="d2" aria-labelledby="t2"><h3>Every channel switches on together.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Search ads, sitelinks, Shopping and video all carry the offer from the first hour.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Each product line runs its own ads, not one banner for the whole store.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Push just after midnight, email at breakfast, then SMS to your best customers.</dd></div><div style="--i:4"><dt>Store</dt><dd>We watch orders by channel through the day.</dd></div></dl></div>
+    <div class="day" role="tabpanel" id="d3" aria-labelledby="t3" hidden><h3>Spend follows what's selling.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Budget moves to the products bringing in store orders.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Tired ads are swapped for new ones.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Messages go to people who looked or added to cart and haven't ordered.</dd></div><div style="--i:4"><dt>Store</dt><dd>Sold-out items come out of the ads.</dd></div></dl></div>
+    <div class="day" role="tabpanel" id="d4" aria-labelledby="t4" hidden><h3>A clear deadline, sent to the right people.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>The end date goes into every headline.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Last-day versions replace the launch set.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>A last-hours SMS to recent browsers. Anyone who has ordered is left alone.</dd></div><div style="--i:4"><dt>Store</dt><dd>Top sellers are checked for stock before we push them.</dd></div></dl></div>
+    <div class="day" role="tabpanel" id="d5" aria-labelledby="t5" hidden><h3>Sale ads come off and we count.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Sale copy, links and videos are removed. Budgets go back to normal.</dd></div><div style="--i:2"><dt>Creative</dt><dd>New-season ads take over.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>First-time buyers start getting your welcome and reorder messages.</dd></div><div style="--i:4"><dt>Store</dt><dd>You get the sale compared with the last one, by channel, in store orders.</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <h2 class="h2">What we run for you.</h2>
+    <dl class="run">
+      <div><dt>Google Ads</dt><dd>Search, Shopping, Performance Max, Demand Gen and YouTube.</dd></div>
+      <div><dt>Meta and TikTok</dt><dd>New-customer campaigns, catalog ads and retargeting.</dd></div>
+      <div><dt>Ad creative</dt><dd>Statics and video for each product line and each sale, sized for every placement.</dd></div>
+      <div><dt>Email, SMS and WhatsApp</dt><dd>Sale campaigns, plus welcome, abandoned cart and reorder messages that run on their own.</dd></div>
+      <div><dt>Tracking and reporting</dt><dd>One report with ad spend, platform numbers and store orders side by side.</dd></div>
+      <div><dt>Store pages</dt><dd>Which page each ad should land on, and what's stopping shoppers once they get there.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="break-even">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="h2">Are your ads making money?</h2>
+      <p class="sub">Return on ad spend (ROAS) only means something next to your margin. Put in your own numbers.</p>
+    </div>
+    <div class="calc">
+      <form onsubmit="return false" aria-label="Your numbers">
+        <div class="sl"><div class="sl-top"><label for="c-aov">Average order value</label><output id="o-aov" for="c-aov">$85</output></div><input type="range" id="c-aov" min="15" max="400" step="5" value="85"></div>
+        <div class="sl"><div class="sl-top"><label for="c-mar">Margin after product, shipping and fees</label><output id="o-mar" for="c-mar">55%</output></div><input type="range" id="c-mar" min="15" max="85" step="1" value="55"></div>
+        <div class="sl"><div class="sl-top"><label for="c-sp">Monthly ad spend</label><output id="o-sp" for="c-sp">$30,000</output></div><input type="range" id="c-sp" min="2000" max="250000" step="1000" value="30000"></div>
+        <div class="sl"><div class="sl-top"><label for="c-ro">ROAS, from store orders</label><output id="o-ro" for="c-ro">2.4x</output></div><input type="range" id="c-ro" min="0.5" max="8" step="0.1" value="2.4"></div>
+      </form>
+      <div>
+        <p class="r-k">Left over each month, after ads</p>
+        <p class="r-big" id="r-pr">$9,600</p>
+        <p class="r-msg" id="r-msg" aria-live="polite">You break even at 1.82x. At 2.4x, each order leaves you $11.33 after ads.</p>
+        <div class="scale" id="scale" aria-hidden="true" style="--be:22.7%;--you:30%;--bk:50%;--yk:50%"><i></i><span class="you" id="s-you">You, 2.4x</span><span class="be" id="s-be">Break-even, 1.82x</span></div>
+        <a href="#call" class="lnk" data-cta="ecom-calculator">Check this against your real orders <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="proof">
+  <div class="wrap">
+    <figure style="margin:0">
+      <blockquote class="quote">“Everything has been prompt, clear, and concise since day 1. The team is invested in our success and willing to be a partner.”</blockquote>
+      <figcaption class="who"><img src="assets/logos/unilever.png" alt="Unilever"><span><b>Amna Raheel</b><small>Ecommerce Manager, Unilever, on working with our team</small></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <h2 class="h2">Questions</h2>
+    <div>
+      <details><summary>Which stores do you work with?</summary><p>Brands that already sell online and already spend on ads. We know Shopify best, and we can work with any store that lets us see its order data.</p></details>
+      <details><summary>Do we keep our ad accounts?</summary><p>Yes. We work inside your accounts, so the data and the history stay yours.</p></details>
+      <details><summary>Do you make the ads too?</summary><p>Yes. We write the copy and design the creative, using your product photos and video.</p></details>
+      <details><summary>What do you need for the free audit?</summary><p>Your store link to start. Read-only access to your ad accounts and order reports lets us compare what the platforms claim with what you sold.</p></details>
+      <details><summary>How much does it cost?</summary><p>Every engagement is scoped to your goals and current spend. Book a call and we'll send a proposal within a week.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta" id="call">
+  <div class="wrap">
+    <h2>Find out what your ads really sell.</h2>
+    <div class="aud">
+      <p>The audit is free and covers these four things. If we're not the right fit, we'll say so.</p>
+      <ul>
+        <li>Orders the platforms claim, next to orders in your store</li>
+        <li>Searches and audiences you're paying for that don't buy</li>
+        <li>Ads that send shoppers to the wrong page</li>
+        <li>Cart, welcome and reorder messages you're missing</li>
+      </ul>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="f"><label for="a-name">Name</label><input id="a-name" autocomplete="name" placeholder="Jordan Lee" aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+      <div class="f"><label for="a-email">Work email</label><input id="a-email" type="email" autocomplete="email" placeholder="jordan@yourstore.com" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+      <div class="f"><label for="a-site">Store link</label><input id="a-site" autocomplete="url" inputmode="url" placeholder="yourstore.com" aria-describedby="e-site"><span class="err" id="e-site"></span></div>
+      <div class="f hp" aria-hidden="true"><label for="a-phone">Phone</label><input id="a-phone" name="company_phone" tabindex="-1" autocomplete="off"></div>
+      <div class="form-foot"><button class="btn btn-blue" type="submit" id="formBtn"><span class="fb-t">Get a free audit</span> <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><p id="formNote" role="status">Next, you pick a time for a 30-minute call.</p></div>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"><b>Thanks, <span id="dn"></span>. Pick a time below.</b><p>We'll look at your store before the call.</p></div>
+    <div class="booking" id="booking" hidden></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-r">
+      <div><a href="/" class="wordmark" aria-label="Vector home"><svg class="wm" width="108" height="28" viewBox="10 12.5 144 37.5" aria-hidden="true"><defs><linearGradient id="ewf" x1="12" x2="46" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B82F6" stop-opacity="0"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M20.5 26.9L31 43.66L41.5 26.9M49.70 37.10H71.20M68.50 37.10A9.40 9.40 0 1 0 66.09 43.39M93.10 31.06A9.40 9.40 0 1 0 93.10 43.14M103.10 16.6V48.8M96.10 28.10H110.60M133.70 37.10A9.40 9.40 0 1 0 114.90 37.10A9.40 9.40 0 1 0 133.70 37.10ZM141.90 25.4V48.8M141.90 39.10C141.90 29.30 145.40 28.10 151.40 28.10" fill="none" stroke="#F5F5F0" stroke-width="5.4" stroke-miterlimit="10"/><g class="wm-s"><path d="M12 17.5H46" stroke="url(#ewf)" stroke-width="3.4" stroke-linecap="round"/><circle cx="47" cy="17.5" r="4.1" fill="#3B82F6"/></g></svg></a><p style="margin-top:16px">Performance marketing for e-commerce brands.</p></div>
+      <div class="foot-links"><a href="/">Vector home</a><a href="/privacy">Privacy</a></div>
+    </div>
+    <small>© 2026 Vector</small>
+  </div>
+</footer>
+
+<script src="assets/leads.js"></script>
+<script src="assets/booking.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* two sections play once when they come into view: orders claimed, searches cut */
+if(!RM&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target);}}),{rootMargin:'0px 0px -35% 0px'});
+  $$('[data-seq]').forEach(s=>{s.classList.add('wait');io.observe(s);});
+}
+
+/* sale stages */
+const list=$('.days'),tabs=$$('.days [role=tab]');
+function pick(i,focus){
+  tabs.forEach((t,n)=>{const on=n===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('past',n<i);
+    const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('in',on);});
+  list.style.setProperty('--d',i);
+  if(focus)tabs[i].focus({preventScroll:true});
+  if(list.scrollWidth>list.clientWidth)list.scrollTo({left:tabs[i].offsetLeft-24,behavior:RM?'auto':'smooth'});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>pick(i));
+  t.addEventListener('keydown',e=>{const n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(n,true);});
+});
+
+/* break-even: profit = spend x ROAS x margin - spend; break-even ROAS = 1 / margin */
+const usd=(v,d)=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const ids=['aov','mar','sp','ro'],el={};ids.forEach(k=>el[k]=$('#c-'+k));
+function calc(){
+  const aov=+el.aov.value,m=+el.mar.value/100,sp=+el.sp.value,ro=+el.ro.value;
+  $('#o-aov').textContent=usd(aov);$('#o-mar').textContent=el.mar.value+'%';$('#o-sp').textContent=usd(sp);$('#o-ro').textContent=ro.toFixed(1)+'x';
+  ids.forEach(k=>{const i=el[k];i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%');});
+  const be=1/m,profit=Math.round(sp*ro*m-sp),per=aov*m-aov/ro,r=$('#r-pr');
+  r.textContent=usd(profit);r.classList.toggle('neg',profit<0);
+  $('#r-msg').textContent='You break even at '+be.toFixed(2)+'x. At '+ro.toFixed(1)+'x, each order '+(Math.abs(per)<.005?'covers its ads and nothing more.':per>0?'leaves you '+usd(per,2)+' after ads.':'loses '+usd(-per,2)+' after ads.');
+  const pos=v=>Math.min(100,v/8*100),s=$('#scale').style;
+  s.setProperty('--be',pos(be)+'%');s.setProperty('--you',pos(ro)+'%');
+  s.setProperty('--bk',pos(be)+'%');s.setProperty('--yk',pos(ro)+'%');
+  $('#s-you').textContent='You, '+ro.toFixed(1)+'x';$('#s-be').textContent='Break-even, '+be.toFixed(2)+'x';
+}
+ids.forEach(k=>el[k].addEventListener('input',calc));calc();
+
+/* form: same endpoint and fields as the main page */
+const form=$('#form'),btn=$('#formBtn'),bt=btn.querySelector('.fb-t'),LABEL=bt.textContent,note=$('#formNote'),NOTE=note.textContent;
+const read=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+function context(){
+  let first={};try{first=JSON.parse(read('vx_first')||'{}')||{}}catch(e){}
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  return Object.assign({},first,{cta:read('vx_cta')||'ecommerce-form',cta_page:read('vx_cta_page')||'/ecommerce',page:location.href,timezone:tz});
+}
+const FIELDS={name:'a-name',email:'a-email',website:'a-site'};
+const setErr=(id,m)=>{const i=$('#'+id);i.parentElement.querySelector('.err').textContent=m||'';if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();let ok=true;
+  const c=(id,test,m)=>{const i=$('#'+id),g=test(i.value.trim());setErr(id,g?'':m);if(!g&&ok)i.focus();ok=ok&&g;};
+  c('a-name',v=>v.length>1,'Add your name.');
+  c('a-email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),'Add a valid work email.');
+  c('a-site',v=>/\.[a-z]{2,}/i.test(v),'Add your store link.');
+  if(!ok)return;
+  form.classList.add('busy');bt.textContent='Sending';note.textContent=NOTE;note.classList.remove('is-err');
+  const payload=Object.assign({name:$('#a-name').value.trim(),email:$('#a-email').value.trim(),website:$('#a-site').value.trim(),company_phone:$('#a-phone').value},context());
+  let res=null;
+  try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});res=await r.json().catch(()=>null);if(!r.ok&&!(res&&res.errors))res=null;}catch(err){res=null;}
+  form.classList.remove('busy');bt.textContent=LABEL;
+  if(res&&res.errors){Object.keys(res.errors).forEach(k=>FIELDS[k]&&setErr(FIELDS[k],res.errors[k]));return;}
+  if(!res||!res.ok){note.textContent='That didn\'t send. Please try again in a moment.';note.classList.add('is-err');return;}
+  try{localStorage.removeItem('vx_cta');localStorage.removeItem('vx_cta_page');}catch(err){}
+  (window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_id:'ecommerce_form',cta_id:payload.cta,cta_page:payload.cta_page});
+  $('#dn').textContent=payload.name.split(' ')[0];form.hidden=true;const done=$('#done');done.hidden=false;done.focus({preventScroll:true});
+  if(window.VectorBooking)VectorBooking.show($('#booking'),{name:payload.name,email:payload.email,website:payload.website,form_id:'ecommerce_form',cta_page:payload.cta_page});
+});
+})();
+</script>
+</body>
+</html>
