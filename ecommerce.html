@@ -151,6 +151,40 @@ main>section+section{border-top:1px solid var(--line)}
 }
 @media (max-width:520px){.day dl div{grid-template-columns:1fr}}
 
+/* retention: pick what a shopper did, see what they get */
+.back{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(48px,7vw,110px);margin-top:clamp(48px,6vw,80px);align-items:start}
+.did{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.did button{all:unset;box-sizing:border-box;cursor:pointer;padding:19px 0;border-bottom:1px solid var(--line);font:500 clamp(21px,2.1vw,30px)/1.2 var(--f);letter-spacing:-.03em;color:var(--mute);transition:color .3s}
+.did button:hover{color:var(--bone)}
+.did button[aria-selected=true]{color:var(--bone);border-bottom-color:var(--vblue-2);box-shadow:0 1px 0 var(--vblue-2)}
+.did button:focus-visible{outline:2px solid var(--vblue-2);outline-offset:4px}
+.gets{display:grid}
+.get{grid-area:1/1;margin:0;padding:0;list-style:none;visibility:hidden}
+.get.in{visibility:visible}
+.get li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding-bottom:16px}
+.get li:not(:last-child)::before{content:"";position:absolute;left:5px;top:26px;bottom:-20px;width:2px;background:var(--line-2)}
+.get time{position:relative;padding:16px 0 0 24px;font-size:15px;line-height:1.35;color:var(--ash)}
+.get time::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:var(--vblue-2)}
+.get .end{display:block;padding:14px 0 0 24px;color:var(--ash);font-size:16px;line-height:1.4}
+.get .end::after{content:"";position:absolute;left:0;top:19px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--ink);border:2px solid var(--mute)}
+.msg{background:var(--bone);color:#0A0A0F;border-radius:16px;padding:15px 18px 17px}
+.msg small{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:#55555e}
+.msg small svg{width:16px;height:16px;flex:none}
+.msg p{margin:7px 0 0;font-size:17px;line-height:1.4;letter-spacing:-.01em}
+.rules{margin-top:clamp(44px,5vw,68px);font-size:clamp(18px,1.6vw,21px);line-height:1.4;letter-spacing:-.015em}
+.rules p{margin:0;max-width:60ch}
+.rules+.fine{margin-top:32px}
+@media (prefers-reduced-motion:no-preference){.js .get.in .msg{animation:arrive .55s var(--e) both;animation-delay:calc(var(--i)*140ms)}@keyframes arrive{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}}
+@media (max-width:860px){
+  .back{grid-template-columns:minmax(0,1fr);gap:26px}
+  .did{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px;border-top:0}
+  .did::-webkit-scrollbar{display:none}
+  .did button{flex:none;padding:12px 18px;min-height:46px;white-space:nowrap;font-size:16px;letter-spacing:-.01em;border-bottom:2px solid var(--line-2)}
+  .did button[aria-selected=true]{box-shadow:none}
+  .did button:focus-visible{outline-offset:-3px}
+}
+@media (max-width:560px){.get li{grid-template-columns:78px minmax(0,1fr);gap:10px}.get time{padding-left:20px;font-size:14px}.get .end{padding-left:20px}}
+
 /* what we run */
 .run{margin:clamp(48px,5vw,72px) 0 0}
 .run div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:8px 48px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
@@ -338,6 +372,25 @@ main>section+section{border-top:1px solid var(--line)}
   </div>
 </section>
 
+<section class="sec" id="retention">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="h2">We bring back shoppers you already paid for.</h2>
+      <p class="sub">Most people who click your ad leave without buying. We set up email, SMS, WhatsApp and push messages that send themselves, based on what each shopper did.</p>
+    </div>
+    <div class="back">
+      <div class="did" role="tablist" aria-label="What the shopper did"><button type="button" role="tab" id="r0" aria-controls="g0" aria-selected="false" tabindex="-1">Looked and left</button><button type="button" role="tab" id="r1" aria-controls="g1" aria-selected="true" tabindex="0">Left it in the cart</button><button type="button" role="tab" id="r2" aria-controls="g2" aria-selected="false" tabindex="-1">Placed a first order</button><button type="button" role="tab" id="r3" aria-controls="g3" aria-selected="false" tabindex="-1">No order in 60 days</button><button type="button" role="tab" id="r4" aria-controls="g4" aria-selected="false" tabindex="-1">No order in a year</button></div>
+      <div class="gets"><ol class="get" role="tabpanel" id="g0" aria-labelledby="r0"><li style="--i:0"><time>30 min</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>The navy linen shirt you looked at is still in stock.</p></div></li><li style="--i:1"><time>1 hour</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6zM3.500 17h17M10 20h4"/></svg>Push</small><p>Still thinking it over? Your shirt is here.</p></div></li><li style="--i:2"><time>2 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>Here's 10% off the navy linen shirt. Take another look.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get in" role="tabpanel" id="g1" aria-labelledby="r1"><li style="--i:0"><time>30 min</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Your navy linen shirt is still in your cart.</p></div></li><li style="--i:1"><time>1 hour</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>Pick up where you left off. Your cart is saved.</p></div></li><li style="--i:2"><time>2 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Finish your order today and take 10% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g2" aria-labelledby="r2"><li style="--i:0"><time>Same day</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Thank you for your first order. Tell us what you think when it arrives.</p></div></li><li style="--i:1"><time>4 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Our best sellers, picked by customers.</p></div></li><li style="--i:2"><time>8 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>15% off your second order, this week only.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g3" aria-labelledby="r3"><li style="--i:0"><time>Day 60</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Here's what's new since your last order.</p></div></li><li style="--i:1"><time>Day 62</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Our best sellers right now.</p></div></li><li style="--i:2"><time>Day 66</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>We'd like you back. Here's 15% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g4" aria-labelledby="r4"><li style="--i:0"><time>Sale starts</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900zM9 9c0 3.500 2.500 6 6 6"/></svg>WhatsApp</small><p>It's been a while. Our winter sale is on, and you're invited.</p></div></li><li style="--i:1"><time>Day 6</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Up to 50% off until the end of the month.</p></div></li><li class="end">If they order, the rest don't send.</li></ol></div>
+    </div>
+    <div class="rules"><p>Discounts come last, for people who didn't come back without one.</p></div>
+    <p class="fine">Example messages. The order and timing follow what we run for a fashion retailer.</p>
+  </div>
+</section>
+
 <section class="sec" id="services">
   <div class="wrap">
     <h2 class="h2">What we run for you.</h2>
@@ -447,19 +500,23 @@ if(!RM&&'IntersectionObserver' in window){
   $$('[data-seq]').forEach(s=>{s.classList.add('wait');io.observe(s);});
 }
 
-/* sale stages */
-const list=$('.days'),tabs=$$('.days [role=tab]');
-function pick(i,focus){
-  tabs.forEach((t,n)=>{const on=n===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('past',n<i);
-    const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('in',on);});
-  list.style.setProperty('--d',i);
-  if(focus)tabs[i].focus({preventScroll:true});
-  if(list.scrollWidth>list.clientWidth)list.scrollTo({left:tabs[i].offsetLeft-24,behavior:RM?'auto':'smooth'});
+/* tabs: the stages of a sale, and what a shopper did */
+function tabset(list,paint){
+  const tabs=Array.from(list.querySelectorAll('[role=tab]'));
+  function pick(i,focus){
+    tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;t.classList.toggle('past',n<i);
+      paint(document.getElementById(t.getAttribute('aria-controls')),n===i);});
+    list.style.setProperty('--d',i);
+    if(focus)tabs[i].focus({preventScroll:true});
+    if(list.scrollWidth>list.clientWidth)list.scrollTo({left:tabs[i].offsetLeft-24,behavior:RM?'auto':'smooth'});
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>pick(i));
+    t.addEventListener('keydown',e=>{const L=tabs.length,n={ArrowRight:(i+1)%L,ArrowDown:(i+1)%L,ArrowLeft:(i+L-1)%L,ArrowUp:(i+L-1)%L,Home:0,End:L-1}[e.key];if(n===undefined)return;e.preventDefault();pick(n,true);});
+  });
 }
-tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>pick(i));
-  t.addEventListener('keydown',e=>{const n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(n,true);});
-});
+tabset($('.days'),(p,on)=>{p.hidden=!on;p.classList.toggle('in',on);});
+tabset($('.did'),(p,on)=>p.classList.toggle('in',on));
 
 /* break-even: profit = spend x ROAS x margin - spend; break-even ROAS = 1 / margin */
 const usd=(v,d)=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
