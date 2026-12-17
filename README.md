@@ -4,6 +4,7 @@ Static site for meetvector.co (Vector).
 
 - `index.html` — landing page
 - `tamba.html`, `personology.html`, `routines.html` — case studies
+- `ecommerce.html` — landing page for e-commerce brands (`/ecommerce`), logos in `assets/logos/`
 - `assets/` — shared CSS, JS and favicon
 - `admin.html` — job listings admin (`/admin`)
 - `api/lead.js` — serverless endpoint behind the "Request a call" form
@@ -78,14 +79,14 @@ Status (starts as `New`) · Notes (flags repeat submissions)
 ## Tracking (Google Tag Manager)
 
 Container `GTM-5HTP7QW4` loads on every public page (landing page, `/audit`,
-`/explore`, `/privacy`, the case studies and the careers pages via
+`/ecommerce`, `/explore`, `/privacy`, the case studies and the careers pages via
 `lib/careers-page.js`). Not on `/admin` or `/style-prediction-model`. Tags,
 triggers and the GA4 setup live in GTM; the site only pushes events to
 `dataLayer`:
 
 | Event | When | Parameters |
 |---|---|---|
-| `generate_lead` | a booking form is accepted by `/api/lead` | `form_id` (`request_call`, `audit_form`, `explore_form`), `cta_id`, `cta_page` |
+| `generate_lead` | a booking form is accepted by `/api/lead` | `form_id` (`request_call`, `audit_form`, `explore_form`, `ecommerce_form`), `cta_id`, `cta_page` |
 | `book_call_click` | a "Book a call" / "Book your audit" link is clicked (`#call`, `#book`), or the booking form opens on `/explore` | `cta_id`, `cta_page` |
 | `case_study_view` | a case study opens as an overlay or as its own page | `case_study`, `view_type` (`overlay`, `page`) |
 | `job_application` | a careers application is accepted by `/api/apply` | `job_id` |
