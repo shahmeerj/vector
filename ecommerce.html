@@ -193,31 +193,6 @@ main>section+section{border-top:1px solid var(--line)}
 .run dd{margin:0;color:var(--ash);max-width:48ch}
 @media (max-width:760px){.run div{grid-template-columns:1fr}}
 
-/* break-even */
-.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px clamp(48px,7vw,110px);margin-top:clamp(48px,6vw,80px);align-items:start}
-.sl{padding:18px 0 10px;border-top:1px solid var(--line)}
-.sl:last-child{border-bottom:1px solid var(--line)}
-.sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.sl label{color:var(--ash);font-size:16px}
-.sl output{font:500 21px/1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.sl input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
-.sl input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--vblue-2) var(--p,50%),var(--line-2) var(--p,50%))}
-.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bone);margin-top:-10px}
-.sl input::-moz-range-track{height:2px;background:var(--line-2)}
-.sl input::-moz-range-progress{height:2px;background:var(--vblue-2)}
-.sl input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--bone)}
-.r-k{margin:0;color:var(--ash)}
-.r-big{font:500 clamp(56px,8vw,120px)/1 var(--f);letter-spacing:-.06em;margin:10px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.r-big.neg{color:#FF6166}
-.r-msg{margin:22px 0 0;font-size:clamp(18px,1.6vw,22px);line-height:1.42;letter-spacing:-.015em;max-width:40ch}
-.scale{position:relative;margin:76px 0 0;height:14px;background:linear-gradient(90deg,var(--leak) var(--be),var(--vblue) var(--be))}
-.scale span{position:absolute;white-space:nowrap;font-size:15px;line-height:1.2}
-.scale .you{bottom:24px;left:var(--you);transform:translateX(calc(var(--yk)*-1));color:var(--bone);font-weight:500}
-.scale .be{top:26px;left:var(--be);transform:translateX(calc(var(--bk)*-1));color:var(--ash)}
-.scale i{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--bone);left:var(--you);outline:3px solid var(--ink)}
-.calc .lnk{margin-top:76px}
-@media (max-width:900px){.calc{grid-template-columns:1fr}}
-
 /* quote */
 .quote{margin:0;font-size:clamp(28px,3.6vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:25ch;text-indent:-.42em}
 .who{display:flex;align-items:center;gap:18px;margin-top:40px}
@@ -405,30 +380,6 @@ main>section+section{border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="sec" id="break-even">
-  <div class="wrap">
-    <div class="two">
-      <h2 class="h2">Are your ads making money?</h2>
-      <p class="sub">Return on ad spend (ROAS) only means something next to your margin. Put in your own numbers.</p>
-    </div>
-    <div class="calc">
-      <form onsubmit="return false" aria-label="Your numbers">
-        <div class="sl"><div class="sl-top"><label for="c-aov">Average order value</label><output id="o-aov" for="c-aov">$85</output></div><input type="range" id="c-aov" min="15" max="400" step="5" value="85"></div>
-        <div class="sl"><div class="sl-top"><label for="c-mar">Margin after product, shipping and fees</label><output id="o-mar" for="c-mar">55%</output></div><input type="range" id="c-mar" min="15" max="85" step="1" value="55"></div>
-        <div class="sl"><div class="sl-top"><label for="c-sp">Monthly ad spend</label><output id="o-sp" for="c-sp">$30,000</output></div><input type="range" id="c-sp" min="2000" max="250000" step="1000" value="30000"></div>
-        <div class="sl"><div class="sl-top"><label for="c-ro">ROAS, from store orders</label><output id="o-ro" for="c-ro">2.4x</output></div><input type="range" id="c-ro" min="0.5" max="8" step="0.1" value="2.4"></div>
-      </form>
-      <div>
-        <p class="r-k">Left over each month, after ads</p>
-        <p class="r-big" id="r-pr">$9,600</p>
-        <p class="r-msg" id="r-msg" aria-live="polite">You break even at 1.82x. At 2.4x, each order leaves you $11.33 after ads.</p>
-        <div class="scale" id="scale" aria-hidden="true" style="--be:22.7%;--you:30%;--bk:50%;--yk:50%"><i></i><span class="you" id="s-you">You, 2.4x</span><span class="be" id="s-be">Break-even, 1.82x</span></div>
-        <a href="#call" class="lnk" data-cta="ecom-calculator">Check this against your real orders <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="proof">
   <div class="wrap">
     <figure style="margin:0">
@@ -517,23 +468,6 @@ function tabset(list,paint){
 }
 tabset($('.days'),(p,on)=>{p.hidden=!on;p.classList.toggle('in',on);});
 tabset($('.did'),(p,on)=>p.classList.toggle('in',on));
-
-/* break-even: profit = spend x ROAS x margin - spend; break-even ROAS = 1 / margin */
-const usd=(v,d)=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-const ids=['aov','mar','sp','ro'],el={};ids.forEach(k=>el[k]=$('#c-'+k));
-function calc(){
-  const aov=+el.aov.value,m=+el.mar.value/100,sp=+el.sp.value,ro=+el.ro.value;
-  $('#o-aov').textContent=usd(aov);$('#o-mar').textContent=el.mar.value+'%';$('#o-sp').textContent=usd(sp);$('#o-ro').textContent=ro.toFixed(1)+'x';
-  ids.forEach(k=>{const i=el[k];i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%');});
-  const be=1/m,profit=Math.round(sp*ro*m-sp),per=aov*m-aov/ro,r=$('#r-pr');
-  r.textContent=usd(profit);r.classList.toggle('neg',profit<0);
-  $('#r-msg').textContent='You break even at '+be.toFixed(2)+'x. At '+ro.toFixed(1)+'x, each order '+(Math.abs(per)<.005?'covers its ads and nothing more.':per>0?'leaves you '+usd(per,2)+' after ads.':'loses '+usd(-per,2)+' after ads.');
-  const pos=v=>Math.min(100,v/8*100),s=$('#scale').style;
-  s.setProperty('--be',pos(be)+'%');s.setProperty('--you',pos(ro)+'%');
-  s.setProperty('--bk',pos(be)+'%');s.setProperty('--yk',pos(ro)+'%');
-  $('#s-you').textContent='You, '+ro.toFixed(1)+'x';$('#s-be').textContent='Break-even, '+be.toFixed(2)+'x';
-}
-ids.forEach(k=>el[k].addEventListener('input',calc));calc();
 
 /* form: same endpoint and fields as the main page */
 const form=$('#form'),btn=$('#formBtn'),bt=btn.querySelector('.fb-t'),LABEL=bt.textContent,note=$('#formNote'),NOTE=note.textContent;
