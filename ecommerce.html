@@ -98,16 +98,43 @@ main>section+section{border-top:1px solid var(--line)}
 .same .ad::after{content:"";position:absolute;left:14%;width:56%;top:64%;height:7%;border-radius:3px;background:#0A0A0F;opacity:.7}
 .same .ad i{position:absolute;left:14%;bottom:9%;padding:5px 9px;border-radius:99px;background:#0A0A0F;color:var(--bone);font:500 12px/1 var(--f);font-style:normal}
 .ad svg{position:absolute;inset:0;width:100%;height:100%}
-.cr+.ugc{margin-top:clamp(44px,5vw,64px)}
-.ugc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px;padding-top:28px;border-top:1px solid var(--line);align-items:baseline}
-.ugc h3{font-size:clamp(25px,2.9vw,42px);line-height:1.08;letter-spacing:-.042em}
-.ugc p{margin:0;color:var(--ash);max-width:52ch}
-@media (max-width:760px){.crt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.crt::-webkit-scrollbar{display:none}.ct{flex:0 0 38%;scroll-snap-align:start}.ugc{grid-template-columns:1fr}}
+@media (max-width:760px){.crt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.crt::-webkit-scrollbar{display:none}.ct{flex:0 0 38%;scroll-snap-align:start}}
 
 /* tracking */
 .trk{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px clamp(48px,7vw,110px);margin-top:clamp(52px,6vw,84px);align-items:center}
 .trk .rc{margin:0 auto 0 0}
 @media (max-width:900px){.trk{grid-template-columns:1fr}}
+
+/* ugc */
+.ug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:clamp(52px,6vw,84px)}
+.ph{margin:0}
+.ph>div{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1B1B22;border:1px solid var(--line-2)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph b{position:absolute;left:10%;right:10%;top:13%;text-align:center;font:500 clamp(13px,1.15vw,16px)/1.3 var(--f);letter-spacing:-.01em;color:#0A0A0F}
+.ph b span{background:var(--bone);padding:3px 7px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ph i{position:absolute;left:10%;right:10%;bottom:6%;height:3px;border-radius:2px;background:rgba(245,245,240,.25)}
+.ph i::after{content:"";display:block;height:100%;width:var(--w);background:var(--bone);border-radius:2px}
+.ph figcaption{margin-top:12px}
+.ph figcaption strong{display:block;font-weight:500;font-size:18px;letter-spacing:-.015em}
+.ph figcaption span{color:var(--ash);font-size:15px}
+.ug+.fine{margin-top:18px}
+.steps{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px clamp(20px,2.4vw,36px);counter-reset:s}
+.steps li{counter-increment:s;padding-top:18px;border-top:1px solid var(--line-2)}
+.steps li::before{content:counter(s);display:block;color:#7FB0FF;font:500 15px/1 var(--f);margin-bottom:14px}
+.steps b{display:block;font-weight:500;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em;line-height:1.2}
+.steps p{margin:8px 0 0;color:var(--ash);font-size:16px;line-height:1.45}
+.cuts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;margin-top:clamp(56px,6vw,88px);padding-top:32px;border-top:1px solid var(--line)}
+.cuts h3{font-size:clamp(25px,2.9vw,42px);line-height:1.08;letter-spacing:-.042em;max-width:14ch}
+.cuts p{margin:0;color:var(--ash);max-width:50ch}
+.cut-g{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;align-items:center;font-size:15px}
+.cut-g span{color:var(--ash)}
+.cut-g em{font-style:normal;text-align:center;color:var(--ash)}
+.cut-g s{display:block;justify-self:center;height:56px;border-radius:5px;background:var(--vblue);text-decoration:none}
+.cut-g s.r1{aspect-ratio:9/16}.cut-g s.r2{aspect-ratio:4/5}.cut-g s.r3{aspect-ratio:1}
+.cuts .cut-n{margin:22px 0 0;color:var(--bone);font-size:clamp(18px,1.6vw,21px);letter-spacing:-.015em}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.cuts{grid-template-columns:1fr}}
+@media (max-width:760px){.ug{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.ug::-webkit-scrollbar{display:none}.ph{flex:0 0 56%;scroll-snap-align:start}}
+@media (max-width:460px){.steps{grid-template-columns:1fr}}
 
 /* searches */
 .srch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px clamp(48px,7vw,110px);align-items:start}
@@ -281,7 +308,32 @@ main>section+section{border-top:1px solid var(--line)}
       <div><p class="cr-h">One ad in five colours <b class="bad">Meta sees 1 idea</b></p><div class="crt same"><figure class="ct"><div class="ad" style="background:#F5F5F0"><i>30% off</i></div></figure><figure class="ct"><div class="ad" style="background:#E8EFFD"><i>30% off</i></div></figure><figure class="ct"><div class="ad" style="background:#F6DCDC"><i>30% off</i></div></figure><figure class="ct"><div class="ad" style="background:#DFE9D6"><i>30% off</i></div></figure><figure class="ct"><div class="ad" style="background:#F2E5C9"><i>30% off</i></div></figure></div></div>
       <div><p class="cr-h">Five different ideas <b class="ok">Meta sees 5</b></p><div class="crt diff"><figure class="ct"><div class="ad"><svg viewBox="0 0 80 100"><rect width="80" height="100" fill="#D9D6CE"/><circle cx="40" cy="34" r="11" fill="#0A0A0F"/><path d="M18 100c2-30 10-44 22-44s20 14 22 44z" fill="#0A0A0F"/><circle cx="40" cy="80" r="9" fill="#F5F5F0"/><path d="M37 75v10l8-5z" fill="#0A0A0F"/></svg></div><figcaption>Worn by a customer</figcaption></figure><figure class="ct"><div class="ad"><svg viewBox="0 0 80 100"><rect width="80" height="100" fill="#F5F5F0"/><g stroke="#0A0A0F" stroke-width="1.4" opacity=".55"><path d="M4 0v100"/><path d="M10 0v100"/><path d="M16 0v100"/><path d="M22 0v100"/><path d="M28 0v100"/><path d="M34 0v100"/><path d="M40 0v100"/><path d="M46 0v100"/><path d="M52 0v100"/><path d="M58 0v100"/><path d="M64 0v100"/><path d="M70 0v100"/><path d="M76 0v100"/><path d="M0 4h80"/><path d="M0 10h80"/><path d="M0 16h80"/><path d="M0 22h80"/><path d="M0 28h80"/><path d="M0 34h80"/><path d="M0 40h80"/><path d="M0 46h80"/><path d="M0 52h80"/><path d="M0 58h80"/><path d="M0 64h80"/><path d="M0 70h80"/><path d="M0 76h80"/><path d="M0 82h80"/><path d="M0 88h80"/><path d="M0 94h80"/></g><circle cx="40" cy="50" r="22" fill="none" stroke="#2563EB" stroke-width="3"/></svg></div><figcaption>The fabric up close</figcaption></figure><figure class="ct"><div class="ad"><svg viewBox="0 0 80 100"><rect width="80" height="100" fill="#2563EB"/><text x="40" y="58" text-anchor="middle" font-family="Geist,sans-serif" font-weight="600" font-size="26" fill="#F5F5F0" letter-spacing="-1.5">$49</text><text x="40" y="74" text-anchor="middle" font-family="Geist,sans-serif" font-size="8" fill="#F5F5F0" opacity=".8">was $70</text></svg></div><figcaption>The price</figcaption></figure><figure class="ct"><div class="ad"><svg viewBox="0 0 80 100"><rect width="80" height="100" fill="#F5F5F0"/><text x="12" y="30" font-size="11" fill="#0A0A0F" letter-spacing="1">★★★★★</text><g fill="#0A0A0F" opacity=".75"><rect x="12" y="42" width="56" height="5" rx="2"/><rect x="12" y="53" width="50" height="5" rx="2"/><rect x="12" y="64" width="38" height="5" rx="2"/></g><circle cx="18" cy="84" r="6" fill="#0A0A0F"/><rect x="28" y="81" width="24" height="5" rx="2" fill="#0A0A0F" opacity=".5"/></svg></div><figcaption>A customer review</figcaption></figure><figure class="ct"><div class="ad"><svg viewBox="0 0 80 100"><rect width="80" height="100" fill="#0A0A0F"/><g transform="translate(17 0)"><circle cx="0" cy="34" r="5" fill="#F5F5F0"/><path d="M-8 76l3-34h10l3 34z" fill="#F5F5F0" opacity="1"/></g><g transform="translate(40 0)"><circle cx="0" cy="34" r="5" fill="#F5F5F0"/><path d="M-8 76l3-34h10l3 34z" fill="#F5F5F0" opacity="0.75"/></g><g transform="translate(63 0)"><circle cx="0" cy="34" r="5" fill="#F5F5F0"/><path d="M-8 76l3-34h10l3 34z" fill="#F5F5F0" opacity="0.5"/></g></svg></div><figcaption>Three ways to wear it</figcaption></figure></div></div>
     </div>
-    <div class="ugc"><h3>UGC videos</h3><p>Our creator partners film real people wearing, using and unboxing your products. We write the brief and cut the videos for each placement.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="ugc">
+  <div class="wrap">
+    <div class="two">
+      <h2 class="h2">UGC videos, made by real creators.</h2>
+      <p class="sub">People buy from people who look like them. Our creator partners film your products the way customers talk about them, and we turn each video into ads for Meta, TikTok and YouTube.</p>
+    </div>
+    <div class="ug"><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#3B3440"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#3B3440" opacity=".55"/></svg><b><span>I tried it in three sizes so you don't have to</span></b><i style="--w:62%"></i></div><figcaption><strong>Try-on</strong></figcaption></figure><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#2E3A3A"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#2E3A3A" opacity=".55"/></svg><b><span>Opening my order from the brand everyone's asking about</span></b><i style="--w:35%"></i></div><figcaption><strong>Unboxing</strong></figcaption></figure><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#3A3530"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#3A3530" opacity=".55"/></svg><b><span>Two months later, here's how it held up</span></b><i style="--w:80%"></i></div><figcaption><strong>Review</strong></figcaption></figure><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#2C3140"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#2C3140" opacity=".55"/></svg><b><span>One shirt, three outfits for the week</span></b><i style="--w:50%"></i></div><figcaption><strong>How I style it</strong></figcaption></figure></div>
+    <p class="fine">Example video ideas for a clothing brand.</p>
+    <ol class="steps">
+      <li><b>Brief</b><p>We pick the angles from what your customers say and what's already selling.</p></li>
+      <li><b>Match</b><p>We choose creators who look and sound like your buyers.</p></li>
+      <li><b>Film</b><p>Creators shoot with your products at home, the way real customers would.</p></li>
+      <li><b>Edit</b><p>We cut each video with captions and sound for every placement.</p></li>
+      <li><b>Test</b><p>We run them as ads, keep the hooks that sell and brief the next round.</p></li>
+    </ol>
+    <div class="cuts">
+      <h3>One video becomes many ads.</h3>
+      <div>
+        <p>We film more than one opening for each video. Each opening is a new ad, cut for every placement, so Meta has more to test from one shoot.</p>
+        <div class="cut-g" aria-hidden="true"><span></span><em>9:16</em><em>4:5</em><em>1:1</em><span>Opening 1</span><s class="r1"></s><s class="r2"></s><s class="r3"></s><span>Opening 2</span><s class="r1"></s><s class="r2"></s><s class="r3"></s><span>Opening 3</span><s class="r1"></s><s class="r2"></s><s class="r3"></s></div>
+        <p class="cut-n">3 openings × 3 sizes = 9 ads from one video.</p>
+      </div>
+    </div>
   </div>
 </section>
 
