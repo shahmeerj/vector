@@ -51,27 +51,62 @@ main>section+section{border-top:1px solid var(--line)}
 @media (max-width:900px){.hero-top{grid-template-columns:1fr}}
 
 
-/* hero strip: real work frames on a slow loop */
-.strip{margin-top:clamp(48px,5vw,72px);overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
-.strip-t{display:flex;gap:16px;width:max-content}
-.strip img{display:block;height:clamp(150px,16vw,230px);width:auto;border-radius:12px;background:#1B1B22}
-@media (prefers-reduced-motion:no-preference){
-  .strip-t{animation:slide 60s linear infinite}
-  .strip:hover .strip-t{animation-play-state:paused}
-  @keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
-}
-@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto;scrollbar-width:none}.strip-t>.dup{display:none}}
-
-/* the six services, which also link to their sections */
-.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(56px,6vw,88px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.svcs a{display:block;height:100%;box-sizing:border-box;padding:22px 24px 26px 0;border-bottom:1px solid var(--line);transition:color .3s}
-.svcs li:not(:nth-child(3n+1)) a{padding-left:24px;border-left:1px solid var(--line)}
-.svcs b{display:block;font-weight:500;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.025em;line-height:1.2}
-.svcs span{display:block;margin-top:6px;color:var(--ash);font-size:16px;line-height:1.45}
-.svcs a:hover b{color:#7FB0FF}
-.svcs a:focus-visible{outline:2px solid var(--vblue-2);outline-offset:-2px}
-@media (max-width:860px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.svcs li:not(:nth-child(3n+1)) a{padding-left:0;border-left:0}.svcs li:nth-child(even) a{padding-left:20px;border-left:1px solid var(--line)}}
-@media (max-width:520px){.svcs{grid-template-columns:1fr}.svcs li:nth-child(even) a{padding-left:0;border-left:0}.svcs a{padding:18px 0 20px}}
+/* hero: six services drawn as the screens they live on */
+.svx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin:clamp(56px,6vw,88px) 0 0;padding:0;list-style:none}
+.svx a{display:block;border-radius:18px;transition:transform .5s var(--e)}
+.svx a:hover{transform:translateY(-3px)}
+.svx a:hover b{color:#7FB0FF}
+.svx a:focus-visible{outline:2px solid var(--vblue-2);outline-offset:4px}
+.sv{position:relative;height:250px;border-radius:18px;background:#15151B;border:1px solid var(--line);overflow:hidden;color:#0A0A0F}
+.svx b{display:block;margin-top:16px;font-weight:500;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em}
+.svx span.l2{display:block;margin-top:4px;color:var(--ash);font-size:15px;line-height:1.45}
+.pn{position:absolute;background:var(--bone);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.sv img{display:block;object-fit:cover}
+/* google */
+.g-q{left:20px;right:20px;top:20px;padding:10px 16px;border-radius:99px;font-size:14px;display:flex;align-items:center;gap:10px}
+.g-q::before{content:"";width:11px;height:11px;border:2px solid #55555e;border-radius:50%;flex:none}
+.g-r{left:20px;right:20px;top:74px;padding:14px 16px 16px;font-size:13px;line-height:1.35}
+.g-r small{display:block;color:#55555e;font-size:12px}
+.g-r small strong{color:#0A0A0F;font-weight:600}
+.g-r em{display:block;font-style:normal;color:#1A4BC4;font-size:16px;letter-spacing:-.01em;margin:4px 0}
+.g-r p{margin:0;color:#3a3a42}
+.g-r ul{display:flex;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.g-r li{padding:4px 10px;border-radius:99px;border:1px solid #cfcfc7;font-size:12px;color:#1A4BC4}
+/* meta: an ad set where every ad is a different idea */
+.m-s{left:20px;right:20px;top:20px;bottom:20px;padding:12px 14px;font-size:13px}
+.m-s>small{display:flex;justify-content:space-between;color:#55555e;font-size:12px;margin-bottom:6px}
+.m-r{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #e2e2da}
+.m-r img{width:28px;height:28px;border-radius:6px}
+.m-r span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-r i{width:26px;height:15px;border-radius:99px;background:#2563EB;position:relative;flex:none}
+.m-r i::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+/* creatives */
+.c-a,.c-b,.c-c{position:absolute;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.c-a{left:18px;top:22px;width:58%;aspect-ratio:16/9;transform:rotate(-3deg)}
+.c-b{right:18px;top:40px;width:34%;aspect-ratio:1;transform:rotate(4deg)}
+.c-c{left:30%;bottom:-6px;width:44%;aspect-ratio:16/9;transform:rotate(1.5deg)}
+/* ugc */
+.u-p{position:absolute;left:50%;top:18px;width:122px;height:250px;transform:translateX(-50%);border-radius:20px;border:4px solid #2a2a33;overflow:hidden;background:#000}
+.u-p img{width:100%;height:100%}
+.u-p::after{content:"";position:absolute;left:10px;right:10px;bottom:12px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--bone) 40%,rgba(245,245,240,.3) 40%)}
+.u-c{position:absolute;left:calc(50% + 34px);top:52px;box-shadow:0 10px 24px rgba(0,0,0,.4);padding:6px 10px;border-radius:99px;background:var(--bone);font-size:12px;white-space:nowrap}
+.u-c2{left:auto;right:calc(50% + 34px);top:156px}
+/* retention */
+.r-m{left:20px;right:20px;padding:11px 14px 12px;font-size:13px;line-height:1.35}
+.r-m small{display:flex;align-items:center;gap:6px;color:#55555e;font-size:12px;margin-bottom:3px}
+.r-m small svg{width:13px;height:13px}
+.r-1{top:22px;right:44px}.r-2{top:96px;left:44px}.r-3{top:170px;right:56px}
+/* store */
+.s-pg{left:20px;right:20px;top:20px;bottom:20px;display:grid;grid-template-columns:44% 1fr;gap:14px;padding:12px;font-size:13px}
+.s-pg img{width:100%;height:100%;border-radius:8px}
+.s-pg strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.s-pg p{margin:4px 0 0;color:#55555e;font-size:12px}
+.s-sz{display:flex;gap:5px;margin-top:12px}
+.s-sz u{text-decoration:none;width:24px;height:24px;display:grid;place-items:center;border:1px solid #cfcfc7;border-radius:6px;font-size:11px}
+.s-sz u.on{border-color:#0A0A0F;border-width:1.5px}
+.s-bt{display:block;margin-top:12px;padding:9px 0;border-radius:8px;background:#0A0A0F;color:var(--bone);text-align:center;font-size:12px}
+@media (max-width:980px){.svx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.svx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.svx::-webkit-scrollbar{display:none}.svx li{flex:0 0 80%;scroll-snap-align:start}}
 .logos{margin-top:clamp(64px,7vw,104px)}
 .logos p{font-size:14px;color:var(--mute);margin:0 0 24px}
 .logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
@@ -267,15 +302,34 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
       </div>
     </div>
   </div>
-  <div class="strip" aria-hidden="true"><div class="strip-t"><img src="assets/work/levis.jpg" alt="" width="720" height="720"><img src="assets/work/faisal.jpg" alt="" width="960" height="540"><img src="assets/work/knorr.jpg" alt="" width="720" height="720"><img src="assets/work/zero.jpg" alt="" width="960" height="540"><img src="assets/work/heytv.jpg" alt="" width="960" height="540"><img class="dup" src="assets/work/levis.jpg" alt="" width="720" height="720"><img class="dup" src="assets/work/faisal.jpg" alt="" width="960" height="540"><img class="dup" src="assets/work/knorr.jpg" alt="" width="720" height="720"><img class="dup" src="assets/work/zero.jpg" alt="" width="960" height="540"><img class="dup" src="assets/work/heytv.jpg" alt="" width="960" height="540"></div></div>
   <div class="wrap">
-    <ul class="svcs">
-      <li><a href="#creative"><b>Meta ads and creative</b><span>Ads in many formats, judged by sales.</span></a></li>
-      <li><a href="#ugc"><b>UGC videos</b><span>Real creators, with our partner Hookd.</span></a></li>
-      <li><a href="#search"><b>Google ads</b><span>Searches that bring new customers.</span></a></li>
-      <li><a href="#retention"><b>Email, SMS and WhatsApp</b><span>Messages that bring shoppers back.</span></a></li>
-      <li><a href="#tracking"><b>Tracking</b><span>Sales data your ads can learn from.</span></a></li>
-      <li><a href="#store"><b>Your store</b><span>Pages, sales and theme, managed.</span></a></li>
+    <ul class="svx">
+      <li><a href="#creative"><div class="sv" aria-hidden="true">
+        <div class="pn m-s"><small><span>New customers ad set</span><span>Active</span></small>
+          <div class="m-r"><img src="assets/work/knorr.jpg" alt=""><span>Recipe video</span><i></i></div>
+          <div class="m-r"><img src="assets/work/levis.jpg" alt=""><span>Creator outfit video</span><i></i></div>
+          <div class="m-r"><img src="assets/work/faisal.jpg" alt=""><span>Hosted series</span><i></i></div>
+          <div class="m-r"><img src="assets/work/zero.jpg" alt=""><span>Store walkthrough</span><i></i></div>
+        </div></div><b>Meta ads</b><span class="l2">Every ad a different idea, judged by sales.</span></a></li>
+      <li><a href="#creative"><div class="sv" aria-hidden="true">
+        <img class="c-a" src="assets/work/heytv.jpg" alt=""><img class="c-b" src="assets/work/knorr.jpg" alt=""><img class="c-c" src="assets/work/faisal.jpg" alt="">
+        </div><b>Creatives</b><span class="l2">Videos, shows and statics made by our team.</span></a></li>
+      <li><a href="#ugc"><div class="sv" aria-hidden="true">
+        <div class="u-p"><img src="assets/work/ugc.jpg" alt=""></div>
+        <span class="u-c">Filmed by a creator</span><span class="u-c u-c2">Cut for Reels</span>
+        </div><b>UGC videos</b><span class="l2">Real creators, with our partner Hookd.</span></a></li>
+      <li><a href="#search"><div class="sv" aria-hidden="true">
+        <div class="pn g-q">linen co-ord set</div>
+        <div class="pn g-r"><small><strong>Sponsored</strong> yourstore.com</small><em>Linen Co-ord Sets | New Season</em><p>Breathable linen in 6 colours. Free delivery and easy returns.</p><ul><li>New in</li><li>Best sellers</li><li>Sale</li></ul></div>
+        </div><b>Google ads</b><span class="l2">Searches that bring new customers.</span></a></li>
+      <li><a href="#retention"><div class="sv" aria-hidden="true">
+        <div class="pn r-m r-1"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small>Your linen set is still in your cart.</div>
+        <div class="pn r-m r-2"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small>Pick up where you left off. Your cart is saved.</div>
+        <div class="pn r-m r-3"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg>WhatsApp</small>New in: the summer edit is live.</div>
+        </div><b>Email, SMS and WhatsApp</b><span class="l2">Messages that bring shoppers back.</span></a></li>
+      <li><a href="#store"><div class="sv" aria-hidden="true">
+        <div class="pn s-pg"><img src="assets/work/product.jpg" alt=""><div><p>New in</p><strong>Denim shirt</strong><p>Light wash, regular fit</p><div class="s-sz"><u>S</u><u class="on">M</u><u>L</u><u>XL</u></div><span class="s-bt">Add to cart</span></div></div>
+        </div><b>Website management</b><span class="l2">Pages, sales, theme and apps, managed.</span></a></li>
     </ul>
     <div class="logos">
       <p>Brands our team has worked with</p>
