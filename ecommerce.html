@@ -96,22 +96,16 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
   .reel{flex:none;width:calc(240px*var(--ar));max-width:82vw;scroll-snap-align:start}
 }
 
-/* ugc with Hookd */
-.ug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:clamp(52px,6vw,84px)}
-.ph{margin:0}
-.ph>div{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#1B1B22;border:1px solid var(--line-2)}
-.ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph b{position:absolute;left:10%;right:10%;top:13%;text-align:center;font:500 clamp(13px,1.15vw,16px)/1.3 var(--f);letter-spacing:-.01em;color:#0A0A0F}
-.ph b span{background:var(--bone);padding:3px 7px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ph i{position:absolute;left:10%;right:10%;bottom:6%;height:3px;border-radius:2px;background:rgba(245,245,240,.25)}
-.ph i::after{content:"";display:block;height:100%;width:var(--w);background:var(--bone);border-radius:2px}
-.ph figcaption{margin-top:12px}
-.ph figcaption strong{display:block;font-weight:500;font-size:18px;letter-spacing:-.015em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,48px);margin:clamp(48px,5vw,72px) 0 0}
-.facts div{padding-top:18px;border-top:1px solid var(--line-2)}
+/* ugc with Hookd, inside the creative section */
+.ugc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(48px,7vw,110px);margin-top:clamp(72px,8vw,120px);padding-top:clamp(40px,4vw,56px);border-top:1px solid var(--line)}
+.ugc h4{margin:0;font-size:clamp(30px,3.4vw,48px);line-height:1.04;letter-spacing:-.045em;font-weight:500;max-width:12ch}
+.ugc .sub{margin-top:20px;max-width:40ch}
+.facts{margin:0;display:grid;gap:0}
+.facts div{padding:20px 0;border-top:1px solid var(--line-2)}
+.facts div:last-child{border-bottom:1px solid var(--line-2)}
 .facts dt{font-weight:500;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em;line-height:1.2}
-.facts dd{margin:8px 0 0;color:var(--ash);font-size:16px;line-height:1.45;max-width:34ch}
-@media (max-width:760px){.ug{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.ug::-webkit-scrollbar{display:none}.ph{flex:0 0 56%;scroll-snap-align:start}.facts{grid-template-columns:1fr}}
+.facts dd{margin:6px 0 0;color:var(--ash);font-size:16px;line-height:1.45;max-width:44ch}
+@media (max-width:860px){.ugc{grid-template-columns:1fr}}
 
 /* searches */
 .srch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px clamp(48px,7vw,110px);align-items:start}
@@ -289,21 +283,17 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
       <div class="reel-r"><figure class="reel" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Gen-Z Slang</b><span>Hosted series with Faisal Qureshi</span></figcaption></figure><figure class="reel" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>HeyTV</b><span>Gen Z reacts, a series</span></figcaption></figure></div>
     </div>
     <p class="fine">Videos made by our team.</p>
-  </div>
-</section>
-
-<section class="sec" id="ugc">
-  <div class="wrap">
-    <div class="two">
-      <h3 class="h2">UGC videos with our partner Hookd.</h3>
-      <p class="sub">Hookd has a handpicked network of UGC creators. They film your products the way customers talk about them, and we run the videos as ads on Meta, TikTok and YouTube.</p>
+    <div class="ugc" id="ugc">
+      <div>
+        <h4>UGC videos with our partner Hookd.</h4>
+        <p class="sub">Hookd has a handpicked network of UGC creators. They film your products the way customers talk about them, and we run the videos as ads on Meta, TikTok and YouTube.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Vetted creators</dt><dd>Every creator in Hookd's network is checked before they film for a brand.</dd></div>
+        <div><dt>You choose who films</dt><dd>You get a shortlist matched to your brand and pick your favourites.</dd></div>
+        <div><dt>Yours to run</dt><dd>Full rights to use the videos in ads, on every platform.</dd></div>
+      </dl>
     </div>
-    <div class="ug"><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#2E3A3A"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#2E3A3A" opacity=".55"/></svg><b><span>Opening my order from the brand everyone's asking about</span></b><i style="--w:35%"></i></div><figcaption><strong>Unboxing</strong></figcaption></figure><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#3B3440"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#3B3440" opacity=".55"/></svg><b><span>Let's see how it moves</span></b><i style="--w:62%"></i></div><figcaption><strong>Product in action</strong></figcaption></figure><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#3A3530"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#3A3530" opacity=".55"/></svg><b><span>Two months later, here's how it held up</span></b><i style="--w:80%"></i></div><figcaption><strong>Review</strong></figcaption></figure><figure class="ph"><div><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#2C3140"/><circle cx="45" cy="78" r="13" fill="#F5F5F0" opacity=".9"/><path d="M14 160c3-38 15-56 31-56s28 18 31 56z" fill="#F5F5F0" opacity=".9"/><rect x="31" y="110" width="28" height="34" rx="4" fill="#2C3140" opacity=".55"/></svg><b><span>POV: you found the work shirt that doesn't crease</span></b><i style="--w:50%"></i></div><figcaption><strong>POV</strong></figcaption></figure></div>
-    <dl class="facts">
-      <div><dt>Vetted creators</dt><dd>Every creator in Hookd's network is checked before they film for a brand.</dd></div>
-      <div><dt>You choose who films</dt><dd>You get a shortlist matched to your brand and pick your favourites.</dd></div>
-      <div><dt>Yours to run</dt><dd>Full rights to use the videos in ads, on every platform.</dd></div>
-    </dl>
   </div>
 </section>
 
