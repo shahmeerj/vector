@@ -42,7 +42,13 @@ main>section+section{border-top:1px solid var(--line)}
 .nav .btn{min-height:44px}
 
 /* hero */
-.hero{padding-top:clamp(128px,13vw,184px);padding-bottom:clamp(56px,6vw,88px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(128px,13vw,184px);padding-bottom:clamp(56px,6vw,88px)}
+/* hero backdrop: a fine grid that fades out, lit by two blue glows */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;
+  -webkit-mask:radial-gradient(ellipse 80% 60% at 70% 20%,#000 0%,transparent 75%);mask:radial-gradient(ellipse 80% 60% at 70% 20%,#000 0%,transparent 75%);opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(ellipse 55% 45% at 82% 8%,rgba(37,99,235,.38),transparent 70%),radial-gradient(ellipse 50% 40% at 15% 62%,rgba(37,99,235,.16),transparent 70%)}
 .kicker{font-size:15px;color:var(--ash);margin:0}
 .hero h1{font-size:clamp(52px,8.4vw,128px);line-height:.94;letter-spacing:-.058em;margin-top:22px;max-width:11ch}
 .hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px clamp(40px,6vw,96px);align-items:end}
@@ -57,7 +63,7 @@ main>section+section{border-top:1px solid var(--line)}
 .svx a:hover{transform:translateY(-3px)}
 .svx a:hover b{color:#7FB0FF}
 .svx a:focus-visible{outline:2px solid var(--vblue-2);outline-offset:4px}
-.sv{position:relative;height:250px;border-radius:18px;background:#15151B;border:1px solid var(--line);overflow:hidden;color:#0A0A0F}
+.sv{position:relative;height:250px;border-radius:18px;background:rgba(21,21,27,.86);backdrop-filter:blur(6px);border:1px solid var(--line);overflow:hidden;color:#0A0A0F}
 .svx b{display:block;margin-top:16px;font-weight:500;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em}
 .svx span.l2{display:block;margin-top:4px;color:var(--ash);font-size:15px;line-height:1.45}
 .pn{position:absolute;background:var(--bone);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
