@@ -11,18 +11,18 @@ gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analy
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HTP7QW4');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>E-commerce ads, email and SMS · Vector</title>
-<meta name="description" content="Vector runs Google, Meta, email and SMS for e-commerce brands, and judges all of it by the orders in your store. Get a free audit.">
+<title>E-commerce growth · Vector</title>
+<meta name="description" content="Vector grows e-commerce brands end to end: Meta ads and creative, UGC videos, Google, email and SMS, tracking and your store. Get a free audit.">
 <link rel="canonical" href="https://meetvector.co/ecommerce">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vector">
 <meta property="og:url" content="https://meetvector.co/ecommerce">
-<meta property="og:title" content="Vector · Your ads should turn a profit.">
-<meta property="og:description" content="Google, Meta, email and SMS for e-commerce brands, judged by the orders in your store.">
+<meta property="og:title" content="Vector · We grow online stores, end to end.">
+<meta property="og:description" content="Meta creative, Google, retention, tracking and your store, run by one team.">
 <meta property="og:image" content="https://meetvector.co/assets/og-ecommerce.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vector: Your ads should turn a profit.">
+<meta property="og:image:alt" content="Vector: We grow online stores, end to end.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://meetvector.co/assets/og-ecommerce.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -31,7 +31,7 @@ gtag('consent','default',{ad_storage:g,ad_user_data:g,ad_personalization:g,analy
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/vector.css">
 <style>
-/* E-commerce landing page. Vector's frame (vector.css) plus one object, the receipt. */
+/* E-commerce landing page. Vector's frame (vector.css); paper slips carry the examples. */
 :root{--leak:#E5484D;--mute:#8E8E99}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 main>section+section{border-top:1px solid var(--line)}
@@ -42,56 +42,121 @@ main>section+section{border-top:1px solid var(--line)}
 .nav .btn{min-height:44px}
 
 /* hero */
-.hero{padding-top:clamp(120px,12vw,168px);padding-bottom:clamp(48px,5vw,72px);overflow:hidden}
-.hero-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(48px,6vw,96px);align-items:center}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(128px,13vw,184px);padding-bottom:clamp(56px,6vw,88px)}
+/* hero backdrop: the moving dots from the main page */
+#field{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 50% 32% at 22% 22%,rgba(10,10,15,.72),rgba(10,10,15,0) 75%),radial-gradient(ellipse 26% 14% at 76% 26%,rgba(10,10,15,.7),rgba(10,10,15,0) 80%),linear-gradient(180deg,rgba(10,10,15,0) 85%,var(--ink))}
+.hero>.wrap{position:relative;z-index:2}
 .kicker{font-size:15px;color:var(--ash);margin:0}
-.hero h1{font-size:clamp(50px,7.5vw,108px);line-height:.96;letter-spacing:-.055em;margin-top:22px}
-.hero-sub{color:var(--ash);font-size:clamp(17px,1.45vw,20px);max-width:40ch;margin:30px 0 0}
-.ctas span{color:var(--ash);font-size:15px}
+.hero h1{font-size:clamp(52px,8.4vw,128px);line-height:.94;letter-spacing:-.058em;margin-top:22px;max-width:11ch}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px clamp(40px,6vw,96px);align-items:end}
+.hero-sub{color:var(--ash);font-size:clamp(17px,1.45vw,20px);max-width:36ch;margin:0}
+.hero .ctas{margin-top:28px}
+@media (max-width:900px){.hero-top{grid-template-columns:1fr}}
 
-.rc{position:relative;width:100%;max-width:400px;margin-inline:auto;transform:rotate(1.6deg);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
-.rc-p{clip-path:inset(0 0 2px 0);background:var(--bone);color:#0A0A0F;padding:30px 28px 44px;font:500 14px/1.4 var(--m);
-  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
-.rc-r{display:flex;justify-content:space-between;gap:16px;padding:7px 0}
-.rc-r span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-.rc-h{font:500 22px/1.2 var(--f);letter-spacing:-.03em;margin:0 0 12px}
-.rc-q{margin:16px 0 4px;padding-top:18px;border-top:1.5px dashed #b9b9b0;color:#55555e}
-.rc-r i{display:inline-flex;width:18px;height:18px;margin-right:10px;vertical-align:-4px}
-.rc-r i svg{width:18px;height:18px}
-.rc-t{margin-top:10px;padding-top:14px;border-top:1.5px dashed #b9b9b0}
-.rc-bad{color:#C4282E}
-.rc-ok{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px -12px 0;padding:14px 12px;background:#0A0A0F;color:var(--bone)}
-.rc-ok b{font:500 30px/1 var(--f);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:no-preference){
-  .js .rc-p{animation:feed 2.6s cubic-bezier(.3,.1,.2,1) .25s both}
-  @keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 2px 0)}}
-  .js .rc-ok{animation:stamp .5s var(--e) 2.7s both}
-  @keyframes stamp{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-}
+
+/* hero: six services drawn as the screens they live on */
+.svx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin:clamp(56px,6vw,88px) 0 0;padding:0;list-style:none}
+.svx a{display:block;border-radius:18px;transition:transform .5s var(--e)}
+.svx a:hover{transform:translateY(-3px)}
+.svx a:hover b{color:#7FB0FF}
+.svx a:focus-visible{outline:2px solid var(--vblue-2);outline-offset:4px}
+.sv{position:relative;height:250px;border-radius:18px;background:rgba(21,21,27,.9);border:1px solid var(--line);overflow:hidden;color:#0A0A0F}
+.svx b{display:block;margin-top:16px;font-weight:500;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em}
+.svx span.l2{display:block;margin-top:4px;color:var(--ash);font-size:15px;line-height:1.45}
+.pn{position:absolute;background:var(--bone);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.sv img{display:block;object-fit:cover}
+/* google */
+.g-q{left:20px;right:20px;top:20px;padding:10px 16px;border-radius:99px;font-size:14px;display:flex;align-items:center;gap:10px}
+.g-q::before{content:"";width:11px;height:11px;border:2px solid #55555e;border-radius:50%;flex:none}
+.g-r{left:20px;right:20px;top:74px;padding:14px 16px 16px;font-size:13px;line-height:1.35}
+.g-r small{display:block;color:#55555e;font-size:12px}
+.g-r small strong{color:#0A0A0F;font-weight:600}
+.g-r em{display:block;font-style:normal;color:#1A4BC4;font-size:16px;letter-spacing:-.01em;margin:4px 0}
+.g-r p{margin:0;color:#3a3a42}
+.g-r ul{display:flex;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.g-r li{padding:4px 10px;border-radius:99px;border:1px solid #cfcfc7;font-size:12px;color:#1A4BC4}
+/* meta: an ad set where every ad is a different idea */
+.m-s{left:20px;right:20px;top:20px;bottom:20px;padding:12px 14px;font-size:13px}
+.m-s>small{display:flex;justify-content:space-between;color:#55555e;font-size:12px;margin-bottom:6px}
+.m-r{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid #e2e2da}
+.m-r img{width:28px;height:28px;border-radius:6px}
+.m-r span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-r i{width:26px;height:15px;border-radius:99px;background:#2563EB;position:relative;flex:none}
+.m-r i::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+/* creatives */
+.c-a,.c-b,.c-c{position:absolute;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.c-a{left:18px;top:22px;width:58%;aspect-ratio:16/9;transform:rotate(-3deg)}
+.c-b{right:18px;top:40px;width:34%;aspect-ratio:1;transform:rotate(4deg)}
+.c-c{left:30%;bottom:-6px;width:44%;aspect-ratio:16/9;transform:rotate(1.5deg)}
+/* ugc */
+.u-p{position:absolute;left:50%;top:18px;width:122px;height:250px;transform:translateX(-50%);border-radius:20px;border:4px solid #2a2a33;overflow:hidden;background:#000}
+.u-p img{width:100%;height:100%}
+.u-p::after{content:"";position:absolute;left:10px;right:10px;bottom:12px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--bone) 40%,rgba(245,245,240,.3) 40%)}
+.u-c{position:absolute;left:calc(50% + 34px);top:52px;box-shadow:0 10px 24px rgba(0,0,0,.4);padding:6px 10px;border-radius:99px;background:var(--bone);font-size:12px;white-space:nowrap}
+.u-c2{left:auto;right:calc(50% + 34px);top:156px}
+/* retention */
+.r-m{left:20px;right:20px;padding:11px 14px 12px;font-size:13px;line-height:1.35}
+.r-m small{display:flex;align-items:center;gap:6px;color:#55555e;font-size:12px;margin-bottom:3px}
+.r-m small svg{width:13px;height:13px}
+.r-1{top:22px;right:44px}.r-2{top:96px;left:44px}.r-3{top:170px;right:56px}
+/* store */
+.s-pg{left:20px;right:20px;top:20px;bottom:20px;display:grid;grid-template-columns:44% 1fr;gap:14px;padding:12px;font-size:13px}
+.s-pg img{width:100%;height:100%;border-radius:8px}
+.s-pg strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.s-pg p{margin:4px 0 0;color:#55555e;font-size:12px}
+.s-sz{display:flex;gap:5px;margin-top:12px}
+.s-sz u{text-decoration:none;width:24px;height:24px;display:grid;place-items:center;border:1px solid #cfcfc7;border-radius:6px;font-size:11px}
+.s-sz u.on{border-color:#0A0A0F;border-width:1.5px}
+.s-bt{display:block;margin-top:12px;padding:9px 0;border-radius:8px;background:#0A0A0F;color:var(--bone);text-align:center;font-size:12px}
+@media (max-width:980px){.svx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.svx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.svx::-webkit-scrollbar{display:none}.svx li{flex:0 0 80%;scroll-snap-align:start}}
 .logos{margin-top:clamp(64px,7vw,104px)}
 .logos p{font-size:14px;color:var(--mute);margin:0 0 24px}
 .logo-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
 .logo-row img{display:block;width:auto;opacity:.62}
-@media (max-width:1020px){.hero-g{grid-template-columns:minmax(0,1fr) 330px;gap:40px}.rc-p{padding-inline:20px;font-size:13px}}
-@media (max-width:760px){.hero-g{grid-template-columns:1fr;gap:48px}.rc{margin-inline:0}}
 @media (max-width:920px){.logo-row{justify-content:flex-start;gap:26px 34px}}
-@media (max-width:460px){.rc-p{padding-inline:20px;font-size:13px}}
 
-/* orders claimed */
-.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;align-items:end}
-.two .sub{margin:0}
-.orders{display:grid;grid-template-columns:10fr 7fr;gap:clamp(8px,1vw,14px);margin-top:clamp(52px,6vw,84px)}
-.og{display:grid;gap:clamp(6px,1vw,14px)}
-.og.a{grid-template-columns:repeat(10,minmax(0,1fr))}
-.og.b{grid-template-columns:repeat(7,minmax(0,1fr))}
-.og svg{display:block;width:100%;height:auto;overflow:visible}
-.og.a{color:var(--bone)}
-.og.b{color:var(--leak)}
-.og p{grid-column:1/-1;margin:16px 0 0;padding-top:16px;border-top:2px solid currentColor;font-size:clamp(17px,1.6vw,21px);line-height:1.3;letter-spacing:-.015em;color:inherit}
-.orders+.fine{margin-top:44px}
-.og.b svg{transition:opacity .6s var(--e),transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
-.js .wait .og.b svg{opacity:0;transform:translateY(-14px)}
-@media (max-width:760px){.two{grid-template-columns:1fr}.orders{grid-template-columns:1fr;gap:34px}.og.a{grid-template-columns:repeat(10,minmax(0,1fr))}.og.b{grid-template-columns:repeat(10,minmax(0,1fr))}}
+/* chapter bands: get, keep, run */
+.grp{background:var(--vblue);color:var(--bone);padding-block:clamp(40px,5vw,64px)}
+.grp .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 40px}
+.grp h2{font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.05em}
+.grp p{margin:0;font-size:clamp(17px,1.5vw,20px);color:rgba(245,245,240,.82)}
+main>.grp+section{border-top:0}
+.sec h3.h2{font-weight:500}
+
+/* our team's work: rows keep each video's own shape, all the same height */
+.reels{margin-top:clamp(52px,6vw,84px);display:grid;gap:clamp(14px,1.6vw,22px)}
+.reel-r{display:flex;gap:clamp(14px,1.6vw,22px)}
+.reel{flex:var(--ar) 1 0;min-width:0;margin:0}
+.vp{position:relative;display:block;width:100%;aspect-ratio:var(--ar);border-radius:14px;overflow:hidden;background:#1B1B22}
+button.vp{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:var(--ar);border-radius:14px;overflow:hidden;background:#1B1B22;cursor:pointer}
+.vp img,.vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vp .play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--bone);display:grid;place-items:center;transition:transform .4s var(--e)}
+.vp .play::before{content:"";margin-left:4px;border-left:13px solid #0A0A0F;border-block:8px solid transparent}
+button.vp:hover .play{transform:scale(1.08)}
+button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
+.reel figcaption{margin-top:12px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.reel figcaption b{font-weight:500;font-size:18px;letter-spacing:-.015em}
+.reel figcaption span{color:var(--ash);font-size:15px}
+.reels+.fine{margin-top:22px}
+@media (max-width:760px){
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel-r{display:contents}
+  .reel{flex:none;width:calc(240px*var(--ar));max-width:82vw;scroll-snap-align:start}
+}
+
+/* ugc with Hookd, inside the creative section */
+.ugc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(48px,7vw,110px);margin-top:clamp(72px,8vw,120px);padding-top:clamp(40px,4vw,56px);border-top:1px solid var(--line)}
+.ugc h4{margin:0;font-size:clamp(30px,3.4vw,48px);line-height:1.04;letter-spacing:-.045em;font-weight:500;max-width:12ch}
+.ugc .sub{margin-top:20px;max-width:40ch}
+.facts{margin:0;display:grid;gap:0}
+.facts div{padding:20px 0;border-top:1px solid var(--line-2)}
+.facts div:last-child{border-bottom:1px solid var(--line-2)}
+.facts dt{font-weight:500;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em;line-height:1.2}
+.facts dd{margin:6px 0 0;color:var(--ash);font-size:16px;line-height:1.45;max-width:44ch}
+@media (max-width:860px){.ugc{grid-template-columns:1fr}}
 
 /* searches */
 .srch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px clamp(48px,7vw,110px);align-items:start}
@@ -116,80 +181,60 @@ main>section+section{border-top:1px solid var(--line)}
 @media (max-width:900px){.srch{grid-template-columns:1fr}}
 @media (max-width:560px){.terms li{grid-template-columns:1fr}.terms em{text-align:left}}
 
-/* sale week: the one light band */
-.sale{background:var(--bone);color:#0A0A0F}
-.sale .sub{color:#4B4B55}
-.days{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(52px,6vw,80px)}
-.days::before,.days::after{content:"";position:absolute;left:0;top:10px;height:2px;width:100%;background:#CFCFC6}
-.days::after{background:#2563EB;width:calc((var(--d,2) + 0)*100%/6 + 11px);transition:width .7s var(--e)}
-.days button{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;padding:38px 12px 14px 0;min-height:44px;font:500 clamp(15px,1.3vw,18px)/1.25 var(--f);letter-spacing:-.01em;color:#5C5C66;transition:color .3s}
-.days button::before{content:"";position:absolute;left:0;top:0;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--bone);border:2px solid #B4B4AB;transition:background .4s,border-color .4s}
-.days button:hover{color:#0A0A0F}
-.days button.past::before{border-color:#2563EB}
-.days button[aria-selected=true]{color:#0A0A0F}
-.days button[aria-selected=true]::before{background:#2563EB;border-color:#2563EB}
-.days button:focus-visible{outline:2px solid #2563EB;outline-offset:4px}
-.day{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(40px,6vw,90px);margin-top:44px;padding-top:40px;border-top:1px solid #D8D8CF}
-.day[hidden]{display:none}
-.day h3{font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.045em;max-width:13ch}
-.day dl{margin:0}
-.day dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid #D8D8CF}
-.day dl div:first-child{padding-top:4px}
-.day dl div:last-child{border-bottom:0}
-.day dt{font-weight:500}
-.day dd{margin:0;color:#3E3E47}
-@media (prefers-reduced-motion:no-preference){.js .day.in dl div,.js .day.in h3{animation:dayin .5s var(--e) both;animation-delay:calc(var(--i,0)*50ms)}@keyframes dayin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}}
+/* retention: pick what a shopper did, see what they get */
+.back{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(48px,7vw,110px);margin-top:clamp(48px,6vw,80px);align-items:start}
+.did{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.did button{all:unset;box-sizing:border-box;cursor:pointer;padding:19px 0;border-bottom:1px solid var(--line);font:500 clamp(21px,2.1vw,30px)/1.2 var(--f);letter-spacing:-.03em;color:var(--mute);transition:color .3s}
+.did button:hover{color:var(--bone)}
+.did button[aria-selected=true]{color:var(--bone);border-bottom-color:var(--vblue-2);box-shadow:0 1px 0 var(--vblue-2)}
+.did button:focus-visible{outline:2px solid var(--vblue-2);outline-offset:4px}
+.gets{display:grid}
+.get{grid-area:1/1;margin:0;padding:0;list-style:none;visibility:hidden}
+.get.in{visibility:visible}
+.get li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding-bottom:16px}
+.get li:not(:last-child)::before{content:"";position:absolute;left:5px;top:26px;bottom:-20px;width:2px;background:var(--line-2)}
+.get time{position:relative;padding:16px 0 0 24px;font-size:15px;line-height:1.35;color:var(--ash)}
+.get time::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:var(--vblue-2)}
+.get .end{display:block;padding:14px 0 0 24px;color:var(--ash);font-size:16px;line-height:1.4}
+.get .end::after{content:"";position:absolute;left:0;top:19px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:var(--ink);border:2px solid var(--mute)}
+.msg{background:var(--bone);color:#0A0A0F;border-radius:16px;padding:15px 18px 17px}
+.msg small{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3;color:#55555e}
+.msg small svg{width:16px;height:16px;flex:none}
+.msg p{margin:7px 0 0;font-size:17px;line-height:1.4;letter-spacing:-.01em}
+.rules{margin-top:clamp(44px,5vw,68px);font-size:clamp(18px,1.6vw,21px);line-height:1.4;letter-spacing:-.015em}
+.rules p{margin:0;max-width:60ch}
+.rules+.fine{margin-top:32px}
+@media (prefers-reduced-motion:no-preference){.js .get.in .msg{animation:arrive .55s var(--e) both;animation-delay:calc(var(--i)*140ms)}@keyframes arrive{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}}
 @media (max-width:860px){
-  .days{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}
-  .days::-webkit-scrollbar{display:none}
-  .days::before,.days::after{display:none}
-  .days button{flex:none;padding:12px 18px;min-height:46px;border-bottom:2px solid #CFCFC6;white-space:nowrap}
-  .days button::before{display:none}
-  .days button[aria-selected=true]{border-bottom-color:#2563EB}
-  .day{grid-template-columns:1fr;margin-top:8px;border-top:0}
-  .day{min-height:560px;align-content:start}
+  .back{grid-template-columns:minmax(0,1fr);gap:26px}
+  .did{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px;border-top:0}
+  .did::-webkit-scrollbar{display:none}
+  .did button{flex:none;padding:12px 18px;min-height:46px;white-space:nowrap;font-size:16px;letter-spacing:-.01em;border-bottom:2px solid var(--line-2)}
+  .did button[aria-selected=true]{box-shadow:none}
+  .did button:focus-visible{outline-offset:-3px}
 }
-@media (max-width:520px){.day dl div{grid-template-columns:1fr}}
+@media (max-width:560px){.get li{grid-template-columns:78px minmax(0,1fr);gap:10px}.get time{padding-left:20px;font-size:14px}.get .end{padding-left:20px}}
 
-/* what we run */
-.run{margin:clamp(48px,5vw,72px) 0 0}
-.run div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:8px 48px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line)}
+/* tracking and store */
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px clamp(48px,7vw,110px)}
+.ops h3{font-size:clamp(32px,3.6vw,52px);line-height:1.02;letter-spacing:-.045em;font-weight:500;max-width:13ch}
+.ops .sub{max-width:40ch}
+.run{margin:40px 0 0}
+.run div{padding:20px 0;border-top:1px solid var(--line)}
 .run div:last-child{border-bottom:1px solid var(--line)}
-.run dt{font-size:clamp(25px,2.9vw,42px);line-height:1.08;letter-spacing:-.042em;font-weight:500}
-.run dd{margin:0;color:var(--ash);max-width:48ch}
-@media (max-width:760px){.run div{grid-template-columns:1fr}}
+.run dt{font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em;font-weight:500;line-height:1.2}
+.run dd{margin:6px 0 0;color:var(--ash);font-size:16px;line-height:1.45;max-width:46ch}
+@media (max-width:860px){.ops{grid-template-columns:1fr}}
 
-/* break-even */
-.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px clamp(48px,7vw,110px);margin-top:clamp(48px,6vw,80px);align-items:start}
-.sl{padding:18px 0 10px;border-top:1px solid var(--line)}
-.sl:last-child{border-bottom:1px solid var(--line)}
-.sl-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.sl label{color:var(--ash);font-size:16px}
-.sl output{font:500 21px/1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.sl input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
-.sl input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--vblue-2) var(--p,50%),var(--line-2) var(--p,50%))}
-.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bone);margin-top:-10px}
-.sl input::-moz-range-track{height:2px;background:var(--line-2)}
-.sl input::-moz-range-progress{height:2px;background:var(--vblue-2)}
-.sl input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--bone)}
-.r-k{margin:0;color:var(--ash)}
-.r-big{font:500 clamp(56px,8vw,120px)/1 var(--f);letter-spacing:-.06em;margin:10px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.r-big.neg{color:#FF6166}
-.r-msg{margin:22px 0 0;font-size:clamp(18px,1.6vw,22px);line-height:1.42;letter-spacing:-.015em;max-width:40ch}
-.scale{position:relative;margin:76px 0 0;height:14px;background:linear-gradient(90deg,var(--leak) var(--be),var(--vblue) var(--be))}
-.scale span{position:absolute;white-space:nowrap;font-size:15px;line-height:1.2}
-.scale .you{bottom:24px;left:var(--you);transform:translateX(calc(var(--yk)*-1));color:var(--bone);font-weight:500}
-.scale .be{top:26px;left:var(--be);transform:translateX(calc(var(--bk)*-1));color:var(--ash)}
-.scale i{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--bone);left:var(--you);outline:3px solid var(--ink)}
-.calc .lnk{margin-top:76px}
-@media (max-width:900px){.calc{grid-template-columns:1fr}}
-
-/* quote */
-.quote{margin:0;font-size:clamp(28px,3.6vw,54px);line-height:1.14;letter-spacing:-.035em;max-width:25ch;text-indent:-.42em}
-.who{display:flex;align-items:center;gap:18px;margin-top:40px}
-.who img{height:38px;width:auto}
+/* quotes */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px clamp(48px,7vw,110px)}
+.qs figure{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+.quote{margin:0;font-size:clamp(24px,2.6vw,38px);line-height:1.18;letter-spacing:-.03em;text-indent:-.42em}
+.who{display:flex;align-items:center;gap:18px;margin-top:36px}
+.who img{width:auto}
 .who b{display:block;font-weight:500}
 .who small{color:var(--ash);font-size:15px}
+@media (max-width:860px){.qs{grid-template-columns:1fr}}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 64px}
@@ -241,8 +286,6 @@ main>section+section{border-top:1px solid var(--line)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="m-gads" viewBox="0 0 24 24"><path d="M12.7 4.8l6.4 11.3" fill="none" stroke-width="4.8" stroke-linecap="round" style="stroke:var(--mono,#4285F4)"/><path d="M11.3 4.8L6.6 13" fill="none" stroke-width="4.8" stroke-linecap="round" style="stroke:var(--mono,#FBBC04)"/><circle cx="5.2" cy="18.4" r="2.8" style="fill:var(--mono,#34A853)"/></symbol>
 <symbol id="m-meta" viewBox="0 0 24 24"><path d="M12 12c-2-3.2-3.6-5.6-5.6-5.6C4.3 6.4 2.8 8.9 2.8 12s1.5 5.6 3.6 5.6c2 0 3.6-2.4 5.6-5.6s3.6-5.6 5.6-5.6c2.1 0 3.6 2.5 3.6 5.6s-1.5 5.6-3.6 5.6c-2 0-3.6-2.4-5.6-5.6z" fill="none" stroke-width="2.5" style="stroke:var(--mono,#0866FF)"/></symbol>
-<symbol id="parcel" viewBox="0 0 48 44"><path d="M2 12 9 2h30l7 10v30H2z" fill="currentColor"/><path d="M2 12h44M20 2l-2 10v9h12v-9L28 2" fill="none" stroke="#0A0A0F" stroke-width="2"/></symbol>
-<symbol id="ghost" viewBox="0 0 48 44"><path d="M2 12 9 2h30l7 10v30H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></symbol>
 </svg>
 
 <nav class="nav solid" aria-label="Main">
@@ -253,27 +296,46 @@ main>section+section{border-top:1px solid var(--line)}
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="hero-g">
+    <p class="kicker">E-commerce growth</p>
+    <div class="hero-top">
+      <h1>We grow online stores, end to end.</h1>
       <div>
-        <p class="kicker">Performance marketing for e-commerce brands</p>
-        <h1>Your ads should turn a profit.</h1>
-        <p class="hero-sub">We run Google, Meta, email and SMS for online stores. We judge all of it by the orders in your store, not the ones the platforms claim.</p>
+        <p class="hero-sub">Ads, creative, UGC videos, email and SMS, tracking and your store. One team, judged by the orders in your store.</p>
         <div class="ctas"><a href="#call" class="btn btn-blue" data-cta="ecom-hero">Get a free audit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
       </div>
-      <div class="rc" role="img" aria-label="Example receipt. One $84 order is claimed in full by Google Ads, Meta and email, so the platforms report $252 in sales. The store sold $84.">
-        <div class="rc-p" aria-hidden="true">
-          <p class="rc-h">Order 4127</p>
-          <div class="rc-r"><span>Linen shirt, navy, M</span><span>$84.00</span></div>
-          <div class="rc-r rc-q"><span>Who says they sold it</span></div>
-          <div class="rc-r"><span><i><svg><use href="#m-gads"/></svg></i>Google Ads</span><span>$84.00</span></div>
-          <div class="rc-r"><span><i><svg><use href="#m-meta"/></svg></i>Meta</span><span>$84.00</span></div>
-          <div class="rc-r"><span><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7" fill="none" stroke="#0A0A0F" stroke-width="2"/></svg></i>Email</span><span>$84.00</span></div>
-          <div class="rc-r rc-t rc-bad"><span>Platforms report</span><span>$252.00</span></div>
-          <div class="rc-ok"><span>You sold</span><b>$84.00</b></div>
-        </div>
-      </div>
     </div>
+  </div>
+  <div class="wrap">
+    <ul class="svx">
+      <li><a href="#creative"><div class="sv" aria-hidden="true">
+        <div class="pn m-s"><small><span>New customers ad set</span><span>Active</span></small>
+          <div class="m-r"><img src="assets/work/knorr.jpg" alt=""><span>Recipe video</span><i></i></div>
+          <div class="m-r"><img src="assets/work/levis.jpg" alt=""><span>Creator outfit video</span><i></i></div>
+          <div class="m-r"><img src="assets/work/faisal.jpg" alt=""><span>Hosted series</span><i></i></div>
+          <div class="m-r"><img src="assets/work/zero.jpg" alt=""><span>Store walkthrough</span><i></i></div>
+        </div></div><b>Meta ads</b><span class="l2">Every ad a different idea, judged by sales.</span></a></li>
+      <li><a href="#creative"><div class="sv" aria-hidden="true">
+        <img class="c-a" src="assets/work/heytv.jpg" alt=""><img class="c-b" src="assets/work/knorr.jpg" alt=""><img class="c-c" src="assets/work/faisal.jpg" alt="">
+        </div><b>Creatives</b><span class="l2">Videos, shows and statics made by our team.</span></a></li>
+      <li><a href="#ugc"><div class="sv" aria-hidden="true">
+        <div class="u-p"><img src="assets/work/ugc.jpg" alt=""></div>
+        <span class="u-c">Filmed by a creator</span><span class="u-c u-c2">Cut for Reels</span>
+        </div><b>UGC videos</b><span class="l2">Real creators, with our partner Hookd.</span></a></li>
+      <li><a href="#search"><div class="sv" aria-hidden="true">
+        <div class="pn g-q">linen co-ord set</div>
+        <div class="pn g-r"><small><strong>Sponsored</strong> yourstore.com</small><em>Linen Co-ord Sets | New Season</em><p>Breathable linen in 6 colours. Free delivery and easy returns.</p><ul><li>New in</li><li>Best sellers</li><li>Sale</li></ul></div>
+        </div><b>Google ads</b><span class="l2">Searches that bring new customers.</span></a></li>
+      <li><a href="#retention"><div class="sv" aria-hidden="true">
+        <div class="pn r-m r-1"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small>Your linen set is still in your cart.</div>
+        <div class="pn r-m r-2"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small>Pick up where you left off. Your cart is saved.</div>
+        <div class="pn r-m r-3"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z"/></svg>WhatsApp</small>New in: the summer edit is live.</div>
+        </div><b>Email, SMS and WhatsApp</b><span class="l2">Messages that bring shoppers back.</span></a></li>
+      <li><a href="#store"><div class="sv" aria-hidden="true">
+        <div class="pn s-pg"><img src="assets/work/product.jpg" alt=""><div><p>New in</p><strong>Denim shirt</strong><p>Light wash, regular fit</p><div class="s-sz"><u>S</u><u class="on">M</u><u>L</u><u>XL</u></div><span class="s-bt">Add to cart</span></div></div>
+        </div><b>Website management</b><span class="l2">Pages, sales, theme and apps, managed.</span></a></li>
+    </ul>
     <div class="logos">
       <p>Brands our team has worked with</p>
       <div class="logo-row"><img src="assets/logos/unilever.png" alt="Unilever" style="height:40px"><img src="assets/logos/pg.png" alt="P&amp;G" style="height:26px"><img src="assets/logos/nokia.png" alt="Nokia" style="height:18px"><img src="assets/logos/tcl.png" alt="TCL" style="height:26px"><img src="assets/logos/infinix.png" alt="Infinix" style="height:19px"><img src="assets/logos/microsoft.png" alt="Microsoft" style="height:22px"><img src="assets/logos/dell.png" alt="Dell" style="height:32px"></div>
@@ -282,30 +344,43 @@ main>section+section{border-top:1px solid var(--line)}
 </header>
 
 <main>
-<section class="sec" id="orders" data-seq>
+<div class="grp"><div class="wrap"><h2>Get new customers</h2><p>Meta ads, UGC videos and Google</p></div></div>
+
+<section class="sec" id="creative">
   <div class="wrap">
     <div class="two">
-      <h2 class="h2">Google claimed 17 orders. The store credits it with 10.</h2>
-      <p class="sub">That's the ratio in one client's account over 13 days. Google and Meta each count a sale when a shopper saw or clicked their ad, so one order gets claimed more than once.</p>
+      <h3 class="h2">We make lots of different ads.</h3>
+      <p class="sub">Creator videos, hosted shows, recipes, store walkthroughs and statics, with new ideas every month. That variety is what Meta's Andromeda update rewards.</p>
     </div>
-    <div class="orders">
-      <div class="og a"><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><svg viewBox="0 0 48 44" aria-hidden="true"><use href="#parcel"/></svg><p>10 orders the store credits to Google</p></div>
-      <div class="og b"><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:0"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:1"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:2"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:3"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:4"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:5"><use href="#ghost"/></svg><svg viewBox="0 0 48 44" aria-hidden="true" style="--i:6"><use href="#ghost"/></svg><p>7 more that only Google claims</p></div>
+    <div class="reels">
+      <div class="reel-r"><figure class="reel" style="--ar:1"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" width="720" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Levi's</b><span>Creator-led fits, for Daraz</span></figcaption></figure><figure class="reel" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Zero</b><span>Store walkthrough, for Daraz</span></figcaption></figure><figure class="reel" style="--ar:1"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" width="720" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Knorr</b><span>Recipe video</span></figcaption></figure></div>
+      <div class="reel-r"><figure class="reel" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>Gen-Z Slang</b><span>Hosted series with Faisal Qureshi</span></figcaption></figure><figure class="reel" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption><b>HeyTV</b><span>Gen Z reacts, a series</span></figcaption></figure></div>
     </div>
-    <p class="fine">A fashion retailer whose Google Ads we run, 3 to 15 December 2026. The store credits the last click, which can undercount, so our reports show both numbers side by side.</p>
+    <p class="fine">Videos made by our team.</p>
+    <div class="ugc" id="ugc">
+      <div>
+        <h4>UGC videos with our partner Hookd.</h4>
+        <p class="sub">Hookd has a handpicked network of UGC creators. They film your products the way customers talk about them, and we run the videos as ads on Meta, TikTok and YouTube.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Vetted creators</dt><dd>Every creator in Hookd's network is checked before they film for a brand.</dd></div>
+        <div><dt>You choose who films</dt><dd>You get a shortlist matched to your brand and pick your favourites.</dd></div>
+        <div><dt>Yours to run</dt><dd>Full rights to use the videos in ads, on every platform.</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="searches" data-seq>
+<section class="sec" id="search" data-seq>
   <div class="wrap srch">
     <div>
-      <h2 class="h2">We cut the searches that don't sell.</h2>
-      <p class="sub">We read what shoppers typed before every click you paid for, block what you can't sell to, and move the rest to the right campaign.</p>
+      <h3 class="h2">We find the searches that bring new customers.</h3>
+      <p class="sub">We research what people type before they buy, then block the searches that don't sell. Bids go higher for people who haven't bought from you yet.</p>
       <dl class="drop">
         <div><dt>November average <b>58%</b></dt><dd><i style="width:58%;background:var(--leak)"></i></dd></div>
         <div><dt>7 to 13 December <b>24%</b></dt><dd><i style="width:24%;background:var(--vblue-2)"></i></dd></div>
       </dl>
-      <p class="fine">Share of search spend, outside brand campaigns, that went to searches off-topic for the ad. Same retailer, 2026.</p>
+      <p class="fine">Share of search spend, outside brand campaigns, that went to searches off-topic for the ad. A fashion retailer whose Google Ads we run, 2026.</p>
     </div>
     <div>
       <ul class="terms">
@@ -322,65 +397,61 @@ main>section+section{border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="sec sale" id="sale">
+<div class="grp"><div class="wrap"><h2>Keep them buying</h2><p>Email, SMS, WhatsApp and push</p></div></div>
+
+<section class="sec" id="retention">
   <div class="wrap">
     <div class="two">
-      <h2 class="h2">How we run a sale.</h2>
-      <p class="sub">Ads, creative, email and SMS change together, because one team runs them. Pick a day.</p>
+      <h3 class="h2">We bring back shoppers you already paid for.</h3>
+      <p class="sub">Most people who click your ad leave without buying. We set up messages that send themselves, based on what each shopper did.</p>
     </div>
-    <div class="days" role="tablist" aria-label="Stages of a sale"><button type="button" role="tab" id="t0" aria-controls="d0" aria-selected="false" tabindex="-1" class=past>The week before</button><button type="button" role="tab" id="t1" aria-controls="d1" aria-selected="false" tabindex="-1" class=past>The night before</button><button type="button" role="tab" id="t2" aria-controls="d2" aria-selected="true" tabindex="0">Launch day</button><button type="button" role="tab" id="t3" aria-controls="d3" aria-selected="false" tabindex="-1">Mid-sale</button><button type="button" role="tab" id="t4" aria-controls="d4" aria-selected="false" tabindex="-1">Last day</button><button type="button" role="tab" id="t5" aria-controls="d5" aria-selected="false" tabindex="-1">The day after</button></div>
-    <div class="day" role="tabpanel" id="d0" aria-labelledby="t0" hidden><h3>Everything is built before it's needed.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Sale campaigns are written, approved by the platforms and waiting.</dd></div><div style="--i:2"><dt>Creative</dt><dd>One look across every size: feed, story, search, email and pop-up.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Buyers are grouped by what they buy and how often. Dead addresses come off the list.</dd></div><div style="--i:4"><dt>Store</dt><dd>We check discounts product by product, so no ad says 50% off a 25% item.</dd></div></dl></div>
-    <div class="day" role="tabpanel" id="d1" aria-labelledby="t1" hidden><h3>Your regulars hear first.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Budgets and bids are set for the morning.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Teasers go out with no discount given away.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Repeat customers get the teaser. A pop-up collects new emails for launch.</dd></div><div style="--i:4"><dt>Store</dt><dd>Sale links and pages are tested on a phone.</dd></div></dl></div>
-    <div class="day" role="tabpanel" id="d2" aria-labelledby="t2"><h3>Every channel switches on together.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Search ads, sitelinks, Shopping and video all carry the offer from the first hour.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Each product line runs its own ads, not one banner for the whole store.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Push just after midnight, email at breakfast, then SMS to your best customers.</dd></div><div style="--i:4"><dt>Store</dt><dd>We watch orders by channel through the day.</dd></div></dl></div>
-    <div class="day" role="tabpanel" id="d3" aria-labelledby="t3" hidden><h3>Spend follows what's selling.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Budget moves to the products bringing in store orders.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Tired ads are swapped for new ones.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>Messages go to people who looked or added to cart and haven't ordered.</dd></div><div style="--i:4"><dt>Store</dt><dd>Sold-out items come out of the ads.</dd></div></dl></div>
-    <div class="day" role="tabpanel" id="d4" aria-labelledby="t4" hidden><h3>A clear deadline, sent to the right people.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>The end date goes into every headline.</dd></div><div style="--i:2"><dt>Creative</dt><dd>Last-day versions replace the launch set.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>A last-hours SMS to recent browsers. Anyone who has ordered is left alone.</dd></div><div style="--i:4"><dt>Store</dt><dd>Top sellers are checked for stock before we push them.</dd></div></dl></div>
-    <div class="day" role="tabpanel" id="d5" aria-labelledby="t5" hidden><h3>Sale ads come off and we count.</h3><dl><div style="--i:1"><dt>Ads</dt><dd>Sale copy, links and videos are removed. Budgets go back to normal.</dd></div><div style="--i:2"><dt>Creative</dt><dd>New-season ads take over.</dd></div><div style="--i:3"><dt>Email and SMS</dt><dd>First-time buyers start getting your welcome and reorder messages.</dd></div><div style="--i:4"><dt>Store</dt><dd>You get the sale compared with the last one, by channel, in store orders.</dd></div></dl></div>
+    <div class="back">
+      <div class="did" role="tablist" aria-label="What the shopper did"><button type="button" role="tab" id="r0" aria-controls="g0" aria-selected="false" tabindex="-1">Looked and left</button><button type="button" role="tab" id="r1" aria-controls="g1" aria-selected="true" tabindex="0">Left it in the cart</button><button type="button" role="tab" id="r2" aria-controls="g2" aria-selected="false" tabindex="-1">Placed a first order</button><button type="button" role="tab" id="r3" aria-controls="g3" aria-selected="false" tabindex="-1">No order in 60 days</button><button type="button" role="tab" id="r4" aria-controls="g4" aria-selected="false" tabindex="-1">No order in a year</button></div>
+      <div class="gets"><ol class="get" role="tabpanel" id="g0" aria-labelledby="r0"><li style="--i:0"><time>30 min</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>The navy linen shirt you looked at is still in stock.</p></div></li><li style="--i:1"><time>1 hour</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6zM3.500 17h17M10 20h4"/></svg>Push</small><p>Still thinking it over? Your shirt is here.</p></div></li><li style="--i:2"><time>2 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>Here's 10% off the navy linen shirt. Take another look.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get in" role="tabpanel" id="g1" aria-labelledby="r1"><li style="--i:0"><time>30 min</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Your navy linen shirt is still in your cart.</p></div></li><li style="--i:1"><time>1 hour</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>Pick up where you left off. Your cart is saved.</p></div></li><li style="--i:2"><time>2 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Finish your order today and take 10% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g2" aria-labelledby="r2"><li style="--i:0"><time>Same day</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Thank you for your first order. Tell us what you think when it arrives.</p></div></li><li style="--i:1"><time>4 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Our best sellers, picked by customers.</p></div></li><li style="--i:2"><time>8 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>15% off your second order, this week only.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g3" aria-labelledby="r3"><li style="--i:0"><time>Day 60</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Here's what's new since your last order.</p></div></li><li style="--i:1"><time>Day 62</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Our best sellers right now.</p></div></li><li style="--i:2"><time>Day 66</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>We'd like you back. Here's 15% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g4" aria-labelledby="r4"><li style="--i:0"><time>Sale starts</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900zM9 9c0 3.500 2.500 6 6 6"/></svg>WhatsApp</small><p>It's been a while. Our winter sale is on, and you're invited.</p></div></li><li style="--i:1"><time>Day 6</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Up to 50% off until the end of the month.</p></div></li><li class="end">If they order, the rest don't send.</li></ol></div>
+    </div>
+    <div class="rules"><p>Discounts come last, for people who didn't come back without one.</p></div>
+    <p class="fine">Example messages. The order and timing follow what we run for a fashion retailer.</p>
   </div>
 </section>
 
-<section class="sec" id="services">
-  <div class="wrap">
-    <h2 class="h2">What we run for you.</h2>
-    <dl class="run">
-      <div><dt>Google Ads</dt><dd>Search, Shopping, Performance Max, Demand Gen and YouTube.</dd></div>
-      <div><dt>Meta and TikTok</dt><dd>New-customer campaigns, catalog ads and retargeting.</dd></div>
-      <div><dt>Ad creative</dt><dd>Statics and video for each product line and each sale, sized for every placement.</dd></div>
-      <div><dt>Email, SMS and WhatsApp</dt><dd>Sale campaigns, plus welcome, abandoned cart and reorder messages that run on their own.</dd></div>
-      <div><dt>Tracking and reporting</dt><dd>One report with ad spend, platform numbers and store orders side by side.</dd></div>
-      <div><dt>Store pages</dt><dd>Which page each ad should land on, and what's stopping shoppers once they get there.</dd></div>
-    </dl>
-  </div>
-</section>
+<div class="grp"><div class="wrap"><h2>Run it properly</h2><p>Tracking and your store</p></div></div>
 
-<section class="sec" id="break-even">
-  <div class="wrap">
-    <div class="two">
-      <h2 class="h2">Are your ads making money?</h2>
-      <p class="sub">Return on ad spend (ROAS) only means something next to your margin. Put in your own numbers.</p>
+<section class="sec">
+  <div class="wrap ops">
+    <div id="tracking">
+      <h3>Tracking your ads can learn from.</h3>
+      <p class="sub">Meta and Google spend your budget on the sales they're told about. We make sure they're told the truth.</p>
+      <dl class="run">
+        <div><dt>Ad platforms</dt><dd>Meta Conversions API, Google enhanced conversions and the right conversion settings.</dd></div>
+        <div><dt>Every link</dt><dd>Campaign tags on every ad, email and SMS, so each order has a source.</dd></div>
+        <div><dt>One report</dt><dd>Ad spend, platform numbers and store orders side by side.</dd></div>
+      </dl>
     </div>
-    <div class="calc">
-      <form onsubmit="return false" aria-label="Your numbers">
-        <div class="sl"><div class="sl-top"><label for="c-aov">Average order value</label><output id="o-aov" for="c-aov">$85</output></div><input type="range" id="c-aov" min="15" max="400" step="5" value="85"></div>
-        <div class="sl"><div class="sl-top"><label for="c-mar">Margin after product, shipping and fees</label><output id="o-mar" for="c-mar">55%</output></div><input type="range" id="c-mar" min="15" max="85" step="1" value="55"></div>
-        <div class="sl"><div class="sl-top"><label for="c-sp">Monthly ad spend</label><output id="o-sp" for="c-sp">$30,000</output></div><input type="range" id="c-sp" min="2000" max="250000" step="1000" value="30000"></div>
-        <div class="sl"><div class="sl-top"><label for="c-ro">ROAS, from store orders</label><output id="o-ro" for="c-ro">2.4x</output></div><input type="range" id="c-ro" min="0.5" max="8" step="0.1" value="2.4"></div>
-      </form>
-      <div>
-        <p class="r-k">Left over each month, after ads</p>
-        <p class="r-big" id="r-pr">$9,600</p>
-        <p class="r-msg" id="r-msg" aria-live="polite">You break even at 1.82x. At 2.4x, each order leaves you $11.33 after ads.</p>
-        <div class="scale" id="scale" aria-hidden="true" style="--be:22.7%;--you:30%;--bk:50%;--yk:50%"><i></i><span class="you" id="s-you">You, 2.4x</span><span class="be" id="s-be">Break-even, 1.82x</span></div>
-        <a href="#call" class="lnk" data-cta="ecom-calculator">Check this against your real orders <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      </div>
+    <div id="store">
+      <h3>Your store, managed.</h3>
+      <p class="sub">Ads only work if the page they land on sells. We run the store side too.</p>
+      <dl class="run">
+        <div><dt>Product and collection pages</dt><dd>Copy, photos and product order, set up for the ads that point to them.</dd></div>
+        <div><dt>Sales and discounts</dt><dd>Sale pages, discount codes and banners, checked before every sale goes live.</dd></div>
+        <div><dt>Theme and apps</dt><dd>New sections, fixes, speed and the apps your store runs on.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 <section class="sec" id="proof">
-  <div class="wrap">
-    <figure style="margin:0">
+  <div class="wrap qs">
+    <figure>
       <blockquote class="quote">“Everything has been prompt, clear, and concise since day 1. The team is invested in our success and willing to be a partner.”</blockquote>
-      <figcaption class="who"><img src="assets/logos/unilever.png" alt="Unilever"><span><b>Amna Raheel</b><small>Ecommerce Manager, Unilever, on working with our team</small></span></figcaption>
+      <figcaption class="who"><img src="assets/logos/unilever.png" alt="Unilever" style="height:38px"><span><b>Amna Raheel</b><small>Ecommerce Manager, Unilever, on working with our team</small></span></figcaption>
+    </figure>
+    <figure>
+      <blockquote class="quote">“Thanks a lot for making the difference and putting sincere and honest efforts for Nokia.”</blockquote>
+      <figcaption class="who"><img src="assets/logos/nokia.png" alt="Nokia" style="height:18px"><span><b>Ammar Ahmed</b><small>Marketing Manager, Nokia, on working with our team</small></span></figcaption>
     </figure>
   </div>
 </section>
@@ -391,7 +462,8 @@ main>section+section{border-top:1px solid var(--line)}
     <div>
       <details><summary>Which stores do you work with?</summary><p>Brands that already sell online and already spend on ads. We know Shopify best, and we can work with any store that lets us see its order data.</p></details>
       <details><summary>Do we keep our ad accounts?</summary><p>Yes. We work inside your accounts, so the data and the history stay yours.</p></details>
-      <details><summary>Do you make the ads too?</summary><p>Yes. We write the copy and design the creative, using your product photos and video.</p></details>
+      <details><summary>Do you make the ads and videos?</summary><p>Yes. Our team plans, designs and edits the ads. UGC videos are filmed by creators from our partner Hookd.</p></details>
+      <details><summary>Can you take over our store?</summary><p>Yes. We can manage pages, sales and theme changes, or work alongside your developer.</p></details>
       <details><summary>What do you need for the free audit?</summary><p>Your store link to start. Read-only access to your ad accounts and order reports lets us compare what the platforms claim with what you sold.</p></details>
       <details><summary>How much does it cost?</summary><p>Every engagement is scoped to your goals and current spend. Book a call and we'll send a proposal within a week.</p></details>
     </div>
@@ -404,9 +476,9 @@ main>section+section{border-top:1px solid var(--line)}
     <div class="aud">
       <p>The audit is free and covers these four things. If we're not the right fit, we'll say so.</p>
       <ul>
-        <li>Orders the platforms claim, next to orders in your store</li>
-        <li>Searches and audiences you're paying for that don't buy</li>
-        <li>Ads that send shoppers to the wrong page</li>
+        <li>Whether your Meta ads are different enough</li>
+        <li>Searches you pay for that don't sell</li>
+        <li>Tracking gaps between your ads and your store</li>
         <li>Cart, welcome and reorder messages you're missing</li>
       </ul>
     </div>
@@ -426,7 +498,7 @@ main>section+section{border-top:1px solid var(--line)}
 <footer class="foot">
   <div class="wrap">
     <div class="foot-r">
-      <div><a href="/" class="wordmark" aria-label="Vector home"><svg class="wm" width="108" height="28" viewBox="10 12.5 144 37.5" aria-hidden="true"><defs><linearGradient id="ewf" x1="12" x2="46" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B82F6" stop-opacity="0"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M20.5 26.9L31 43.66L41.5 26.9M49.70 37.10H71.20M68.50 37.10A9.40 9.40 0 1 0 66.09 43.39M93.10 31.06A9.40 9.40 0 1 0 93.10 43.14M103.10 16.6V48.8M96.10 28.10H110.60M133.70 37.10A9.40 9.40 0 1 0 114.90 37.10A9.40 9.40 0 1 0 133.70 37.10ZM141.90 25.4V48.8M141.90 39.10C141.90 29.30 145.40 28.10 151.40 28.10" fill="none" stroke="#F5F5F0" stroke-width="5.4" stroke-miterlimit="10"/><g class="wm-s"><path d="M12 17.5H46" stroke="url(#ewf)" stroke-width="3.4" stroke-linecap="round"/><circle cx="47" cy="17.5" r="4.1" fill="#3B82F6"/></g></svg></a><p style="margin-top:16px">Performance marketing for e-commerce brands.</p></div>
+      <div><a href="/" class="wordmark" aria-label="Vector home"><svg class="wm" width="108" height="28" viewBox="10 12.5 144 37.5" aria-hidden="true"><defs><linearGradient id="ewf" x1="12" x2="46" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3B82F6" stop-opacity="0"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs><path d="M20.5 26.9L31 43.66L41.5 26.9M49.70 37.10H71.20M68.50 37.10A9.40 9.40 0 1 0 66.09 43.39M93.10 31.06A9.40 9.40 0 1 0 93.10 43.14M103.10 16.6V48.8M96.10 28.10H110.60M133.70 37.10A9.40 9.40 0 1 0 114.90 37.10A9.40 9.40 0 1 0 133.70 37.10ZM141.90 25.4V48.8M141.90 39.10C141.90 29.30 145.40 28.10 151.40 28.10" fill="none" stroke="#F5F5F0" stroke-width="5.4" stroke-miterlimit="10"/><g class="wm-s"><path d="M12 17.5H46" stroke="url(#ewf)" stroke-width="3.4" stroke-linecap="round"/><circle cx="47" cy="17.5" r="4.1" fill="#3B82F6"/></g></svg></a><p style="margin-top:16px">End-to-end growth for e-commerce brands.</p></div>
       <div class="foot-links"><a href="/">Vector home</a><a href="/privacy">Privacy</a></div>
     </div>
     <small>© 2026 Vector</small>
@@ -441,42 +513,95 @@ main>section+section{border-top:1px solid var(--line)}
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* two sections play once when they come into view: orders claimed, searches cut */
+/* hero: scattered spend pulled into one pipeline */
+(function(){
+  const hero=$('.hero'),cv=$('#field');let PH=0;if(!cv||!cv.getContext)return;
+  const ctx=cv.getContext('2d');
+  let W=0,H=0,F={x:0,y:0},ps=[],t=0,prog=0,cta=false,run=true,beam=0;
+  const mouse={x:-1e4,y:-1e4};const flashes=[];
+  const fieldA=(x,y)=>Math.sin(x*.004+t*.0003)*1.3+Math.cos(y*.005-t*.00025)*1.1;
+  function spawn(p,init){p.s=0;p.x=init?Math.random()*W*.72:-10-Math.random()*60;p.y=Math.random()*PH;if(!init&&Math.random()<.4){p.x=Math.random()*W*.6;p.y=Math.random()<.5?-10:PH+10;}p.vx=(Math.random()-.5)*.6;p.vy=(Math.random()-.5)*.6;p.timer=200+Math.random()*1100;p.sp=0;p.oy=(Math.random()-.5)*7;p.r=.9+Math.random()*1.1;p.px=p.x;p.py=p.y;}
+  function size(){const r=hero.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const ct=$('.hero .ctas').getBoundingClientRect(),cd=$('.svx').getBoundingClientRect();
+    F.y=Math.min(ct.bottom-r.top+44,cd.top-r.top-26);F.x=W<760?W*.62:Math.min(W*.76,W-240);PH=Math.min(H*.92,cd.top-r.top+160);
+    const n=W<760?320:820;ps=[];for(let i=0;i<n;i++){const p={};spawn(p,true);ps.push(p);}ctx.fillStyle='#0A0A0F';ctx.fillRect(0,0,W,H);}
+  function frame(){
+    t+=16;const boost=(cta?6:1)+prog*5;beam+=((cta?1:.55)-beam)*.06;
+    ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(10,10,15,.32)';ctx.fillRect(0,0,W,H);
+    // beam from focus to the edge
+    const g=ctx.createLinearGradient(F.x,0,W,0);g.addColorStop(0,'rgba(59,130,246,'+(.55*beam)+')');g.addColorStop(1,'rgba(59,130,246,0)');
+    ctx.globalCompositeOperation='lighter';ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(F.x,F.y);ctx.lineTo(W,F.y);ctx.stroke();
+    const pulse=1+Math.sin(t*.003)*.15;const rg=ctx.createRadialGradient(F.x,F.y,0,F.x,F.y,70*pulse);rg.addColorStop(0,'rgba(59,130,246,'+(.35*beam)+')');rg.addColorStop(1,'rgba(59,130,246,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(F.x,F.y,70*pulse,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(147,180,255,'+(.5*beam)+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(F.x,F.y,16*pulse,0,Math.PI*2);ctx.stroke();
+    ctx.globalCompositeOperation='source-over';
+    for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.r+=10;f.a*=.92;ctx.strokeStyle='rgba(59,130,246,'+f.a+')';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.stroke();if(f.a<.02)flashes.splice(i,1);}
+    const dim=new Path2D();
+    ctx.lineCap='round';
+    for(const p of ps){
+      p.px=p.x;p.py=p.y;
+      if(p.s===0){
+        const a=fieldA(p.x,p.y);p.vx+=Math.cos(a)*.035+(F.x-p.x)*.000012;p.vy+=Math.sin(a)*.035+(F.y-p.y)*.000012;
+        const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<150){const f=(1-d/150)*.9;p.vx+=dx/(d||1)*f;p.vy+=dy/(d||1)*f;}
+        p.vx*=.96;p.vy*=.96;p.x+=p.vx;p.y+=p.vy;p.timer-=boost;
+        if(p.timer<0)p.s=1;
+        if(p.x>W*.95||p.y<-30||p.y>PH+60)spawn(p,false);
+        dim.moveTo(p.x+p.r,p.y);dim.arc(p.x,p.y,p.r,0,Math.PI*2);
+      }else if(p.s===1){
+        const dx=F.x-p.x,dy=F.y-p.y,d=Math.sqrt(dx*dx+dy*dy);p.sp=Math.min(p.sp+.22,10);
+        p.vx+=(dx/d*p.sp-p.vx)*.09;p.vy+=(dy/d*p.sp-p.vy)*.09;p.x+=p.vx;p.y+=p.vy;
+        const k=Math.max(0,1-d/500);
+        ctx.strokeStyle='rgba('+Math.round(161-102*k)+','+Math.round(161-31*k)+','+Math.round(170+76*k)+','+(.45+k*.5)+')';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+        if(d<12){p.s=2;const q=Math.min(1,Math.abs(p.oy)/3.6);p.x=F.x+12*(1-Math.sqrt(1-q*q));p.y=F.y+p.oy;p.px=p.x;p.py=p.y;p.sp=6+Math.random()*7;}
+      }else{
+        p.x+=p.sp;p.y+=(F.y+p.oy-p.y)*.2;p.sp*=1.012;
+        ctx.globalCompositeOperation='lighter';ctx.strokeStyle='rgba(120,165,255,.85)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.globalCompositeOperation='source-over';
+        if(p.x>W+20)spawn(p,false);
+      }
+    }
+    ctx.fillStyle='rgba(161,161,170,.55)';ctx.fill(dim);
+    
+  }
+  size();
+  if(RM){for(let i=0;i<120;i++)frame();return;}
+  (function loop(){if(run)frame();requestAnimationFrame(loop);})();
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200);});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>{run=e[0].isIntersecting;}).observe(hero);
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4;});
+  hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;flashes.push({x,y,r:6,a:.7});for(const p of ps){if(p.s===0&&Math.hypot(p.x-x,p.y-y)<230){p.s=1;p.sp=2;}}});
+  const b=$('[data-cta=ecom-hero]');b.addEventListener('pointerenter',()=>{cta=true;});b.addEventListener('pointerleave',()=>{cta=false;});
+})();
+
+/* the search list plays once when it comes into view */
 if(!RM&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target);}}),{rootMargin:'0px 0px -35% 0px'});
   $$('[data-seq]').forEach(s=>{s.classList.add('wait');io.observe(s);});
 }
 
-/* sale stages */
-const list=$('.days'),tabs=$$('.days [role=tab]');
-function pick(i,focus){
-  tabs.forEach((t,n)=>{const on=n===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('past',n<i);
-    const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('in',on);});
-  list.style.setProperty('--d',i);
-  if(focus)tabs[i].focus({preventScroll:true});
-  if(list.scrollWidth>list.clientWidth)list.scrollTo({left:tabs[i].offsetLeft-24,behavior:RM?'auto':'smooth'});
+/* tabs: what a shopper did */
+function tabset(list,paint){
+  const tabs=Array.from(list.querySelectorAll('[role=tab]'));
+  function pick(i,focus){
+    tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;
+      paint(document.getElementById(t.getAttribute('aria-controls')),n===i);});
+    list.style.setProperty('--d',i);
+    if(focus)tabs[i].focus({preventScroll:true});
+    if(list.scrollWidth>list.clientWidth)list.scrollTo({left:tabs[i].offsetLeft-24,behavior:RM?'auto':'smooth'});
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>pick(i));
+    t.addEventListener('keydown',e=>{const L=tabs.length,n={ArrowRight:(i+1)%L,ArrowDown:(i+1)%L,ArrowLeft:(i+L-1)%L,ArrowUp:(i+L-1)%L,Home:0,End:L-1}[e.key];if(n===undefined)return;e.preventDefault();pick(n,true);});
+  });
 }
-tabs.forEach((t,i)=>{
-  t.addEventListener('click',()=>pick(i));
-  t.addEventListener('keydown',e=>{const n={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick(n,true);});
-});
+tabset($('.did'),(p,on)=>p.classList.toggle('in',on));
 
-/* break-even: profit = spend x ROAS x margin - spend; break-even ROAS = 1 / margin */
-const usd=(v,d)=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
-const ids=['aov','mar','sp','ro'],el={};ids.forEach(k=>el[k]=$('#c-'+k));
-function calc(){
-  const aov=+el.aov.value,m=+el.mar.value/100,sp=+el.sp.value,ro=+el.ro.value;
-  $('#o-aov').textContent=usd(aov);$('#o-mar').textContent=el.mar.value+'%';$('#o-sp').textContent=usd(sp);$('#o-ro').textContent=ro.toFixed(1)+'x';
-  ids.forEach(k=>{const i=el[k];i.style.setProperty('--p',(i.value-i.min)/(i.max-i.min)*100+'%');});
-  const be=1/m,profit=Math.round(sp*ro*m-sp),per=aov*m-aov/ro,r=$('#r-pr');
-  r.textContent=usd(profit);r.classList.toggle('neg',profit<0);
-  $('#r-msg').textContent='You break even at '+be.toFixed(2)+'x. At '+ro.toFixed(1)+'x, each order '+(Math.abs(per)<.005?'covers its ads and nothing more.':per>0?'leaves you '+usd(per,2)+' after ads.':'loses '+usd(-per,2)+' after ads.');
-  const pos=v=>Math.min(100,v/8*100),s=$('#scale').style;
-  s.setProperty('--be',pos(be)+'%');s.setProperty('--you',pos(ro)+'%');
-  s.setProperty('--bk',pos(be)+'%');s.setProperty('--yk',pos(ro)+'%');
-  $('#s-you').textContent='You, '+ro.toFixed(1)+'x';$('#s-be').textContent='Break-even, '+be.toFixed(2)+'x';
-}
-ids.forEach(k=>el[k].addEventListener('input',calc));calc();
+/* work videos: load and play on click */
+$$('button.vp').forEach(b=>b.addEventListener('click',()=>{
+  const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.poster=b.querySelector('img').src;
+  v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Play video: ',''));
+  const d=document.createElement('div');d.className='vp';d.style.cssText=b.style.cssText;d.appendChild(v);b.replaceWith(d);v.play().catch(()=>{});
+}));
 
 /* form: same endpoint and fields as the main page */
 const form=$('#form'),btn=$('#formBtn'),bt=btn.querySelector('.fb-t'),LABEL=bt.textContent,note=$('#formNote'),NOTE=note.textContent;
