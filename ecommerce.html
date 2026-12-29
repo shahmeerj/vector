@@ -604,6 +604,105 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
 .cg{max-width:416px}
 #creative{overflow:hidden}
 #proof{overflow:hidden}
+
+/* ---- fifth pass ---- */
+/* the statement and the two cards grow with the window, like the reference: same proportions at 1400 and at 1900 wide */
+.say{--ph:clamp(124px,9vw,190px);height:calc(139vh + var(--ph)/2);padding-top:26vh}
+.say-pin{top:calc(45vh - var(--ph)/2);height:var(--ph)}
+.say-pill{font-size:clamp(24px,3.050vw,62px);padding:calc(.14em + .36em*var(--k,0)) calc(.18em + .86em*var(--k,0));will-change:transform}
+@media (prefers-reduced-motion:no-preference){.say-pill i.on{animation:ltr .22s ease-out both}@keyframes ltr{from{opacity:0}}}
+.say.static{height:auto}
+.say.static .say-pin{height:auto}
+
+.any{padding-top:clamp(38px,2.700vw,58px)}
+.any.stack .ac{top:var(--st,96px)}
+.any.stack .wrap{padding-bottom:16vh}
+.any.stack{padding-bottom:clamp(40px,5vw,72px)}
+.np li.was,.np li.hit{background:var(--c);color:var(--t)}
+.np li.hit{box-shadow:0 12px 24px -12px var(--c)}
+.cg li[data-w]{background:var(--c);color:var(--t,#fff);box-shadow:0 14px 26px -16px var(--c);transition:scale .5s var(--e),box-shadow .4s}
+.cg li.hit{background:var(--c);color:var(--t,#fff);scale:1.080;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c),0 24px 38px -16px var(--c)}
+@media (min-width:1100px){
+  .any .wrap{max-width:none;width:75vw;padding-inline:0}
+  .ac{height:34.200vw;min-height:0;padding:0 4.500vw;gap:4vw;border-radius:2.800vw}
+  .ac+.ac{margin-top:2.700vw}
+  .ac h3{font-size:3.300vw;max-width:11.500em}
+  .ac-t p{margin-top:1.400vw;font-size:max(17px,1.260vw);max-width:34em}
+  .sbar{height:3.700vw;padding:0 1.700vw;gap:.860vw;font-size:max(17px,1.260vw)}
+  .sbar svg{width:1.350vw;height:1.350vw}
+  .caret{height:1.600vw;width:max(2px,.140vw)}
+  .np{margin-top:1.700vw;gap:.860vw}
+  .np li{padding:.800vw 1.450vw;font-size:max(16px,1.200vw)}
+  .cg{margin-top:1.700vw;gap:.860vw;max-width:28vw}
+  .cg li{gap:.600vw;font-size:max(12px,.880vw)}
+  .cg .pl,.cg svg{width:2.050vw;height:2.050vw}
+}
+
+/* the five videos: each on a phone, in the format it would run in, on a slowly turning ring */
+.car{position:relative;z-index:1;width:min(87.400vw,100%);height:calc(var(--ch) + 44px);margin:clamp(36px,4.200vw,72px) auto 0;overflow:hidden;perspective:var(--P);scroll-margin-top:96px;--cw:clamp(210px,19.900vw,440px);--ch:calc(var(--cw)*1.830);--R:calc(var(--cw)*2.658);--P:calc(var(--cw)*11);-webkit-mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000)}
+.ring{position:absolute;left:50%;top:22px;width:0;height:var(--ch);transform-style:preserve-3d;transform:translateZ(calc(var(--R)*-1)) rotateY(0deg)}
+.pc{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);margin:0;font-size:calc(var(--cw)/22);line-height:1.3;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i)*24deg)) translateZ(var(--R))}
+@media (prefers-reduced-motion:no-preference){
+  .ring{animation:ring 307s linear infinite}
+  .car:hover .ring,.car.busy .ring,.car.off .ring{animation-play-state:paused}
+  @keyframes ring{from{transform:translateZ(calc(var(--R)*-1)) rotateY(0deg)}to{transform:translateZ(calc(var(--R)*-1)) rotateY(360deg)}}
+}
+.pf{position:absolute;inset:0;box-sizing:border-box;padding:.480em;border-radius:2.300em;background:#17171D;box-shadow:inset 0 0 0 1px #4A4A56,inset 0 0 0 .200em #0C0C11}
+.pf::before{content:"";position:absolute;z-index:4;left:50%;top:1.050em;width:4.400em;height:1.200em;margin-left:-2.200em;border-radius:99px;background:#000}
+.ps{position:relative;display:flex;flex-direction:column;height:100%;border-radius:1.850em;overflow:hidden;background:#fff;color:#0A0A0F}
+.p-hd{display:flex;align-items:center;gap:.600em;padding:2.800em .900em .700em}
+.av{flex:none;display:grid;place-items:center;width:2.100em;height:2.100em;border-radius:50%;background:var(--bc,#0A0A0F);color:#fff;font:600 .950em/1 var(--f);font-style:normal}
+.p-hd b{display:block;font-size:.950em;font-weight:600}
+.p-hd small{display:block;font-size:.780em;color:#6B6B76}
+.p-hd u{margin-left:auto;text-decoration:none;font-weight:700;letter-spacing:.05em;color:#55555E}
+.pm{all:unset;box-sizing:border-box;position:relative;display:block;flex:none;overflow:hidden;background:#1B1B22;cursor:pointer}
+.pm.sq{width:100%;aspect-ratio:1}
+.pm.fill{position:absolute;inset:0}
+.pm img,.pm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pm video.pv{pointer-events:none;opacity:0;transition:opacity .4s}
+.pm video.pv.on{opacity:1}
+.pm:focus-visible{outline:2px solid #3B82F6;outline-offset:-2px}
+.pp{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:3.200em;height:3.200em;margin:-1.600em;border-radius:50%;background:rgba(245,245,240,.94);box-shadow:0 .500em 1.400em rgba(0,0,0,.35);transition:transform .4s var(--e)}
+.pp::before{content:"";margin-left:.220em;border-left:.900em solid #0A0A0F;border-block:.560em solid transparent}
+.pm:hover .pp{transform:scale(1.1)}
+.pc.playing .pp{display:none}
+.p-act{display:flex;align-items:center;gap:.800em;padding:.750em .900em .300em}
+.p-act s{flex:1}
+.ps svg{flex:none;width:1.450em;height:1.450em;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.p-cap{margin:0;padding:.250em .900em;font-size:.880em;line-height:1.350}
+.p-cap b{font-weight:600}
+.p-txt{margin:0;padding:0 .900em .700em;font-size:.900em}
+.p-link{display:flex;align-items:center;justify-content:space-between;gap:.600em;padding:.700em .900em;background:#F1F1EC;font-size:.880em}
+.p-link b{padding:.450em .800em;border-radius:.450em;background:#E1E7F7;color:#1A4BC4;font-weight:600}
+.p-row{display:flex;justify-content:space-between;padding:.750em .900em .200em;font-size:.840em;color:#55555E}
+.p-row span{display:flex;align-items:center;gap:.350em}
+.p-row svg{width:1.200em;height:1.200em}
+.p-foot{display:flex;align-items:center;gap:.500em;margin-top:auto;padding:.600em .900em 1em;font-size:.800em;color:#6B6B76}
+.p-foot .pl{width:1.250em;height:1.250em;color:#0A0A0F}
+.ps.full{background:#000;color:#fff}
+.ps.full::after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 56%,rgba(0,0,0,.72));pointer-events:none;transition:opacity .4s}
+.r-top,.r-side,.r-bot,.st-bars{position:absolute;z-index:2;pointer-events:none;transition:opacity .4s}
+.r-top{left:1em;top:2.800em;display:flex;align-items:center;gap:.450em;font-size:.950em;font-weight:600}
+.r-top.low{top:3.300em}
+.r-top .pl{width:1.250em;height:1.250em}
+.r-side{right:.800em;bottom:5.800em;display:grid;gap:1.100em}
+.r-side svg{width:1.600em;height:1.600em}
+.r-bot{left:1em;right:3.400em;bottom:1.200em;font-size:.880em;line-height:1.350}
+.r-bot p{margin:0}
+.r-bot p:first-child{display:flex;align-items:center;gap:.500em;margin-bottom:.450em}
+.r-bot .av{width:1.900em;height:1.900em;font-size:.900em;box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.r-bot b{font-weight:600}
+.r-bot small{padding:.120em .450em;border-radius:.350em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65);font-size:.820em}
+.st-bars{left:.900em;right:.900em;top:2.600em;display:flex;gap:.250em}
+.st-bars i{flex:1;height:.160em;border-radius:1px;background:rgba(255,255,255,.4)}
+.st-bars i:first-child{background:#fff}
+.pc.playing .r-top,.pc.playing .r-side,.pc.playing .r-bot,.pc.playing .st-bars,.pc.playing .ps.full::after{opacity:0}
+.car+.wrap .fine{margin-top:clamp(18px,2vw,28px);text-align:center;max-width:none}
+.p-cta{display:flex;align-items:center;justify-content:space-between;padding:.650em .900em;background:#EEF2FD;color:#1A4BC4;font-size:.880em;font-weight:600}
+.p-cta b{font-size:1.300em;line-height:1}
+.p-sk{display:grid;gap:.450em;padding:.700em .900em 0}
+.p-sk i{height:.550em;border-radius:.300em;background:#ECECE6}
+.p-sk i:last-child{width:58%}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -651,7 +750,7 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
 <section class="say" id="say">
   <h2 class="vh">Every channel switched on, for any e-commerce niche</h2>
   <div class="say-pin">
-    <p class="say-pill" aria-hidden="true" data-a="Every channel switched on" data-b="for" data-words="fashion|beauty|home &amp; living|jewellery|kids &amp; baby|food &amp; drink|electronics">Every channel switched on for fashion</p>
+    <p class="say-pill" aria-hidden="true" data-a="Every channel switched on" data-b="for" data-words="e-commerce|fashion|beauty|home &amp; living|jewellery|kids &amp; baby|food &amp; drink|electronics">Every channel switched on for e-commerce</p>
   </div>
 </section>
 
@@ -664,17 +763,17 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
       </div>
       <div class="ac-d">
         <div class="sbar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span class="sq"></span><i class="caret"></i></div>
-        <ul class="np"><li>Home &amp; living</li><li>Jewellery</li><li>Fashion &amp; apparel</li><li>Kids &amp; baby</li><li>Beauty &amp; skincare</li><li>Food &amp; drink</li><li>Electronics</li></ul>
+        <ul class="np"><li style="--c:#2AC4C2;--t:#0A0A0F">Home &amp; living</li><li style="--c:#EDDD6F;--t:#0A0A0F">Jewellery</li><li style="--c:#A1A3CA;--t:#0A0A0F">Fashion &amp; apparel</li><li style="--c:#2563EB;--t:#fff">Kids &amp; baby</li><li style="--c:#E683AC;--t:#0A0A0F">Beauty &amp; skincare</li><li style="--c:#4EAF46;--t:#0A0A0F">Food &amp; drink</li><li style="--c:#355254;--t:#fff">Electronics</li></ul>
       </div>
     </article>
-    <article class="ac" id="channels" style="--n:1">
+    <article class="ac" id="channels" style="--n:0">
       <div class="ac-t">
         <h3>Any channel, <span>run by one team.</span></h3>
         <p>Meta, Google, TikTok, ChatGPT ads, email, SMS and WhatsApp. Planned together and judged by the orders in your store.</p>
       </div>
       <div class="ac-d">
         <div class="sbar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span class="sq"></span><i class="caret"></i></div>
-        <ul class="cg"><li data-w="Meta ads"><i class="pl pl-meta"></i><span>Meta ads</span></li><li class="e" aria-hidden="true"></li><li data-w="Google Ads"><i class="pl pl-googleads"></i><span>Google Ads</span></li><li data-w="Instagram"><i class="pl pl-instagram"></i><span>Instagram</span></li><li data-w="TikTok"><i class="pl pl-tiktok"></i><span>TikTok</span></li><li data-w="ChatGPT ads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M12 7.500l.900 2.100 2.100.900-2.100.900-.900 2.100-.900-2.100-2.100-.900 2.100-.900z"/></svg><span>ChatGPT ads</span></li><li class="e" aria-hidden="true"></li><li data-w="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Email</span></li><li class="e" aria-hidden="true"></li><li data-w="SMS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>SMS</span></li><li data-w="WhatsApp"><i class="pl pl-whatsapp"></i><span>WhatsApp</span></li><li class="e" aria-hidden="true"></li></ul>
+        <ul class="cg"><li data-w="Meta ads" style="--c:#0866FF;--t:#fff"><i class="pl pl-meta"></i><span>Meta ads</span></li><li class="e" aria-hidden="true"></li><li data-w="Google Ads" style="--c:#FBBC04;--t:#0A0A0F"><i class="pl pl-googleads"></i><span>Google Ads</span></li><li data-w="Instagram" style="--c:#E1306C;--t:#fff"><i class="pl pl-instagram"></i><span>Instagram</span></li><li data-w="TikTok" style="--c:#000;--t:#fff"><i class="pl pl-tiktok"></i><span>TikTok</span></li><li data-w="ChatGPT ads" style="--c:#10A37F;--t:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M12 7.500l.900 2.100 2.100.900-2.100.900-.900 2.100-.900-2.100-2.100-.900 2.100-.900z"/></svg><span>ChatGPT ads</span></li><li class="e" aria-hidden="true"></li><li data-w="Email" style="--c:#F25C3B;--t:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Email</span></li><li class="e" aria-hidden="true"></li><li data-w="SMS" style="--c:#7B61FF;--t:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span>SMS</span></li><li data-w="WhatsApp" style="--c:#25D366;--t:#fff"><i class="pl pl-whatsapp"></i><span>WhatsApp</span></li><li class="e" aria-hidden="true"></li></ul>
       </div>
     </article>
   </div>
@@ -688,10 +787,9 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
       <h3 class="h2" data-lit="h">We make lots of different ads.</h3>
       <p class="sub">Creator videos, hosted shows, recipes, store walkthroughs and statics, with new ideas every month. That variety is what Meta's Andromeda update rewards.</p>
     </div>
-    <div class="reels" id="work">
-      <div class="reel-r"><figure class="reel" style="--ar:1"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" width="720" height="720" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>Levi's</b><span>Creator-led fits, for Daraz</span></figcaption></figure><figure class="reel w" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>Zero</b><span>Store walkthrough, for Daraz</span></figcaption></figure><figure class="reel" style="--ar:1"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" width="720" height="720" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>Knorr</b><span>Recipe video</span></figcaption></figure></div>
-      <div class="reel-r"><figure class="reel w" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>Gen-Z Slang</b><span>Hosted series with Faisal Qureshi</span></figcaption></figure><figure class="reel w" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>HeyTV</b><span>Gen Z reacts, a series</span></figcaption></figure></div>
-    </div>
+  </div>
+  <div class="car" id="work" role="group" aria-label="Videos made by our team"><div class="ring"><figure class="pc" style="--i:0"><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#C41230">L</i><div><b>Levi's</b><small>Sponsored</small></div><u>···</u></div><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-cta"><span>Watch more</span><b>›</b></div><div class="p-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><p class="p-cap"><b>Levi's</b> Creator-led fits, for Daraz</p><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-instagram"></i>Instagram post</div></div></div></figure><figure class="pc" style="--i:1"><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-instagram"></i>Reel</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#355254">Z</i><b>Zero</b><small>Sponsored</small></p><p>Store walkthrough, for Daraz</p></div></div></div></figure><figure class="pc" style="--i:2"><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#3B9635">K</i><div><b>Knorr</b><small>Sponsored</small></div><u>···</u></div><p class="p-txt">Recipe video</p><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-link"><span>Knorr</span><b>Watch now</b></div><div class="p-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.300l-1.300 6.500A2 2 0 0 1 16.700 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.200 10.800l6.600-3.600M8.200 13.200l6.600 3.600"/></svg>Share</span></div><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-meta"></i>Facebook feed</div></div></div></figure><figure class="pc" style="--i:3"><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" loading="lazy" decoding="async" style="object-position:4% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-tiktok"></i>TikTok</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#2AC4C2">G</i><b>Gen-Z Slang</b><small>Sponsored</small></p><p>Hosted series with Faisal Qureshi</p></div></div></div></figure><figure class="pc" style="--i:4"><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" loading="lazy" decoding="async" style="object-position:8% 50%"><span class="pp" aria-hidden="true"></span></button><div class="st-bars"><i></i><i></i><i></i></div><div class="r-top low"><i class="pl pl-instagram"></i>Story</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#DC6D9B">H</i><b>HeyTV</b><small>Sponsored</small></p><p>Gen Z reacts, a series</p></div></div></div></figure><figure class="pc" style="--i:5" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#C41230">L</i><div><b>Levi's</b><small>Sponsored</small></div><u>···</u></div><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-cta"><span>Watch more</span><b>›</b></div><div class="p-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><p class="p-cap"><b>Levi's</b> Creator-led fits, for Daraz</p><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-instagram"></i>Instagram post</div></div></div></figure><figure class="pc" style="--i:6" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-instagram"></i>Reel</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#355254">Z</i><b>Zero</b><small>Sponsored</small></p><p>Store walkthrough, for Daraz</p></div></div></div></figure><figure class="pc" style="--i:7" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#3B9635">K</i><div><b>Knorr</b><small>Sponsored</small></div><u>···</u></div><p class="p-txt">Recipe video</p><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-link"><span>Knorr</span><b>Watch now</b></div><div class="p-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.300l-1.300 6.500A2 2 0 0 1 16.700 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.200 10.800l6.600-3.600M8.200 13.200l6.600 3.600"/></svg>Share</span></div><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-meta"></i>Facebook feed</div></div></div></figure><figure class="pc" style="--i:8" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" loading="lazy" decoding="async" style="object-position:4% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-tiktok"></i>TikTok</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#2AC4C2">G</i><b>Gen-Z Slang</b><small>Sponsored</small></p><p>Hosted series with Faisal Qureshi</p></div></div></div></figure><figure class="pc" style="--i:9" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" loading="lazy" decoding="async" style="object-position:8% 50%"><span class="pp" aria-hidden="true"></span></button><div class="st-bars"><i></i><i></i><i></i></div><div class="r-top low"><i class="pl pl-instagram"></i>Story</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#DC6D9B">H</i><b>HeyTV</b><small>Sponsored</small></p><p>Gen Z reacts, a series</p></div></div></div></figure><figure class="pc" style="--i:10" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#C41230">L</i><div><b>Levi's</b><small>Sponsored</small></div><u>···</u></div><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-cta"><span>Watch more</span><b>›</b></div><div class="p-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><p class="p-cap"><b>Levi's</b> Creator-led fits, for Daraz</p><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-instagram"></i>Instagram post</div></div></div></figure><figure class="pc" style="--i:11" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-instagram"></i>Reel</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#355254">Z</i><b>Zero</b><small>Sponsored</small></p><p>Store walkthrough, for Daraz</p></div></div></div></figure><figure class="pc" style="--i:12" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#3B9635">K</i><div><b>Knorr</b><small>Sponsored</small></div><u>···</u></div><p class="p-txt">Recipe video</p><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-link"><span>Knorr</span><b>Watch now</b></div><div class="p-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.300l-1.300 6.500A2 2 0 0 1 16.700 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.200 10.800l6.600-3.600M8.200 13.200l6.600 3.600"/></svg>Share</span></div><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-meta"></i>Facebook feed</div></div></div></figure><figure class="pc" style="--i:13" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" loading="lazy" decoding="async" style="object-position:4% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-tiktok"></i>TikTok</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#2AC4C2">G</i><b>Gen-Z Slang</b><small>Sponsored</small></p><p>Hosted series with Faisal Qureshi</p></div></div></div></figure><figure class="pc" style="--i:14" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" loading="lazy" decoding="async" style="object-position:8% 50%"><span class="pp" aria-hidden="true"></span></button><div class="st-bars"><i></i><i></i><i></i></div><div class="r-top low"><i class="pl pl-instagram"></i>Story</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#DC6D9B">H</i><b>HeyTV</b><small>Sponsored</small></p><p>Gen Z reacts, a series</p></div></div></div></figure></div></div>
+  <div class="wrap">
     <p class="fine">Videos made by our team.</p>
     <div class="ugc spot" id="ugc">
       <div>
@@ -914,7 +1012,8 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   if('IntersectionObserver' in window)new IntersectionObserver(e=>hero.classList.toggle('off',!e[0].isIntersecting)).observe(hero);
 })();
 
-/* the statement types itself as you scroll; then the page turns light around it, the line becomes a pill and its last word keeps changing */
+/* the statement types itself as you scroll; then the page turns light around it, the line becomes a pill and its last word starts changing.
+   Letters, the fade and the re-centring are eased over time, so a jump of the mouse wheel still plays out smoothly */
 (function(){
   const sec=$('#say');if(!sec)return;
   const pill=$('.say-pill'),A=pill.dataset.a.split(' '),B=pill.dataset.b.split(' '),W=pill.dataset.words.split('|'),toks=[];
@@ -927,25 +1026,37 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   B.forEach(t=>{pill.appendChild(word(t,'wd'));pill.appendChild(document.createTextNode(' '));});
   const rot=document.createElement('span');rot.className='rot';const first=word(W[0],'wd rw');rot.appendChild(first);pill.appendChild(rot);
   pill.classList.add('built');
-  const N=toks.length;let shown=-1,cur=first,idx=0,timer=0,light=false;
+  const N=toks.length;let shown=-1,cur=first,idx=0,timer=0,led=false;
   function show(n){if(n===shown)return;shown=n;
     toks.forEach((t,i)=>{t.classList.toggle('on',i<n);if(t!==tg){t.classList.toggle('h1',n<N&&i===n-1);t.classList.toggle('h2',n<N&&i===n-2);t.classList.toggle('h3',n<N&&i===n-3);}});
     tg.classList.toggle('flip',n>=FLIP);}
-  function swap(){idx=(idx+1)%W.length;const old=cur,w0=rot.offsetWidth,nw=document.createElement('span');nw.className='rw in';nw.textContent=W[idx];
+  function swap(){idx=idx+1<W.length?idx+1:1;const old=cur,w0=rot.offsetWidth,nw=document.createElement('span');nw.className='rw in';nw.textContent=W[idx];
     old.classList.add('out');rot.appendChild(nw);const w1=nw.offsetWidth;rot.style.width=w0+'px';void rot.offsetWidth;rot.style.width=w1+'px';
     requestAnimationFrame(()=>requestAnimationFrame(()=>nw.classList.remove('in')));setTimeout(()=>{if(old.parentNode===rot&&old!==cur)old.remove();},600);cur=nw;}
-  function spin(on){if(on===!!timer)return;
-    if(on)timer=setInterval(swap,2200);
+  /* the first change (to the second word) is tied to the scroll; after that the word changes on a timer */
+  function lead(on){if(on===led)return;led=on;
+    if(on){idx=0;swap();timer=setInterval(swap,2200);}
     else{clearInterval(timer);timer=0;idx=0;rot.textContent='';first.className='wd rw';rot.appendChild(first);rot.style.width='';cur=first;}}
   if(RM){sec.classList.add('static','lit');show(N);return;}
-  const pin=$('.say-pin');
+  show(0);
+  const pin=$('.say-pin');let tgt=0,kT=0,kS=0,off=0,acc=0,last=0,busy=false,light=false;
+  function frame(t){const dt=Math.min(60,Math.max(1,t-last));last=t;let more=false;
+    if(shown!==tgt){acc+=dt;const step=Math.floor(acc/20);
+      if(step>0){acc-=step*20;const w0=pill.offsetWidth;show(shown+Math.sign(tgt-shown)*Math.min(step,Math.abs(tgt-shown)));if(innerWidth>760)off+=(pill.offsetWidth-w0)/2;}
+      more=true;}else acc=0;
+    if(Math.abs(kT-kS)>.002){kS+=(kT-kS)*Math.min(1,dt/85);more=true;}else kS=kT;
+    sec.style.setProperty('--k',kS.toFixed(3));
+    if(Math.abs(off)>.25){off*=Math.pow(.8,dt/16);more=true;}else off=0;
+    pill.style.transform=off?'translate3d('+off.toFixed(2)+'px,0,0)':'';
+    if((kS>.5)!==light){light=kS>.5;sec.classList.toggle('lit',light);ask();}
+    busy=more;if(more)requestAnimationFrame(frame);}
   onScroll.push(()=>{const vh=innerHeight,r=sec.getBoundingClientRect();
-    if(r.bottom<-vh||r.top>vh*2){spin(false);return;}
+    if(r.bottom<-vh||r.top>vh*2){lead(false);return;}
     const d=parseFloat(getComputedStyle(pin).top)-(r.top+parseFloat(getComputedStyle(sec).paddingTop)); /* how far past the point where the line pins */
-    show(Math.round(Math.min(1,Math.max(0,(d+.13*vh)/(.36*vh)))*N));
-    const k=Math.min(1,Math.max(0,(d-.3*vh)/(.14*vh)));sec.style.setProperty('--k',k.toFixed(3));
-    if((k>.5)!==light){light=k>.5;sec.classList.toggle('lit',light);}
-    spin(k>=1&&r.bottom>0);});
+    tgt=Math.round(Math.min(1,Math.max(0,(d+.13*vh)/(.36*vh)))*N);
+    kT=Math.min(1,Math.max(0,(d-.3*vh)/(.14*vh)));
+    lead(d>=.52*vh&&r.bottom>0);
+    if(!busy){busy=true;last=performance.now();requestAnimationFrame(frame);}});
 })();
 
 /* any niche, any channel: a search types itself; the match lights up and comes to the front. The first card tucks behind the second */
@@ -978,9 +1089,10 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
     const t=typer(j.out,j.words,j.match,j.clear);new IntersectionObserver(e=>{e[0].isIntersecting?t.start():t.stop();},{threshold:.45}).observe(j.card);});
   /* stack only when both cards fit under the nav; otherwise they just follow each other */
   if(RM||cards.length<2)return;let stack=null;
-  onScroll.push(()=>{const fit=Math.max(cards[0].offsetHeight,cards[1].offsetHeight)+96+62+24<innerHeight;
+  onScroll.push(()=>{const top=Math.round(Math.min(128,Math.max(88,innerWidth*.065))),fit=Math.max(cards[0].offsetHeight,cards[1].offsetHeight)+top+24<innerHeight;
+    sec.style.setProperty('--st',top+'px');
     if(fit!==stack){stack=fit;sec.classList.toggle('stack',fit);if(!fit)cards[0].style.removeProperty('--sc');}
-    if(!fit)return;const top=158,p=Math.min(1,Math.max(0,1-(cards[1].getBoundingClientRect().top-top)/(innerHeight-top)));
+    if(!fit)return;const p=Math.min(1,Math.max(0,1-(cards[1].getBoundingClientRect().top-top)/(innerHeight-top)));
     cards[0].style.setProperty('--sc',(1-.05*p).toFixed(4));});
 })();
 
@@ -1047,6 +1159,31 @@ $$('.ops>div').forEach(op=>{
     return {q,ws,n:-1,fast:q.dataset.lit==='h'};});
   onScroll.push(()=>{const vh=innerHeight;sets.forEach(s=>{const r=s.q.getBoundingClientRect(),p=Math.min(1,Math.max(0,s.fast?(vh*.98-r.top)/(vh*.26):(vh*.88-r.top)/(r.height+vh*.28))),n=Math.round(p*s.ws.length);
     if(n!==s.n){s.n=n;s.ws.forEach((w,i)=>w.classList.toggle('lit',i<n));}});});
+})();
+
+/* the five videos on a turning ring of phones: it pauses under the pointer and while a video plays; a silent preview on hover, sound on click */
+(function(){
+  const car=$('.car');if(!car)return;const ring=$('.ring'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>car.classList.toggle('off',!e[0].isIntersecting)).observe(car);
+  $$('.car .pc[aria-hidden] .pm').forEach(b=>b.tabIndex=-1);
+  $$('.car .pm').forEach(b=>{const card=b.closest('.pc'),img=b.querySelector('img');let pv=null,t=0;
+    if(fine&&!RM){
+      b.addEventListener('pointerenter',()=>{if(card.classList.contains('playing'))return;t=setTimeout(()=>{if(pv)return;pv=document.createElement('video');pv.className='pv';pv.muted=true;pv.loop=true;pv.playsInline=true;pv.preload='auto';pv.setAttribute('aria-hidden','true');pv.style.objectPosition=img.style.objectPosition;pv.src=b.dataset.src;
+        pv.addEventListener('playing',()=>pv.classList.add('on'),{once:true});b.appendChild(pv);pv.play().catch(()=>{});},220);});
+      b.addEventListener('pointerleave',()=>{clearTimeout(t);if(pv){pv.pause();pv.removeAttribute('src');pv.remove();pv=null;}});
+    }
+    /* keyboard: bring the focused phone to the front and hold the ring there */
+    b.addEventListener('focus',()=>{if(!b.matches(':focus-visible'))return;const i=+getComputedStyle(card).getPropertyValue('--i');ring.style.animationDelay=(-((360-i*24)%360)/360*307)+'s';car.classList.add('busy');});
+    b.addEventListener('blur',()=>{if(!$('.car .pc.playing'))car.classList.remove('busy');});
+    b.addEventListener('click',()=>{clearTimeout(t);if(card.classList.contains('playing'))return;if(pv){pv.remove();pv=null;}
+      $$('.car .pc.playing video').forEach(v=>v.pause());
+      const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.autoplay=true;v.poster=img.src;v.style.objectPosition=img.style.objectPosition;
+      v.setAttribute('aria-label',b.getAttribute('aria-label').replace('Play video: ',''));
+      const stop=()=>{v.remove();card.classList.remove('playing');if(!$('.car .pc.playing'))car.classList.remove('busy');};
+      v.addEventListener('ended',stop);v.addEventListener('pause',()=>{if(!v.seeking&&!v.ended)setTimeout(()=>{if(v.paused)stop();},250);});
+      v.addEventListener('click',e=>e.stopPropagation());
+      b.appendChild(v);card.classList.add('playing');car.classList.add('busy');v.play().catch(()=>{});});
+  });
 })();
 
 /* work videos: a silent preview on hover, the full video with sound on click */
