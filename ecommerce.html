@@ -45,7 +45,6 @@ main>.sheet,main>.sheet+section,main>#retention,main>#proof{border-top:0}
 
 /* nav: the six services live here and light up as you pass their sections */
 .nav .btn{min-height:44px;padding:11px 18px;font-size:15px}
-.nav.solid{background:rgba(10,10,15,.88)}
 .nav-links{gap:clamp(14px,1.9vw,28px)}
 .nav-links a{position:relative;padding-block:8px;white-space:nowrap}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--vblue-2);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--e)}
@@ -79,7 +78,7 @@ main>.sheet,main>.sheet+section,main>#retention,main>#proof{border-top:0}
 .again{margin-top:clamp(44px,5vw,64px)}
 
 /* hero: copy on the left, a wall of the team's work on the right, logos in the first screen */
-.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(100svh,960px);overflow:hidden}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:min(calc(100svh - 176px),860px);overflow:hidden}
 .hero::before{content:"";position:absolute;z-index:-1;right:-12%;top:4%;width:70%;height:92%;background:radial-gradient(closest-side,rgba(37,99,235,.2),rgba(37,99,235,0));pointer-events:none}
 .hero>.wrap{width:100%}
 .hero-g{position:relative;flex:1;display:flex;align-items:center}
@@ -91,7 +90,7 @@ main>.sheet,main>.sheet+section,main>#retention,main>#proof{border-top:0}
 .hero h1 .ln>span{display:block}
 .hero-sub{color:var(--ash);font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:38ch;margin:26px 0 0}
 .hero .ctas{margin-top:32px}
-.wall{position:absolute;top:0;bottom:0;right:max(24px,env(safe-area-inset-right,0px));width:min(46%,580px);display:flex;gap:14px;-webkit-mask:linear-gradient(#0000,#000 15%,#000 88%,#0000);mask:linear-gradient(#0000,#000 15%,#000 88%,#0000)}
+.wall{position:absolute;top:0;bottom:0;right:max(24px,env(safe-area-inset-right,0px));width:min(46%,580px);display:flex;gap:14px;-webkit-mask:linear-gradient(#0000 60px,#000 200px,#000 86%,#0000);mask:linear-gradient(#0000 60px,#000 200px,#000 86%,#0000)}
 .wall-c{flex:1;min-width:0;transform:translate3d(0,calc(var(--p,0)*var(--k,-90px)),0)}
 .wall-c:nth-child(2){--k:110px}
 .wall-c:nth-child(3){--k:-150px}
@@ -118,8 +117,8 @@ main>.sheet,main>.sheet+section,main>#retention,main>#proof{border-top:0}
   @keyframes wall-left{to{transform:translate3d(calc(-100%/3 - 12px/3),0,0)}}
   /* one entrance, on load */
   .js .hero h1 .ln>span{animation:ln-up 1.15s var(--e) both;animation-delay:calc(var(--i)*.09s + .1s)}
-  .js .hero .kicker,.js .hero-sub,.js .hero .ctas,.js .logos{animation:fade-up 1s var(--e) both}
-  .js .hero-sub{animation-delay:.42s}.js .hero .ctas{animation-delay:.52s}.js .logos{animation-delay:.75s}
+  .js .hero .kicker,.js .hero-sub,.js .hero .ctas{animation:fade-up 1s var(--e) both}
+  .js .hero-sub{animation-delay:.42s}.js .hero .ctas{animation-delay:.52s}
   .js .wall{animation:wall-in 1.6s var(--e) .15s both}
   @keyframes ln-up{from{transform:translate3d(0,112%,0)}}
   @keyframes fade-up{from{opacity:0;transform:translate3d(0,16px,0)}}
@@ -130,7 +129,7 @@ main>.sheet,main>.sheet+section,main>#retention,main>#proof{border-top:0}
   .hero::before{right:-30%;top:30%;width:120%;height:60%}
   .hero-g{flex-direction:column;align-items:stretch}
   .hero-c{width:auto;padding-block:clamp(108px,15vh,140px) 0}
-  .wall{position:relative;inset:auto;right:auto;width:auto;display:block;margin:40px -24px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+  .wall{position:relative;inset:auto;right:auto;width:auto;display:block;margin:40px -24px 36px;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
   .wall-c{transform:none}
   .wall-c:nth-child(n+2){display:none}
   .wall-t{flex-direction:row;gap:12px;width:max-content}
@@ -263,31 +262,59 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
   .get .end{margin-top:14px}
 }
 
-/* tracking and store: two paper panels on a Bone sheet, each with a small working picture */
+/* tracking and store: two paper panels on a Bone sheet. Each point has its own small working picture, and they take turns */
 .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
 .ops>div{background:var(--paper);border-radius:clamp(18px,2vw,26px);padding:clamp(14px,1.4vw,18px);scroll-margin-top:96px}
-.ops .txt{padding:clamp(22px,2.6vw,36px) clamp(12px,2vw,30px) clamp(12px,2vw,26px)}
+.ops .txt{padding:clamp(22px,2.6vw,36px) clamp(12px,2vw,30px) clamp(6px,1vw,14px)}
 .ops h3{font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.04em;font-weight:500;max-width:14ch}
 .ops .sub{max-width:40ch;margin-top:16px}
-.run{margin:30px 0 0}
-.run div{padding:17px 0;border-top:1px solid var(--line)}
-.run div:last-child{padding-bottom:0}
-.run dt{font-size:clamp(18px,1.6vw,21px);letter-spacing:-.02em;font-weight:500;line-height:1.25}
-.run dd{margin:6px 0 0;color:var(--ash);font-size:16px;line-height:1.5;max-width:46ch}
-.stage{position:relative;height:clamp(230px,22vw,290px);border-radius:clamp(12px,1.3vw,16px);background:#EDEDE7;overflow:hidden;font-size:14px;line-height:1.35;color:#0A0A0F}
+.pts{list-style:none;margin:26px -14px 0;padding:0;display:grid;gap:4px}
+.pts li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:14px;border-radius:16px;transition:background-color .45s}
+.pts li.on{background:#F3F3EE}
+.pi{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#F3F3EE;color:#0A0A0F;transition:background-color .45s,color .45s,transform .6s var(--e)}
+.pts li.on .pi{background:#2563EB;color:#fff;transform:scale(1.04)}
+.pi svg,.rows svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pi svg{width:22px;height:22px}
+.pts b{display:block;font-weight:500;font-size:clamp(18px,1.6vw,21px);letter-spacing:-.02em;line-height:1.25}
+.pts span{display:block;margin-top:5px;color:var(--ash);font-size:16px;line-height:1.5;max-width:44ch}
+.pts li::after{content:"";position:absolute;left:74px;right:18px;bottom:5px;height:2px;border-radius:2px;background:#2563EB;transform:scaleX(0);transform-origin:left;opacity:.9}
+.pts.auto li.on::after{animation:pt-fill 4.4s linear both}
+@keyframes pt-fill{to{transform:scaleX(1)}}
+@media (hover:hover) and (pointer:fine){.pts li{cursor:pointer}}
+
+.stage{position:relative;height:clamp(240px,22vw,290px);border-radius:clamp(12px,1.3vw,16px);background:#EDEDE7;overflow:hidden;font-size:14px;line-height:1.35;color:#0A0A0F}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 82% -10%,rgba(37,99,235,.14),transparent 70%);pointer-events:none}
+.sc{position:absolute;inset:0;opacity:0;transform:translate3d(0,14px,0) scale(.98);transition:opacity .35s,transform .6s var(--e)}
+.sc.cur{opacity:1;transform:none;transition-delay:.14s}
 .card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 1px 0 rgba(10,10,15,.05),0 22px 44px -26px rgba(10,10,15,.45)}
-/* tracking: connections switching on, a link picking up its tags */
-.conn{left:7%;top:13%;width:min(74%,330px);padding:6px 16px}
-.conn p{display:flex;align-items:center;gap:11px;margin:0;padding:11px 0;border-top:1px solid rgba(10,10,15,.1)}
-.conn p:first-child{border-top:0}
-.conn i{flex:none;width:9px;height:9px;border-radius:50%;background:#CFCFC7;transition:background .5s,box-shadow .5s;transition-delay:calc(var(--i)*320ms + 300ms)}
-.conn span{margin-left:auto;font-size:13px;color:#8A8A93;opacity:0;transition:opacity .5s;transition-delay:calc(var(--i)*320ms + 420ms)}
-.live .conn i{background:#2563EB;box-shadow:0 0 0 4px rgba(37,99,235,.16)}
-.live .conn span{opacity:1}
-.utm{right:5%;bottom:11%;max-width:90%;padding:11px 15px;font:500 12.5px/1.5 var(--m);letter-spacing:-.01em;white-space:nowrap}
-.utm b{font-weight:500;color:#1A4BC4;opacity:.18;transition:opacity .6s;transition-delay:calc(var(--i)*380ms + 1300ms)}
-.live .utm b{opacity:1}
-/* store: a product page */
+.rows{padding:5px 16px}
+.rows p{display:flex;align-items:center;gap:11px;margin:0;padding:11px 0;border-top:1px solid rgba(10,10,15,.09)}
+.rows p:first-child{border-top:0}
+.rows svg,.rows .pl{flex:none;width:18px;height:18px}
+
+/* tracking 1: the platforms being connected */
+.conn{left:50%;top:50%;width:min(84%,370px);transform:translate(-50%,-50%)}
+.sw{flex:none;position:relative;margin-left:auto;width:34px;height:20px;border-radius:99px;background:#D6D6CF;transition:background-color .4s;transition-delay:calc(var(--i)*300ms + 450ms)}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.28);transition:transform .45s var(--e);transition-delay:inherit}
+.live .cur .sw{background:#2563EB}
+.live .cur .sw::after{transform:translateX(14px)}
+/* tracking 2: every link gets its tag */
+.utm{left:7%;top:12%;max-width:86%;padding:11px 15px;font:500 12.5px/1.5 var(--m);letter-spacing:-.01em;white-space:nowrap}
+.utm b{font-weight:500;color:#1A4BC4;opacity:.16;transition:opacity .6s .5s}
+.live .cur .utm b{opacity:1}
+.src{right:7%;bottom:10%;width:min(80%,300px)}
+.src code{margin-left:auto;font:500 12px/1.4 var(--m);letter-spacing:-.01em;color:#1A4BC4;opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .6s var(--e);transition-delay:calc(var(--i)*240ms + 750ms)}
+.live .cur .src code{opacity:1;transform:none}
+/* tracking 3: one report, three columns side by side */
+.rep{left:50%;top:50%;width:min(88%,400px);transform:translate(-50%,-50%);padding:14px 16px 12px}
+.rep>div{display:grid;grid-template-columns:20px repeat(3,minmax(0,1fr));gap:6px 14px;align-items:center;padding:11px 0;border-top:1px solid rgba(10,10,15,.09)}
+.rep>.rep-h{border-top:0;padding:0 0 10px;font-size:12.5px;line-height:1.25;color:#6B6B76;align-items:end}
+.rep .pl,.rep svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rep s{display:block;height:8px;border-radius:4px;width:var(--w);background:#D0D0C9;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--e);transition-delay:calc(var(--i)*150ms + 350ms)}
+.rep s.b{background:#2563EB}
+.live .cur .rep s{transform:none}
+
+/* store 1: a product page */
 .pdp{left:50%;top:50%;transform:translate(-50%,-50%);width:min(86%,390px);display:grid;grid-template-columns:44% 1fr;gap:16px;padding:12px}
 .pdp img{display:block;width:100%;height:100%;min-height:168px;object-fit:cover;border-radius:9px}
 .pdp p{margin:5px 0 0;color:#55555E;font-size:13px}
@@ -296,18 +323,50 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
 .sz u{text-decoration:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid #CFCFC7;border-radius:7px;font-size:12px}
 .sz u.on{border-color:#0A0A0F;box-shadow:inset 0 0 0 .5px #0A0A0F}
 .atc{position:relative;display:block;margin-top:13px;padding:10px 0;border-radius:9px;background:#0A0A0F;color:#F5F5F0;text-align:center;font-size:13px;overflow:hidden}
-.atc::after{content:"Added";position:absolute;inset:0;display:grid;place-items:center;background:#0A0A0F;transform:translateY(100%);transition:transform .5s var(--e) 1.5s}
-.live .atc::after{transform:none}
+.atc::after{content:"Added";position:absolute;inset:0;display:grid;place-items:center;background:#2563EB;transform:translateY(100%);transition:transform .5s var(--e) 1.3s}
+.live .cur .atc::after{transform:none}
+/* store 2: a sale, checked before it goes live */
+.ban{left:8%;right:8%;top:11%;display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:#0A0A0F;color:#F5F5F0;box-shadow:0 22px 44px -26px rgba(10,10,15,.6);opacity:0;transform:translateY(-12px);transition:opacity .5s .3s,transform .7s var(--e) .3s}
+.ban b{font-weight:500}
+.live .cur .ban{opacity:1;transform:none}
+.chk{left:50%;bottom:9%;width:min(80%,320px);transform:translateX(-50%)}
+.ck{flex:none;position:relative;margin-left:auto;width:20px;height:20px;border-radius:50%;background:#D6D6CF;transition:background-color .35s;transition-delay:calc(var(--i)*320ms + 700ms)}
+.ck::after{content:"";position:absolute;left:5.5px;top:6px;width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(0);transition:transform .4s var(--e);transition-delay:inherit}
+.live .cur .ck{background:#2563EB}
+.live .cur .ck::after{transform:rotate(-45deg)}
+/* store 3: a new section going into the theme, apps and speed */
+.wf{left:8%;top:11%;bottom:11%;width:50%;display:flex;flex-direction:column;gap:7px;padding:10px}
+.wf i{display:block;flex:none;border-radius:6px;background:#E7E7E1}
+.wf .wf-n{height:10px;width:100%;background:linear-gradient(90deg,#CFCFC8 0 22%,transparent 22% 62%,#E7E7E1 62%)}
+.wf .wf-h{flex:1 1 40px;min-height:30px}
+.wf .wf-new{display:grid;place-items:center;height:0;opacity:0;background:rgba(37,99,235,.09);box-shadow:inset 0 0 0 1.5px #2563EB;transition:height .7s var(--e) .5s,opacity .4s .5s;overflow:hidden}
+.wf-new span{font-size:12px;font-weight:500;color:#1A4BC4;white-space:nowrap}
+.live .cur .wf-new{height:46px;opacity:1}
+.wf .wf-g{height:24px;background:linear-gradient(90deg,#E7E7E1 0 31%,transparent 31% 34.500%,#E7E7E1 34.500% 65.500%,transparent 65.500% 69%,#E7E7E1 69%)}
+.apps{right:8%;top:11%;width:28%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.apps u{aspect-ratio:1;border-radius:28%;background:#E7E7E1;transform:scale(0);transition:transform .5s var(--e);transition-delay:calc(var(--i)*130ms + 450ms)}
+.apps u.b{background:#2563EB}
+.live .cur .apps u{transform:none}
+.spd{right:8%;bottom:11%;width:28%;padding:10px 12px 13px;font-size:12.5px;color:#55555E}
+.spd i{display:block;margin-top:8px;height:6px;border-radius:3px;background:#E7E7E1;overflow:hidden}
+.spd b{display:block;height:100%;width:92%;border-radius:3px;background:#2563EB;transform:scaleX(.3);transform-origin:left;transition:transform 1.1s var(--e) .8s}
+.live .cur .spd b{transform:none}
 @media (max-width:860px){.ops{grid-template-columns:1fr}}
-@media (max-width:560px){.stage{height:270px}.conn{left:5%;top:7%;width:82%}.utm{right:4%;left:4%;bottom:6%;max-width:none;white-space:normal;overflow-wrap:anywhere}}
+@media (max-width:560px){
+  .stage{height:270px}
+  .utm{left:5%;right:5%;top:7%;max-width:none;white-space:normal;overflow-wrap:anywhere}
+  .src,.chk,.conn{width:88%}
+  .src{right:6%;bottom:7%}
+  .rep{width:92%;padding-inline:12px}.rep>div{gap:6px 9px}
+  .pts{margin-inline:-8px}.pts li{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:12px}
+  .pi{width:40px;height:40px}.pts li::after{left:65px}
+}
 
 /* quotes: large, lighting up as you read */
 .q{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px clamp(32px,5vw,80px);align-items:start;margin:0;padding-block:clamp(36px,4.6vw,68px)}
 .q+.q{border-top:1px solid var(--line)}
 .q:first-child{padding-top:0}.q:last-child{padding-bottom:0}
 .quote{margin:0;font-size:clamp(26px,3.5vw,50px);line-height:1.12;letter-spacing:-.04em;text-indent:-.42em;max-width:21ch}
-.quote .w{color:var(--dim);transition:color .45s}
-.quote .w.lit{color:var(--bone)}
 .who{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-top:.5em}
 .who img{width:auto}
 .who b{display:block;font-weight:500}
@@ -362,7 +421,118 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
 .bk-fb a{text-decoration:underline}
 @media (max-width:860px){.fcard{grid-template-columns:1fr}.booking{height:1000px}}
 @media (max-width:1100px){.foot{padding-bottom:96px}}
-@media (prefers-reduced-motion:reduce){.conn i,.conn span,.utm b,.atc::after{transition:none}}
+
+
+/* ---- third pass ---- */
+/* nav: clear at the top, glass once you scroll; it turns light while it is over a light section */
+.nav{transition:transform .7s var(--e),background-color .45s,border-color .45s,-webkit-backdrop-filter .45s,backdrop-filter .45s}
+.nav.solid{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+.nav.solid.scrolled{background:rgba(10,10,15,.55);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border-bottom-color:rgba(255,255,255,.08)}
+.nav.solid.scrolled.on-light{background:rgba(245,245,240,.72);border-bottom-color:rgba(10,10,15,.1)}
+.nav .wm>path{transition:stroke .45s}
+.nav.on-light .wm>path{stroke:#0A0A0F}
+.nav.on-light .nav-links{color:#55555E}
+.nav.on-light .nav-links a.on,.nav.on-light .nav-links a:hover{color:#0A0A0F}
+.nav-prog{opacity:0;transition:opacity .4s}
+.nav.scrolled .nav-prog{opacity:1}
+
+/* platform marks: files from an open icon set, tinted with the text colour */
+.pl{flex:none;display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
+.pl-meta{--u:url(assets/logos/platform/meta.svg)}
+.pl-googleads{--u:url(assets/logos/platform/googleads.svg)}
+.pl-tiktok{--u:url(assets/logos/platform/tiktok.svg)}
+.pl-youtube{--u:url(assets/logos/platform/youtube.svg)}
+.pl-whatsapp{--u:url(assets/logos/platform/whatsapp.svg)}
+.runs{display:flex;align-items:center;gap:22px;margin:22px 0 0;color:#8E8E99}
+.runs .pl{width:24px;height:24px}
+.panel-h{display:flex;align-items:center;gap:10px;margin:0;padding:16px 0 14px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3;color:var(--ash)}
+.panel-h .pl{width:17px;height:17px;color:var(--bone)}
+
+/* client logos: their own band under the hero, drifting slowly */
+.brands{position:relative;padding-block:clamp(38px,4.4vw,56px) clamp(44px,5vw,64px);text-align:center}
+.brands::before{content:"";position:absolute;top:0;left:50%;width:min(1040px,84vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(59,130,246,0),rgba(59,130,246,.6),rgba(59,130,246,0))}
+.brands::after{content:"";position:absolute;top:0;left:50%;width:min(640px,76vw);height:110px;transform:translateX(-50%);background:radial-gradient(50% 100% at 50% 0,rgba(37,99,235,.2),rgba(37,99,235,0));pointer-events:none}
+.brands p{margin:0;font-size:15px;line-height:1.4;color:var(--mute)}
+.mq{margin-top:clamp(26px,3vw,36px);overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000)}
+.mq-t{display:flex;align-items:center;width:max-content}
+.mq-t img{flex:none;display:block;width:auto;margin-right:clamp(56px,7.4vw,112px);opacity:.86}
+main>.brands+section{border-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .mq-t{animation:mq 70s linear infinite}
+  .mq:hover .mq-t{animation-play-state:paused}
+  @keyframes mq{to{transform:translate3d(-50%,0,0)}}
+  .js .brands{animation:fade-up 1s var(--e) .75s both}
+}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask:none;mask:none}.mq-t{width:auto;flex-wrap:wrap;justify-content:center;gap:26px 0;padding-inline:24px}.mq-t img[aria-hidden]{display:none}.mq-t img{margin-inline:28px}}
+
+/* background: faint blue light that drifts, and moves a little with the scroll */
+.hero::after{content:"";position:absolute;z-index:-1;left:-20%;bottom:-34%;width:64%;height:86%;background:radial-gradient(closest-side,rgba(59,130,246,.15),rgba(59,130,246,0));pointer-events:none}
+.sec{position:relative}
+.sec>.wrap{position:relative;z-index:1}
+#creative,#proof{overflow:hidden}
+@supports (overflow:clip){.hero,#creative,#proof{overflow:visible;overflow-x:clip}}
+.aura{position:absolute;z-index:0;left:var(--x,auto);right:var(--rx,auto);top:var(--y,0);width:min(var(--w,760px),120vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,235,.17),rgba(37,99,235,0));pointer-events:none}
+.sheet.bone{background:radial-gradient(64% 46% at 90% 0,rgba(37,99,235,.09),rgba(37,99,235,0) 72%),#F5F5F0}
+.ugc{position:relative;overflow:hidden}
+.ugc::before{content:"";position:absolute;right:-12%;top:-46%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(37,99,235,.24),rgba(37,99,235,0));pointer-events:none}
+.ugc>*{position:relative}
+@media (prefers-reduced-motion:no-preference){
+  .hero::before{animation:drift-a 15s ease-in-out infinite alternate}
+  .hero::after{animation:drift-b 21s ease-in-out infinite alternate}
+  .aura,.ugc::before{animation:breathe 13s ease-in-out infinite alternate}
+  .story-r::before{animation:breathe 9s ease-in-out infinite alternate}
+  @keyframes drift-a{to{transform:translate3d(-10%,8%,0) scale(1.2)}}
+  @keyframes drift-b{to{transform:translate3d(14%,-12%,0) scale(1.3)}}
+  @keyframes breathe{from{scale:.88;opacity:.7}to{scale:1.16;opacity:1}}
+}
+/* a soft light follows the pointer across the cards */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,var(--sa,.1)),rgba(59,130,246,0) 62%)}
+.ugc.spot{--sa:.16}
+@media (hover:hover) and (pointer:fine){.spot:hover::after{opacity:1}}
+
+/* phone: each message looks like the channel it arrives on */
+.sb{position:absolute;left:34px;right:34px;top:27px;display:flex;justify-content:space-between;align-items:center;font:600 13px/1 var(--f);letter-spacing:-.01em;color:#F5F5F0}
+.sb svg{display:block;width:42px;height:12px}
+.nt{background:#F5F5F0;color:#0A0A0F;border-radius:18px;padding:11px 14px 14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.nt small{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.2;color:#0A0A0F}
+.nt small b{font-weight:600;letter-spacing:-.005em}
+.nt small span{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12.5px;color:#6B6B76}
+.nt small span svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
+.app{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff;font:600 13px/1 var(--f);font-style:normal}
+.app svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.app .pl{width:15px;height:15px}
+.nt-em .app{background:linear-gradient(160deg,#5B97F8,#2563EB)}
+.nt-sm .app{background:#2FB65A}
+.nt-wa .app{background:#25D366}
+.nt-pu .app{background:#0A0A0F;border-radius:50%}
+.nt p{margin:8px 0 0;font-size:15.5px;line-height:1.38;letter-spacing:-.005em}
+.phone{padding-top:64px}
+
+/* headings light up word by word as they come into view (same as the quotes) */
+[data-lit] .w{color:var(--dim);transition:color .45s}
+[data-lit] .w.lit{color:var(--bone)}
+
+/* panels tip up into place as they scroll in; the phone rises; Hookd tiles drift at different speeds */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .panel,.ops>div,.ugc,.fcard{animation:tilt-in linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+  .ops>div:nth-child(2){animation-range:entry 14% entry 92%}
+  .ugc{animation-range:entry 0% entry 45%}
+  @keyframes tilt-in{from{opacity:.35;transform:perspective(1400px) rotateX(10deg) translate3d(0,64px,0) scale(.95)}to{opacity:1;transform:none}}
+  .phone{animation:phone-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes phone-in{from{translate:0 110px;rotate:4deg;opacity:.3}to{translate:none;rotate:none;opacity:1}}
+  .hk .wt{animation:hk-a linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .hk .wt:nth-child(even){animation-name:hk-b}
+  @keyframes hk-a{from{translate:0 34px}to{translate:0 -26px}}
+  @keyframes hk-b{from{translate:0 -22px}to{translate:0 30px}}
+  .aura{animation:breathe 13s ease-in-out infinite alternate,aura-y linear both;animation-timeline:auto,view();animation-range:normal,cover 0% cover 100%}
+  @keyframes aura-y{from{translate:0 -22%}to{translate:0 26%}}
+  .faq details{animation:row-in linear both;animation-timeline:view();animation-range:entry 0% entry 110%}
+  @keyframes row-in{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+  .drop dt b{animation:num-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%;transform-origin:left bottom}
+  @keyframes num-in{from{transform:scale(.82);opacity:.3}to{transform:none;opacity:1}}
+}}
+@media (prefers-reduced-motion:reduce){.stage *,.pts li,.pi,.nav,.nav *{transition:none!important}.pts.auto li.on::after{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -399,20 +569,20 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
       <div class="wall-c"><div class="wall-t"><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:8% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/product.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:4% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:18% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:8% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/product.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:4% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:18% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:8% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/product.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:4% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:18% 50%"><figcaption>Zero</figcaption></figure></div></div>
     </div>
   </div>
-  <div class="wrap">
-    <div class="logos">
-      <p>Brands our team has worked with</p>
-      <div class="logo-row"><img src="assets/logos/unilever.png" alt="Unilever" style="height:40px"><img src="assets/logos/pg.png" alt="P&amp;G" style="height:26px"><img src="assets/logos/nokia.png" alt="Nokia" style="height:18px"><img src="assets/logos/tcl.png" alt="TCL" style="height:26px"><img src="assets/logos/infinix.png" alt="Infinix" style="height:19px"><img src="assets/logos/microsoft.png" alt="Microsoft" style="height:22px"><img src="assets/logos/dell.png" alt="Dell" style="height:32px"></div>
-    </div>
-  </div>
 </header>
 
 <main>
+<section class="brands" aria-label="Brands our team has worked with">
+  <div class="wrap"><p>Brands our team has worked with</p></div>
+  <div class="mq"><div class="mq-t"><img src="assets/logos/unilever.png" alt="Unilever" style="height:48px" decoding="async"><img src="assets/logos/pg.png" alt="P&amp;G" style="height:31px" decoding="async"><img src="assets/logos/nokia.png" alt="Nokia" style="height:22px" decoding="async"><img src="assets/logos/tcl.png" alt="TCL" style="height:31px" decoding="async"><img src="assets/logos/infinix.png" alt="Infinix" style="height:23px" decoding="async"><img src="assets/logos/microsoft.png" alt="Microsoft" style="height:26px" decoding="async"><img src="assets/logos/dell.png" alt="Dell" style="height:38px" decoding="async"><img src="assets/logos/unilever.png" alt="" aria-hidden=true style="height:48px" decoding="async"><img src="assets/logos/pg.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/nokia.png" alt="" aria-hidden=true style="height:22px" decoding="async"><img src="assets/logos/tcl.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/infinix.png" alt="" aria-hidden=true style="height:23px" decoding="async"><img src="assets/logos/microsoft.png" alt="" aria-hidden=true style="height:26px" decoding="async"><img src="assets/logos/dell.png" alt="" aria-hidden=true style="height:38px" decoding="async"><img src="assets/logos/unilever.png" alt="" aria-hidden=true style="height:48px" decoding="async"><img src="assets/logos/pg.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/nokia.png" alt="" aria-hidden=true style="height:22px" decoding="async"><img src="assets/logos/tcl.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/infinix.png" alt="" aria-hidden=true style="height:23px" decoding="async"><img src="assets/logos/microsoft.png" alt="" aria-hidden=true style="height:26px" decoding="async"><img src="assets/logos/dell.png" alt="" aria-hidden=true style="height:38px" decoding="async"><img src="assets/logos/unilever.png" alt="" aria-hidden=true style="height:48px" decoding="async"><img src="assets/logos/pg.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/nokia.png" alt="" aria-hidden=true style="height:22px" decoding="async"><img src="assets/logos/tcl.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/infinix.png" alt="" aria-hidden=true style="height:23px" decoding="async"><img src="assets/logos/microsoft.png" alt="" aria-hidden=true style="height:26px" decoding="async"><img src="assets/logos/dell.png" alt="" aria-hidden=true style="height:38px" decoding="async"><img src="assets/logos/unilever.png" alt="" aria-hidden=true style="height:48px" decoding="async"><img src="assets/logos/pg.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/nokia.png" alt="" aria-hidden=true style="height:22px" decoding="async"><img src="assets/logos/tcl.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/infinix.png" alt="" aria-hidden=true style="height:23px" decoding="async"><img src="assets/logos/microsoft.png" alt="" aria-hidden=true style="height:26px" decoding="async"><img src="assets/logos/dell.png" alt="" aria-hidden=true style="height:38px" decoding="async"><img src="assets/logos/unilever.png" alt="" aria-hidden=true style="height:48px" decoding="async"><img src="assets/logos/pg.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/nokia.png" alt="" aria-hidden=true style="height:22px" decoding="async"><img src="assets/logos/tcl.png" alt="" aria-hidden=true style="height:31px" decoding="async"><img src="assets/logos/infinix.png" alt="" aria-hidden=true style="height:23px" decoding="async"><img src="assets/logos/microsoft.png" alt="" aria-hidden=true style="height:26px" decoding="async"><img src="assets/logos/dell.png" alt="" aria-hidden=true style="height:38px" decoding="async"></div></div>
+</section>
+
 <section class="sec" id="creative">
+  <i class="aura" style="--x:-14%;--y:-6%;--w:820px" aria-hidden="true"></i>
   <div class="wrap">
     <h2 class="chp"><b>Get new customers</b> Meta ads, UGC videos and Google</h2>
     <div class="head">
-      <h3 class="h2">We make lots of different ads.</h3>
+      <h3 class="h2" data-lit="h">We make lots of different ads.</h3>
       <p class="sub">Creator videos, hosted shows, recipes, store walkthroughs and statics, with new ideas every month. That variety is what Meta's Andromeda update rewards.</p>
     </div>
     <div class="reels" id="work">
@@ -420,11 +590,12 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
       <div class="reel-r"><figure class="reel w" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>Gen-Z Slang</b><span>Hosted series with Faisal Qureshi</span></figcaption></figure><figure class="reel w" style="--ar:1.7778"><button type="button" class="vp" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" width="960" height="540" loading="lazy"><span class="play" aria-hidden="true"><i>Play</i></span></button><figcaption><b>HeyTV</b><span>Gen Z reacts, a series</span></figcaption></figure></div>
     </div>
     <p class="fine">Videos made by our team.</p>
-    <div class="ugc" id="ugc">
+    <div class="ugc spot" id="ugc">
       <div>
         <p class="ph-logo" data-placeholder>Hookd logo</p>
-        <h4>UGC videos with our partner Hookd.</h4>
+        <h4 data-lit="h">UGC videos with our partner Hookd.</h4>
         <p class="sub">Hookd has a handpicked network of UGC creators. They film your products the way customers talk about them, and we run the videos as ads on Meta, TikTok and YouTube.</p>
+        <p class="runs" aria-hidden="true"><i class="pl pl-meta"></i><i class="pl pl-tiktok"></i><i class="pl pl-youtube"></i></p>
       </div>
       <div class="hk" aria-hidden="true"><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure></div>
       <dl class="facts">
@@ -440,7 +611,7 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
 <section class="sec bone sheet" id="search" data-seq>
   <div class="wrap">
     <div class="head">
-      <h3 class="h2">We find the searches that bring new customers.</h3>
+      <h3 class="h2" data-lit="h">We find the searches that bring new customers.</h3>
       <p class="sub">We research what people type before they buy, then block the searches that don't sell. Bids go higher for people who haven't bought from you yet.</p>
     </div>
     <div class="srch">
@@ -452,7 +623,7 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
         <p class="fine">Share of search spend, outside brand campaigns, that went to searches off-topic for the ad. A fashion retailer whose Google Ads we run, 2026.</p>
       </div>
       <div>
-        <div class="panel"><ul class="terms">
+        <div class="panel"><p class="panel-h"><i class="pl pl-googleads"></i>Google Ads search terms</p><ul class="terms">
         <li class="yes" style="--i:0"><b><span>linen co-ord set</span></b><em>Keep</em></li>
         <li class="no" style="--i:1"><b><span>winter sweaters for women</span></b><em>You don't sell sweaters</em></li>
         <li class="no" style="--i:2"><b><span>which brands have a sale today</span></b><em>Browsing, not buying</em></li>
@@ -473,16 +644,16 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
       <div class="story-pin">
         <div class="story-l">
           <h2 class="chp"><b>Keep them buying</b> Email, SMS, WhatsApp and push</h2>
-          <h3 class="h2">We bring back shoppers you already paid for.</h3>
+          <h3 class="h2" data-lit="h">We bring back shoppers you already paid for.</h3>
           <p class="sub">Most people who click your ad leave without buying. We set up messages that send themselves, based on what each shopper did.</p>
           <div class="did" role="tablist" aria-label="What the shopper did"><button type="button" role="tab" id="r0" aria-controls="g0" aria-selected="false" tabindex="-1">Looked and left</button><button type="button" role="tab" id="r1" aria-controls="g1" aria-selected="true" tabindex="0">Left it in the cart</button><button type="button" role="tab" id="r2" aria-controls="g2" aria-selected="false" tabindex="-1">Placed a first order</button><button type="button" role="tab" id="r3" aria-controls="g3" aria-selected="false" tabindex="-1">No order in 60 days</button><button type="button" role="tab" id="r4" aria-controls="g4" aria-selected="false" tabindex="-1">No order in a year</button></div>
         </div>
         <div class="story-r">
-          <div class="phone"><i class="notch" aria-hidden="true"></i><div class="gets"><ol class="get" role="tabpanel" id="g0" aria-labelledby="r0"><li style="--i:0"><time>30 min</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>The navy linen shirt you looked at is still in stock.</p></div></li><li style="--i:1"><time>1 hour</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6zM3.500 17h17M10 20h4"/></svg>Push</small><p>Still thinking it over? Your shirt is here.</p></div></li><li style="--i:2"><time>2 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>Here's 10% off the navy linen shirt. Take another look.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
-        <ol class="get in" role="tabpanel" id="g1" aria-labelledby="r1"><li style="--i:0"><time>30 min</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Your navy linen shirt is still in your cart.</p></div></li><li style="--i:1"><time>1 hour</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>Pick up where you left off. Your cart is saved.</p></div></li><li style="--i:2"><time>2 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Finish your order today and take 10% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
-        <ol class="get" role="tabpanel" id="g2" aria-labelledby="r2"><li style="--i:0"><time>Same day</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Thank you for your first order. Tell us what you think when it arrives.</p></div></li><li style="--i:1"><time>4 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Our best sellers, picked by customers.</p></div></li><li style="--i:2"><time>8 days</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>15% off your second order, this week only.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
-        <ol class="get" role="tabpanel" id="g3" aria-labelledby="r3"><li style="--i:0"><time>Day 60</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Here's what's new since your last order.</p></div></li><li style="--i:1"><time>Day 62</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Our best sellers right now.</p></div></li><li style="--i:2"><time>Day 66</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS</small><p>We'd like you back. Here's 15% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
-        <ol class="get" role="tabpanel" id="g4" aria-labelledby="r4"><li style="--i:0"><time>Sale starts</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900zM9 9c0 3.500 2.500 6 6 6"/></svg>WhatsApp</small><p>It's been a while. Our winter sale is on, and you're invited.</p></div></li><li style="--i:1"><time>Day 6</time><div class="msg"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email</small><p>Up to 50% off until the end of the month.</p></div></li><li class="end">If they order, the rest don't send.</li></ol></div></div>
+          <div class="phone"><div class="sb" aria-hidden="true"><span>10:24</span><svg viewBox="0 0 42 12"><g fill="currentColor"><rect y="7.500" width="3" height="4.500" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.500" width="3" height="9.500" rx="1"/><rect x="15" width="3" height="12" rx="1"/><rect x="25.500" y="2.500" width="11" height="7" rx="1.500"/><rect x="40" y="4" width="1.500" height="4" rx=".75"/></g><rect x="24" y="1" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/></svg></div><i class="notch" aria-hidden="true"></i><div class="gets"><ol class="get" role="tabpanel" id="g0" aria-labelledby="r0"><li style="--i:0"><time>30 min</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>The navy linen shirt you looked at is still in stock.</p></div></li><li style="--i:1"><time>1 hour</time><div class="nt nt-pu"><small><i class="app" aria-hidden="true">Y</i><b>yourstore.com</b><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.200 3 14.800 0 18M12 3c-3 3.200-3 14.800 0 18"/></svg>Web push</span></small><p>Still thinking it over? Your shirt is here.</p></div></li><li style="--i:2"><time>2 days</time><div class="nt nt-sm"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></i><b>SMS</b></small><p>Here's 10% off the navy linen shirt. Take another look.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get in" role="tabpanel" id="g1" aria-labelledby="r1"><li style="--i:0"><time>30 min</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Your navy linen shirt is still in your cart.</p></div></li><li style="--i:1"><time>1 hour</time><div class="nt nt-sm"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></i><b>SMS</b></small><p>Pick up where you left off. Your cart is saved.</p></div></li><li style="--i:2"><time>2 days</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Finish your order today and take 10% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g2" aria-labelledby="r2"><li style="--i:0"><time>Same day</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Thank you for your first order. Tell us what you think when it arrives.</p></div></li><li style="--i:1"><time>4 days</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Our best sellers, picked by customers.</p></div></li><li style="--i:2"><time>8 days</time><div class="nt nt-sm"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></i><b>SMS</b></small><p>15% off your second order, this week only.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g3" aria-labelledby="r3"><li style="--i:0"><time>Day 60</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Here's what's new since your last order.</p></div></li><li style="--i:1"><time>Day 62</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Our best sellers right now.</p></div></li><li style="--i:2"><time>Day 66</time><div class="nt nt-sm"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></i><b>SMS</b></small><p>We'd like you back. Here's 15% off.</p></div></li><li class="end">If they order, the rest don't send.</li></ol>
+        <ol class="get" role="tabpanel" id="g4" aria-labelledby="r4"><li style="--i:0"><time>Sale starts</time><div class="nt nt-wa"><small><i class="app" aria-hidden="true"><i class="pl pl-whatsapp"></i></i><b>WhatsApp</b></small><p>It's been a while. Our winter sale is on, and you're invited.</p></div></li><li style="--i:1"><time>Day 6</time><div class="nt nt-em"><small><i class="app" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><b>Email</b></small><p>Up to 50% off until the end of the month.</p></div></li><li class="end">If they order, the rest don't send.</li></ol></div></div>
         </div>
       </div>
     </div>
@@ -496,33 +667,49 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
   <div class="wrap">
     <h2 class="chp"><b>Run it properly</b> Tracking and your store</h2>
     <div class="ops">
-      <div id="tracking">
+      <div id="tracking" class="spot">
         <div class="stage" data-live aria-hidden="true">
-          <div class="card conn"><p style="--i:0"><i></i>Meta Conversions API<span>On</span></p><p style="--i:1"><i></i>Google enhanced conversions<span>On</span></p><p style="--i:2"><i></i>Campaign tags<span>On</span></p></div>
-          <div class="card utm">yourstore.com/new-in<b style="--i:0">?utm_source=meta</b><b style="--i:1">&amp;utm_campaign=linen</b></div>
+          <div class="sc cur">
+            <div class="card rows conn"><p style="--i:0"><i class="pl pl-meta"></i>Meta Conversions API<u class="sw"></u></p><p style="--i:1"><i class="pl pl-googleads"></i>Google enhanced conversions<u class="sw"></u></p><p style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Conversion settings<u class="sw"></u></p></div>
+          </div>
+          <div class="sc">
+            <div class="card utm">yourstore.com/new-in<b>?utm_source=meta</b></div>
+            <div class="card rows src"><p style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4zM18 9.500a3.500 3.500 0 0 1 0 5"/></svg>Ad<code>utm_source=meta</code></p><p style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email<code>utm_source=email</code></p><p style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS<code>utm_source=sms</code></p></div>
+          </div>
+          <div class="sc">
+            <div class="card rep">
+              <div class="rep-h"><span></span><span>Ad spend</span><span>Platform numbers</span><span>Store orders</span></div>
+              <div style="--i:0"><i class="pl pl-meta"></i><s style="--w:72%"></s><s style="--w:90%"></s><s class="b" style="--w:62%"></s></div>
+              <div style="--i:1"><i class="pl pl-googleads"></i><s style="--w:54%"></s><s style="--w:70%"></s><s class="b" style="--w:46%"></s></div>
+              <div style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><s style="--w:20%"></s><s style="--w:36%"></s><s class="b" style="--w:32%"></s></div>
+            </div>
+          </div>
         </div>
         <div class="txt">
-          <h3>Tracking your ads can learn from.</h3>
+          <h3 data-lit="h">Tracking your ads can learn from.</h3>
           <p class="sub">Meta and Google spend your budget on the sales they're told about. We make sure they're told the truth.</p>
-          <dl class="run">
-            <div><dt>Ad platforms</dt><dd>Meta Conversions API, Google enhanced conversions and the right conversion settings.</dd></div>
-            <div><dt>Every link</dt><dd>Campaign tags on every ad, email and SMS, so each order has a source.</dd></div>
-            <div><dt>One report</dt><dd>Ad spend, platform numbers and store orders side by side.</dd></div>
-          </dl>
+          <ul class="pts"><li class=on><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></i><div><b>Ad platforms</b><span>Meta Conversions API, Google enhanced conversions and the right conversion settings.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></i><div><b>Every link</b><span>Campaign tags on every ad, email and SMS, so each order has a source.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5M3 20h18"/></svg></i><div><b>One report</b><span>Ad spend, platform numbers and store orders side by side.</span></div></li></ul>
         </div>
       </div>
-      <div id="store">
+      <div id="store" class="spot">
         <div class="stage" data-live aria-hidden="true">
-          <div class="card pdp"><img src="assets/work/product.jpg" alt="" loading="lazy"><div><p>New in</p><strong>Denim shirt</strong><p>Light wash, regular fit</p><div class="sz"><u>S</u><u class="on">M</u><u>L</u><u>XL</u></div><span class="atc">Add to cart</span></div></div>
+          <div class="sc cur">
+            <div class="card pdp"><img src="assets/work/product.jpg" alt="" loading="lazy"><div><p>New in</p><strong>Denim shirt</strong><p>Light wash, regular fit</p><div class="sz"><u>S</u><u class="on">M</u><u>L</u><u>XL</u></div><span class="atc">Add to cart</span></div></div>
+          </div>
+          <div class="sc">
+            <div class="card ban"><span>Winter sale</span><b>Up to 50% off</b></div>
+            <div class="card rows chk"><p style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Sale pages<u class="ck"></u></p><p style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2.500"/></svg>Discount codes<u class="ck"></u></p><p style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg>Banners<u class="ck"></u></p></div>
+          </div>
+          <div class="sc">
+            <div class="card wf"><i class="wf-n"></i><i class="wf-h"></i><i class="wf-new"><span>New section</span></i><i class="wf-g"></i></div>
+            <div class="card apps"><u style="--i:0"></u><u class="b" style="--i:1"></u><u style="--i:2"></u><u style="--i:3"></u></div>
+            <div class="card spd"><span>Speed</span><i><b></b></i></div>
+          </div>
         </div>
         <div class="txt">
-          <h3>Your store, managed.</h3>
+          <h3 data-lit="h">Your store, managed.</h3>
           <p class="sub">Ads only work if the page they land on sells. We run the store side too.</p>
-          <dl class="run">
-            <div><dt>Product and collection pages</dt><dd>Copy, photos and product order, set up for the ads that point to them.</dd></div>
-            <div><dt>Sales and discounts</dt><dd>Sale pages, discount codes and banners, checked before every sale goes live.</dd></div>
-            <div><dt>Theme and apps</dt><dd>New sections, fixes, speed and the apps your store runs on.</dd></div>
-          </dl>
+          <ul class="pts"><li class=on><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i><div><b>Product and collection pages</b><span>Copy, photos and product order, set up for the ads that point to them.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg></i><div><b>Sales and discounts</b><span>Sale pages, discount codes and banners, checked before every sale goes live.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="1.500"/><path d="M17.250 14v7M13.750 17.500h7"/></svg></i><div><b>Theme and apps</b><span>New sections, fixes, speed and the apps your store runs on.</span></div></li></ul>
         </div>
       </div>
     </div>
@@ -530,6 +717,7 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
 </section>
 
 <section class="sec" id="proof">
+  <i class="aura" style="--rx:-16%;--y:8%;--w:780px" aria-hidden="true"></i>
   <div class="wrap">
     <figure class="q">
       <figcaption class="who"><img src="assets/logos/unilever.png" alt="Unilever" style="height:44px"><span><b>Amna Raheel</b><small>Ecommerce Manager, Unilever, on working with our team</small></span></figcaption>
@@ -558,9 +746,9 @@ button.vp:focus-visible{outline:2px solid var(--vblue-2);outline-offset:3px}
 
 <section class="sec cta" id="call">
   <div class="wrap">
-    <div class="fcard bone">
+    <div class="fcard bone spot">
       <div>
-        <h2>Find out what your ads really sell.</h2>
+        <h2 data-lit="h">Find out what your ads really sell.</h2>
         <p class="fc-p">The audit is free and covers these four things. If we're not the right fit, we'll say so.</p>
         <ul class="fc-ul">
           <li>Whether your Meta ads are different enough</li>
@@ -611,8 +799,11 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 
 /* hero wall shifts a little as you scroll; the line under the nav shows how far down the page you are */
 (function(){
-  const hero=$('.hero'),prog=$('.nav-prog');
+  const hero=$('.hero'),prog=$('.nav-prog'),nav=$('.nav'),lights=$$('.sheet.bone,.fcard');
   onScroll.push(()=>{const y=window.scrollY,h=hero.offsetHeight;
+    /* the nav is clear at the top, glass after that, and light while a light section is under it */
+    nav.classList.toggle('scrolled',y>12);
+    nav.classList.toggle('on-light',lights.some(el=>{const r=el.getBoundingClientRect();return r.top<=40&&r.bottom>=34;}));
     if(!RM&&y<=h)hero.style.setProperty('--p',(y/h).toFixed(3));
     if(prog){const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';}});
   if('IntersectionObserver' in window)new IntersectionObserver(e=>hero.classList.toggle('off',!e[0].isIntersecting)).observe(hero);
@@ -658,17 +849,28 @@ if(!RM&&'IntersectionObserver' in window){
   onScroll.push(upd);upd();
 })();
 
-/* tracking and store pictures switch on when they are properly on screen */
-if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('live');io.unobserve(e.target);}}),{threshold:.6});$$('[data-live]').forEach(s=>io.observe(s));}
-else $$('[data-live]').forEach(s=>s.classList.add('live'));
+/* tracking and store: every point has its own picture. They take turns while the panel is on screen; point at one (or tap it) to hold it */
+$$('.ops>div').forEach(op=>{
+  const stage=op.querySelector('.stage'),scs=Array.from(op.querySelectorAll('.sc')),list=op.querySelector('.pts'),pts=Array.from(list.children);
+  let cur=0,timer=0,vis=false,hold=false;
+  function set(i){cur=i;scs.forEach((s,n)=>s.classList.toggle('cur',n===i));pts.forEach((p,n)=>p.classList.toggle('on',n===i));}
+  function play(){clearInterval(timer);list.classList.remove('auto');
+    if(vis&&!hold&&!RM){void list.offsetWidth;list.classList.add('auto');timer=setInterval(()=>set((cur+1)%pts.length),4400);}}
+  pts.forEach((p,i)=>{
+    p.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;set(i);play();}});
+    p.addEventListener('click',()=>{hold=true;set(i);play();});});
+  op.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hold){hold=false;play();}});
+  if(!RM&&'IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)stage.classList.add('live');play();},{threshold:.3}).observe(op);
+  else stage.classList.add('live');
+});
 
-/* quotes light up word by word as they move up the screen */
+/* quotes and section headings light up word by word as they move up the screen */
 (function(){
   const qs=$$('[data-lit]');if(RM||!qs.length)return;
   const sets=qs.map(q=>{const parts=q.textContent.split(/(\s+)/),ws=[];q.textContent='';
     parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){q.appendChild(document.createTextNode(t));return;}const s=document.createElement('span');s.className='w';s.textContent=t;q.appendChild(s);ws.push(s);});
-    return {q,ws,n:-1};});
-  onScroll.push(()=>{const vh=innerHeight;sets.forEach(s=>{const r=s.q.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.28))),n=Math.round(p*s.ws.length);
+    return {q,ws,n:-1,fast:q.dataset.lit==='h'};});
+  onScroll.push(()=>{const vh=innerHeight;sets.forEach(s=>{const r=s.q.getBoundingClientRect(),p=Math.min(1,Math.max(0,s.fast?(vh*.98-r.top)/(vh*.26):(vh*.88-r.top)/(r.height+vh*.28))),n=Math.round(p*s.ws.length);
     if(n!==s.n){s.n=n;s.ws.forEach((w,i)=>w.classList.toggle('lit',i<n));}});});
 })();
 
@@ -687,6 +889,9 @@ else $$('[data-live]').forEach(s=>s.classList.add('live'));
       const d=document.createElement('div');d.className='vp';d.style.cssText=b.style.cssText;d.appendChild(v);b.replaceWith(d);v.play().catch(()=>{});});
   });
 })();
+
+/* a soft light follows the pointer across the cards */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)$$('.spot').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left).toFixed(0)+'px');el.style.setProperty('--my',(e.clientY-r.top).toFixed(0)+'px');},{passive:true}));
 
 run();
 
