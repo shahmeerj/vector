@@ -656,7 +656,8 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
 /* hero, nav and the tracking/store panels grow with the window on wide screens, like the sections around them */
 .nav .wrap,.hero>.wrap,#run>.wrap{max-width:max(1200px,calc(80vw + 48px))}
 .nav-links{font-size:clamp(14px,.8vw,16px)}
-.hero{min-height:min(calc(100svh - 176px),56vw)}
+/* the hero fills the first screen, so the wall runs to the bottom of it; the logos follow on scroll */
+.hero{min-height:min(100svh,63vw,1240px)}
 .hero-c{width:52%}
 .hero h1{font-size:clamp(44px,5.55vw,104px)}
 .hero-sub{font-size:clamp(18px,1.4vw,25px);text-wrap:pretty}
@@ -778,6 +779,13 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
   .fan::-webkit-scrollbar{display:none}
   .fc{flex:none;width:min(46vw,220px);margin:0;scroll-snap-align:center;transform:rotate(calc(var(--r)*.5))}
 }
+
+/* the wall fades out over a longer stretch and the glow behind the logos has no top edge, so nothing draws a line between the two */
+@media (min-width:1001px){
+  .wall{--fm:linear-gradient(#0000 60px,#000 200px,#000 74%,rgba(0,0,0,.62) 86%,rgba(0,0,0,.2) 95%,#0000);-webkit-mask:var(--fm);mask:var(--fm)}
+  .brands{padding-top:clamp(20px,1.8vw,34px)}
+}
+.brands::after{top:-120px;height:280px;background:radial-gradient(50% 50% at 50% 50%,rgba(37,99,235,.17),rgba(37,99,235,0))}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
