@@ -644,7 +644,7 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
 .pc{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:var(--ch);margin:0;font-size:calc(var(--cw)/22);line-height:1.3;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i)*24deg)) translateZ(var(--R))}
 @media (prefers-reduced-motion:no-preference){
   .ring{animation:ring 307s linear infinite}
-  .car:hover .ring,.car.busy .ring,.car.off .ring{animation-play-state:paused}
+  .car.busy .ring,.car.off .ring{animation-play-state:paused}
   @keyframes ring{from{transform:translateZ(calc(var(--R)*-1)) rotateY(0deg)}to{transform:translateZ(calc(var(--R)*-1)) rotateY(360deg)}}
 }
 .pf{position:absolute;inset:0;box-sizing:border-box;padding:.480em;border-radius:2.300em;background:#17171D;box-shadow:inset 0 0 0 1px #4A4A56,inset 0 0 0 .200em #0C0C11}
@@ -703,6 +703,115 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
 .p-sk{display:grid;gap:.450em;padding:.700em .900em 0}
 .p-sk i{height:.550em;border-radius:.300em;background:#ECECE6}
 .p-sk i:last-child{width:58%}
+
+/* ===== sixth pass ===== */
+/* the line under the nav is gone */
+.nav-prog{display:none}
+
+/* hero, nav and the tracking/store panels grow with the window on wide screens, like the sections around them */
+.nav .wrap,.hero>.wrap,#run>.wrap{max-width:max(1200px,calc(80vw + 48px))}
+.nav-links{font-size:clamp(14px,.8vw,16px)}
+.hero{min-height:min(calc(100svh - 176px),56vw)}
+.hero-c{width:52%}
+.hero h1{font-size:clamp(44px,6.6vw,124px)}
+.hero-sub{font-size:clamp(18px,1.45vw,27px)}
+.wall{width:46%;gap:clamp(14px,1vw,20px)}
+.wall-t{gap:clamp(14px,1vw,20px)}
+.wt{border-radius:clamp(14px,1vw,20px)}
+@media (min-width:1500px){.hero .kicker{font-size:max(15px,.84vw)}.hero .btn{font-size:max(16px,.94vw);padding:max(15px,.9vw) max(24px,1.5vw)}}
+@media (max-width:1000px){.hero{min-height:0}.hero-c{width:auto}.wall{width:auto;gap:0}.wall-t{gap:12px}}
+
+/* any niche, any channel: the second card always slides over the first */
+.any.stack .ac{top:var(--ct,var(--st,96px))}
+/* channel tiles with the depth of an app icon */
+.cg li[data-w]{--gl:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 48%),linear-gradient(0deg,rgba(0,0,0,.2),rgba(0,0,0,0) 42%);background:var(--gl),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.22),0 1px 1px rgba(10,10,15,.24),0 16px 26px -14px var(--c)}
+.cg li.hit{background:var(--gl),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.22),0 0 0 3px #fff,0 0 0 5px var(--c),0 24px 38px -16px var(--c)}
+.cg li[data-w] .pl,.cg li[data-w] svg{width:clamp(26px,2.6vw,34px);height:clamp(26px,2.6vw,34px);filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.24))}
+@media (min-width:1100px){.cg li[data-w] .pl,.cg li[data-w] svg{width:2.5vw;height:2.5vw}}
+
+/* tracking and store: dark stages so the white pictures stand out, colour in every picture, sizes that follow the panel */
+.ops h3{font-size:clamp(28px,2.75vw,56px);max-width:13ch}
+.ops h3 span{color:#A0A0A8}
+.ops .sub{font-size:clamp(18px,1.3vw,25px);max-width:38ch}
+.pts{--pw:clamp(44px,3vw,58px)}
+.pts li{grid-template-columns:var(--pw) minmax(0,1fr);transition:background-color .45s,color .45s}
+.pts li:nth-child(1){--c:#2563EB;--t:#fff}
+.pts li:nth-child(2){--c:#E683AC;--t:#0A0A0F}
+.pts li:nth-child(3){--c:#2AC4C2;--t:#0A0A0F}
+#store .pts li:nth-child(1){--c:#7B61FF;--t:#fff}
+#store .pts li:nth-child(2){--c:#EDDD6F;--t:#0A0A0F}
+#store .pts li:nth-child(3){--c:#4EAF46;--t:#fff}
+.pi{width:var(--pw);height:var(--pw);border-radius:28%;background:var(--c);color:var(--t);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 16px -10px var(--c)}
+.pi svg{width:50%;height:50%}
+.pts li.on{background:#0A0A0F}
+.pts li.on .pi{background:var(--c);color:var(--t);transform:scale(1.04)}
+.pts b{font-size:clamp(18px,1.3vw,25px);transition:color .45s}
+.pts span{font-size:clamp(16px,1.05vw,20px);transition:color .45s}
+.pts li.on b{color:#F5F5F0}
+.pts li.on span{color:#B4B4BC}
+.pts li::after{left:calc(var(--pw) + 30px);background:var(--c);opacity:1}
+.stage{height:calc(290px*var(--z,1));background:radial-gradient(84% 96% at 92% -14%,rgba(59,130,246,.5),rgba(59,130,246,0) 64%),radial-gradient(60% 80% at -6% 112%,rgba(37,99,235,.3),rgba(37,99,235,0) 68%),#0A0A0F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.stage::before{display:none}
+.sc{zoom:var(--z,1)}
+.card{border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 28px 46px -20px rgba(0,0,0,.75),0 0 70px -24px rgba(59,130,246,.6)}
+.tl{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--c);color:var(--t,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 9px -5px var(--c)}
+.rows .tl .pl,.rows .tl svg,.rep .tl .pl,.rep .tl svg{width:16px;height:16px}
+.rows p{padding:10px 0;font-weight:500}
+.rep>div{grid-template-columns:28px repeat(3,minmax(0,1fr))}
+.rep>.rep-h{color:#55555E;font-weight:500}
+.rep s{height:9px;border-radius:5px;background:#0A0A0F}
+.rep s:nth-of-type(2){background:#A1A3CA}
+.rep s.b{background:#2563EB}
+.utm{font-size:13px}
+.utm b{color:#2563EB}
+.src code{color:#2563EB}
+.ban{background:#2563EB;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 44px -18px rgba(37,99,235,.9)}
+.live .cur .ck{background:#22A565}
+.apps u{background:var(--c,#E7E7E1);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.spd b{background:#22A565}
+.wf .wf-new{background:rgba(37,99,235,.12)}
+.wf-new span{font-style:normal}
+@media (max-width:560px){.stage{height:270px}.pts li::after{left:65px}.pts{--pw:40px}}
+@media (prefers-reduced-motion:reduce){.pts b,.pts span{transition:none}}
+
+/* the ring of phones turns a little faster, and slows under the pointer instead of stopping */
+.ring{animation-duration:200s}
+
+/* Hookd: a white card with the creators' videos fanned out across it */
+#creative>.hkd-w{margin-top:clamp(56px,6vw,104px);max-width:none;width:min(100% - 48px,max(1152px,75vw));padding-inline:0}
+.hkd{position:relative;padding:clamp(28px,3.6vw,69px) clamp(22px,4.4vw,84px) clamp(30px,3.4vw,65px);border-radius:clamp(22px,2.8vw,54px);background:#fff;color:#0A0A0F;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 70px 110px -60px rgba(37,99,235,.7);scroll-margin-top:96px;overflow:hidden}
+.hkd-t{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px clamp(28px,5vw,96px);align-items:end}
+.hkd-logo{display:block;width:auto;height:clamp(24px,2.1vw,40px)}
+.hkd h4{margin:clamp(18px,1.7vw,32px) 0 0;font-size:clamp(30px,3.3vw,64px);line-height:1.04;letter-spacing:-.04em;font-weight:500;max-width:12em}
+.hkd h4 span{color:#A0A0A8}
+.hkd-t p{margin:0;color:#55555E;font-size:clamp(17px,1.26vw,24px);line-height:1.5;max-width:34em}
+.hkd .runs{display:flex;gap:clamp(8px,.6vw,12px);margin-top:clamp(16px,1.3vw,24px)}
+.hkd .runs>i{display:grid;place-items:center;width:clamp(38px,2.5vw,48px);height:clamp(38px,2.5vw,48px);border-radius:26%;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 48%),var(--c);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 16px -10px var(--c)}
+.hkd .runs .pl{width:54%;height:54%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.fan{display:flex;justify-content:center;margin-top:clamp(34px,3.4vw,65px);padding-inline:7%}
+.fc{position:relative;flex:1 1 0;min-width:0;margin:0 -1.6%;aspect-ratio:9/16;border-radius:clamp(12px,1.3vw,24px);overflow:hidden;background:#111117;box-shadow:0 0 0 1px rgba(10,10,15,.08),0 26px 40px -22px rgba(10,10,15,.6);transform:translateY(var(--y)) rotate(var(--r));transition:transform .6s var(--e),box-shadow .5s;z-index:calc(var(--n) + 1)}
+.fc video,.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fc figcaption{position:absolute;left:7%;top:4.5%;padding:.32em .8em;border-radius:99px;background:#fff;color:#0A0A0F;font-size:clamp(11px,.8vw,15px);font-weight:500;line-height:1.3;letter-spacing:-.01em;box-shadow:0 4px 10px -4px rgba(10,10,15,.5)}
+@media (hover:hover) and (pointer:fine){.fc:hover{transform:translateY(-3%) rotate(0deg) scale(1.07);z-index:9;box-shadow:0 0 0 1px rgba(10,10,15,.08),0 40px 60px -26px rgba(10,10,15,.7)}}
+.hkd-f{list-style:none;margin:clamp(36px,3.6vw,69px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,56px)}
+.hkd-f li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1vw,20px);align-items:start}
+.hkd-f i{display:grid;place-items:center;width:clamp(40px,2.7vw,52px);height:clamp(40px,2.7vw,52px);border-radius:28%;background:var(--c);color:#0A0A0F;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 16px -10px var(--c)}
+.hkd-f svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hkd-f p{margin:0;color:#6B6B76;font-size:clamp(16px,1.1vw,21px);line-height:1.45;max-width:30em}
+.hkd-f b{color:#0A0A0F;font-weight:500}
+.fine.hkd-n{margin:18px auto 0;max-width:none;text-align:center}
+#creative>.hkd-w+.wrap .again{margin-top:clamp(36px,4vw,60px)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:861px){
+  .fc{animation:fan-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes fan-in{from{transform:translate(calc((2.5 - var(--n))*58%),22%) rotate(0deg) scale(.84)}}
+}}
+@media (max-width:860px){
+  .hkd-t{grid-template-columns:1fr}
+  .hkd-f{grid-template-columns:1fr}
+  .fan{justify-content:flex-start;gap:12px;margin-inline:calc(clamp(22px,4.4vw,84px)*-1);padding:20px clamp(22px,4.4vw,84px) 26px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .fan::-webkit-scrollbar{display:none}
+  .fc{flex:none;width:min(46vw,220px);margin:0;scroll-snap-align:center;transform:rotate(calc(var(--r)*.5))}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -721,7 +830,6 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
     <div class="nav-links" id="spy"><a href="#creative">Meta ads</a><a href="#work">Creatives</a><a href="#ugc">UGC videos</a><a href="#search">Google ads</a><a href="#retention">Email, SMS and WhatsApp</a><a href="#store">Website management</a></div>
     <a href="#call" class="btn btn-blue" data-cta="ecom-nav">Get a free audit</a>
   </div>
-  <i class="nav-prog" aria-hidden="true"></i>
 </nav>
 <nav class="pills" id="pills" aria-label="Sections"><a href="#creative">Meta ads</a><a href="#work">Creatives</a><a href="#ugc">UGC videos</a><a href="#search">Google ads</a><a href="#retention">Email, SMS and WhatsApp</a><a href="#store">Website management</a></nav>
 
@@ -734,7 +842,7 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
       <div class="ctas"><a href="#call" class="btn btn-blue" data-cta="ecom-hero">Get a free audit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
     <div class="wall" aria-hidden="true">
-      <div class="wall-c"><div class="wall-t"><figure class="wt" style="--r:9/16"><img src="assets/work/ugc.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:89% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/work/ugc.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:89% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/work/ugc.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:89% 50%"><figcaption>Gen-Z Slang</figcaption></figure></div></div>
+      <div class="wall-c"><div class="wall-t"><figure class="wt" style="--r:9/16"><img src="assets/work/ugc.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/hookd/beauty.jpg" alt="" decoding="async"><figcaption>Hookd</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:89% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/work/ugc.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/hookd/beauty.jpg" alt="" decoding="async"><figcaption>Hookd</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:89% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/work/ugc.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt" style="--r:9/16"><img src="assets/hookd/beauty.jpg" alt="" decoding="async"><figcaption>Hookd</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:89% 50%"><figcaption>Gen-Z Slang</figcaption></figure></div></div>
       <div class="wall-c"><div class="wall-t"><figure class="wt" style="--r:1/1"><img src="assets/work/levis.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:57% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:62% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/levis.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:57% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:62% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/levis.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:57% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:62% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/knorr.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Knorr</figcaption></figure></div></div>
       <div class="wall-c"><div class="wall-t"><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:8% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/product.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:4% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:18% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:8% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/product.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:4% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:18% 50%"><figcaption>Zero</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/heytv.jpg" alt="" decoding="async" style="object-position:8% 50%"><figcaption>HeyTV</figcaption></figure><figure class="wt" style="--r:1/1"><img src="assets/work/product.jpg" alt="" decoding="async" style="object-position:50% 50%"><figcaption>Levi's</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/faisal.jpg" alt="" decoding="async" style="object-position:4% 50%"><figcaption>Gen-Z Slang</figcaption></figure><figure class="wt" style="--r:4/5"><img src="assets/work/zero.jpg" alt="" decoding="async" style="object-position:18% 50%"><figcaption>Zero</figcaption></figure></div></div>
     </div>
@@ -791,20 +899,29 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
   <div class="car" id="work" role="group" aria-label="Videos made by our team"><div class="ring"><figure class="pc" style="--i:0"><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#C41230">L</i><div><b>Levi's</b><small>Sponsored</small></div><u>···</u></div><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-cta"><span>Watch more</span><b>›</b></div><div class="p-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><p class="p-cap"><b>Levi's</b> Creator-led fits, for Daraz</p><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-instagram"></i>Instagram post</div></div></div></figure><figure class="pc" style="--i:1"><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-instagram"></i>Reel</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#355254">Z</i><b>Zero</b><small>Sponsored</small></p><p>Store walkthrough, for Daraz</p></div></div></div></figure><figure class="pc" style="--i:2"><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#3B9635">K</i><div><b>Knorr</b><small>Sponsored</small></div><u>···</u></div><p class="p-txt">Recipe video</p><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-link"><span>Knorr</span><b>Watch now</b></div><div class="p-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.300l-1.300 6.500A2 2 0 0 1 16.700 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.200 10.800l6.600-3.600M8.200 13.200l6.600 3.600"/></svg>Share</span></div><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-meta"></i>Facebook feed</div></div></div></figure><figure class="pc" style="--i:3"><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" loading="lazy" decoding="async" style="object-position:4% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-tiktok"></i>TikTok</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#2AC4C2">G</i><b>Gen-Z Slang</b><small>Sponsored</small></p><p>Hosted series with Faisal Qureshi</p></div></div></div></figure><figure class="pc" style="--i:4"><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" loading="lazy" decoding="async" style="object-position:8% 50%"><span class="pp" aria-hidden="true"></span></button><div class="st-bars"><i></i><i></i><i></i></div><div class="r-top low"><i class="pl pl-instagram"></i>Story</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#DC6D9B">H</i><b>HeyTV</b><small>Sponsored</small></p><p>Gen Z reacts, a series</p></div></div></div></figure><figure class="pc" style="--i:5" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#C41230">L</i><div><b>Levi's</b><small>Sponsored</small></div><u>···</u></div><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-cta"><span>Watch more</span><b>›</b></div><div class="p-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><p class="p-cap"><b>Levi's</b> Creator-led fits, for Daraz</p><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-instagram"></i>Instagram post</div></div></div></figure><figure class="pc" style="--i:6" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-instagram"></i>Reel</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#355254">Z</i><b>Zero</b><small>Sponsored</small></p><p>Store walkthrough, for Daraz</p></div></div></div></figure><figure class="pc" style="--i:7" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#3B9635">K</i><div><b>Knorr</b><small>Sponsored</small></div><u>···</u></div><p class="p-txt">Recipe video</p><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-link"><span>Knorr</span><b>Watch now</b></div><div class="p-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.300l-1.300 6.500A2 2 0 0 1 16.700 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.200 10.800l6.600-3.600M8.200 13.200l6.600 3.600"/></svg>Share</span></div><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-meta"></i>Facebook feed</div></div></div></figure><figure class="pc" style="--i:8" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" loading="lazy" decoding="async" style="object-position:4% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-tiktok"></i>TikTok</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#2AC4C2">G</i><b>Gen-Z Slang</b><small>Sponsored</small></p><p>Hosted series with Faisal Qureshi</p></div></div></div></figure><figure class="pc" style="--i:9" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" loading="lazy" decoding="async" style="object-position:8% 50%"><span class="pp" aria-hidden="true"></span></button><div class="st-bars"><i></i><i></i><i></i></div><div class="r-top low"><i class="pl pl-instagram"></i>Story</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#DC6D9B">H</i><b>HeyTV</b><small>Sponsored</small></p><p>Gen Z reacts, a series</p></div></div></div></figure><figure class="pc" style="--i:10" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#C41230">L</i><div><b>Levi's</b><small>Sponsored</small></div><u>···</u></div><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b089d29467f418f86231_Levi%27s%20TCA_mp4.mp4" aria-label="Play video: Levi's, Creator-led fits, for Daraz"><img src="assets/work/levis.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-cta"><span>Watch more</span><b>›</b></div><div class="p-act"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><p class="p-cap"><b>Levi's</b> Creator-led fits, for Daraz</p><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-instagram"></i>Instagram post</div></div></div></figure><figure class="pc" style="--i:11" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b0992c87d952b4f81cd1_Zero%20TCA%20Video_mp4.mp4" aria-label="Play video: Zero, Store walkthrough, for Daraz"><img src="assets/work/zero.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-instagram"></i>Reel</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#355254">Z</i><b>Zero</b><small>Sponsored</small></p><p>Store walkthrough, for Daraz</p></div></div></div></figure><figure class="pc" style="--i:12" aria-hidden=true><div class="pf"><div class="ps"><div class="p-hd"><i class="av" style="--bc:#3B9635">K</i><div><b>Knorr</b><small>Sponsored</small></div><u>···</u></div><p class="p-txt">Recipe video</p><button type="button" class="pm sq" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b070542c775a786c7832_Knorr%20TCA_mp4.mp4" aria-label="Play video: Knorr, Recipe video"><img src="assets/work/knorr.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="pp" aria-hidden="true"></span></button><div class="p-link"><span>Knorr</span><b>Watch now</b></div><div class="p-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.300l-1.300 6.500A2 2 0 0 1 16.700 20H7"/></svg>Like</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg>Comment</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.200 10.800l6.600-3.600M8.200 13.200l6.600 3.600"/></svg>Share</span></div><div class="p-sk"><i></i><i></i></div><div class="p-foot"><i class="pl pl-meta"></i>Facebook feed</div></div></div></figure><figure class="pc" style="--i:13" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6a8b9264fd21a45332e24_Faisal%20Qureshi%20TCA_mp4.mp4" aria-label="Play video: Gen-Z Slang, Hosted series with Faisal Qureshi"><img src="assets/work/faisal.jpg" alt="" loading="lazy" decoding="async" style="object-position:4% 50%"><span class="pp" aria-hidden="true"></span></button><div class="r-top"><i class="pl pl-tiktok"></i>TikTok</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#2AC4C2">G</i><b>Gen-Z Slang</b><small>Sponsored</small></p><p>Hosted series with Faisal Qureshi</p></div></div></div></figure><figure class="pc" style="--i:14" aria-hidden=true><div class="pf"><div class="ps full"><button type="button" class="pm fill" data-src="https://cdn.prod.website-files.com/5ef89579a8f8391051e824ac/6ac6b050120a18c8ce62ebbd_HeyTV%20Manal%20Video_mp4.mp4" aria-label="Play video: HeyTV, Gen Z reacts, a series"><img src="assets/work/heytv.jpg" alt="" loading="lazy" decoding="async" style="object-position:8% 50%"><span class="pp" aria-hidden="true"></span></button><div class="st-bars"><i></i><i></i><i></i></div><div class="r-top low"><i class="pl pl-instagram"></i>Story</div><div class="r-side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.400-7-9.500A3.900 3.900 0 0 1 12 8a3.900 3.900 0 0 1 7 2.500C19 15.600 12 20 12 20z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500a8 8 0 0 1-11.700 7.100L4 20l1.400-4.300A8 8 0 1 1 20 11.500z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div><div class="r-bot"><p><i class="av" style="--bc:#DC6D9B">H</i><b>HeyTV</b><small>Sponsored</small></p><p>Gen Z reacts, a series</p></div></div></div></figure></div></div>
   <div class="wrap">
     <p class="fine">Videos made by our team.</p>
-    <div class="ugc spot" id="ugc">
-      <div>
-        <p class="ph-logo" data-placeholder>Hookd logo</p>
-        <h4 data-lit="h">UGC videos with our partner Hookd.</h4>
-        <p class="sub">Hookd has a handpicked network of UGC creators. They film your products the way customers talk about them, and we run the videos as ads on Meta, TikTok and YouTube.</p>
-        <p class="runs" aria-hidden="true"><i class="pl pl-meta"></i><i class="pl pl-tiktok"></i><i class="pl pl-youtube"></i></p>
+  </div>
+  <div class="wrap hkd-w">
+    <div class="hkd" id="ugc">
+      <div class="hkd-t">
+        <div>
+          <img class="hkd-logo" src="assets/hookd/hookd.png" alt="Hookd" width="510" height="143">
+          <h4>UGC videos <span>with our partner Hookd.</span></h4>
+        </div>
+        <div>
+          <p>Hookd has a handpicked network of UGC creators. They film your products the way customers talk about them, and we run the videos as ads on Meta, TikTok and YouTube.</p>
+          <p class="runs" aria-hidden="true"><i style="--c:#0866FF"><i class="pl pl-meta"></i></i><i style="--c:#000"><i class="pl pl-tiktok"></i></i><i style="--c:#FF0033"><i class="pl pl-youtube"></i></i></p>
+        </div>
       </div>
-      <div class="hk" aria-hidden="true"><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure><figure class="wt ph" style="--r:9/16" data-placeholder><figcaption>Hookd creator video</figcaption></figure></div>
-      <dl class="facts">
-        <div><dt>Vetted creators</dt><dd>Every creator in Hookd's network is checked before they film for a brand.</dd></div>
-        <div><dt>You choose who films</dt><dd>You get a shortlist matched to your brand and pick your favourites.</dd></div>
-        <div><dt>Yours to run</dt><dd>Full rights to use the videos in ads, on every platform.</dd></div>
-      </dl>
+      <div class="fan" role="group" aria-label="Videos and photos by Hookd creators"><figure class="fc" style="--n:0;--r:-5deg;--y:7%"><video muted loop playsinline preload="none" poster="assets/hookd/talk1.jpg" data-src="assets/hookd/talk1.mp4" aria-label="Software video by a Hookd creator"></video><figcaption>Software</figcaption></figure><figure class="fc" style="--n:1;--r:3deg;--y:-3%"><img src="assets/hookd/candle.jpg" alt="Home photo by a Hookd creator" loading="lazy" decoding="async"><figcaption>Home</figcaption></figure><figure class="fc" style="--n:2;--r:-2deg;--y:5%"><video muted loop playsinline preload="none" poster="assets/hookd/beauty.jpg" data-src="assets/hookd/beauty.mp4" aria-label="Beauty video by a Hookd creator"></video><figcaption>Beauty</figcaption></figure><figure class="fc" style="--n:3;--r:2deg;--y:-5%"><video muted loop playsinline preload="none" poster="assets/hookd/menswear.jpg" data-src="assets/hookd/menswear.mp4" aria-label="Fashion video by a Hookd creator"></video><figcaption>Fashion</figcaption></figure><figure class="fc" style="--n:4;--r:-3deg;--y:3%"><img src="assets/hookd/steps.jpg" alt="Fashion photo by a Hookd creator" loading="lazy" decoding="async"><figcaption>Fashion</figcaption></figure><figure class="fc" style="--n:5;--r:5deg;--y:-7%"><video muted loop playsinline preload="none" poster="assets/hookd/talk2.jpg" data-src="assets/hookd/talk2.mp4" aria-label="Software video by a Hookd creator"></video><figcaption>Software</figcaption></figure></div>
+      <ul class="hkd-f">
+        <li><i style="--c:#E683AC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.300 1.700 2.800-.200 1 2.700 2.400 1.500-.800 2.700.800 2.700-2.400 1.500-1 2.700-2.800-.200L12 20.800l-2.300-1.700-2.800.200-1-2.700-2.400-1.500.800-2.700-.800-2.700 2.400-1.500 1-2.700 2.800.200z"/><path d="M8.800 12l2.200 2.200 4.200-4.400"/></svg></i><p><b>Vetted creators.</b> Every creator in Hookd's network is checked before they film for a brand.</p></li>
+        <li><i style="--c:#2AC4C2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c.400-3.600 2.800-5.500 6-5.500 1.300 0 2.400.300 3.400.900M15 16.500l2.300 2.300L21.500 14"/></svg></i><p><b>You choose who films.</b> You get a shortlist matched to your brand and pick your favourites.</p></li>
+        <li><i style="--c:#EDDD6F"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-8M17 5.700l2.300 2.300M14.500 8l1.800 1.800"/></svg></i><p><b>Yours to run.</b> Full rights to use the videos in ads, on every platform.</p></li>
+      </ul>
     </div>
+    <p class="fine hkd-n">Videos and photos by Hookd creators.</p>
+  </div>
+  <div class="wrap">
     <div class="again"><a href="#call" class="btn btn-blue" data-cta="ecom-work">Get a free audit <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
   </div>
 </section>
@@ -871,23 +988,23 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
       <div id="tracking" class="spot">
         <div class="stage" data-live aria-hidden="true">
           <div class="sc cur">
-            <div class="card rows conn"><p style="--i:0"><i class="pl pl-meta"></i>Meta Conversions API<u class="sw"></u></p><p style="--i:1"><i class="pl pl-googleads"></i>Google enhanced conversions<u class="sw"></u></p><p style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Conversion settings<u class="sw"></u></p></div>
+            <div class="card rows conn"><p style="--i:0"><i class="tl" style="--c:#0866FF"><i class="pl pl-meta"></i></i>Meta Conversions API<u class="sw"></u></p><p style="--i:1"><i class="tl" style="--c:#FBBC04;--t:#0A0A0F"><i class="pl pl-googleads"></i></i>Google enhanced conversions<u class="sw"></u></p><p style="--i:2"><i class="tl" style="--c:#0A0A0F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></i>Conversion settings<u class="sw"></u></p></div>
           </div>
           <div class="sc">
             <div class="card utm">yourstore.com/new-in<b>?utm_source=meta</b></div>
-            <div class="card rows src"><p style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4zM18 9.500a3.500 3.500 0 0 1 0 5"/></svg>Ad<code>utm_source=meta</code></p><p style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Email<code>utm_source=email</code></p><p style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>SMS<code>utm_source=sms</code></p></div>
+            <div class="card rows src"><p style="--i:0"><i class="tl" style="--c:#0866FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4zM18 9.500a3.500 3.500 0 0 1 0 5"/></svg></i>Ad<code>utm_source=meta</code></p><p style="--i:1"><i class="tl" style="--c:#F25C3B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i>Email<code>utm_source=email</code></p><p style="--i:2"><i class="tl" style="--c:#7B61FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></i>SMS<code>utm_source=sms</code></p></div>
           </div>
           <div class="sc">
             <div class="card rep">
               <div class="rep-h"><span></span><span>Ad spend</span><span>Platform numbers</span><span>Store orders</span></div>
-              <div style="--i:0"><i class="pl pl-meta"></i><s style="--w:72%"></s><s style="--w:90%"></s><s class="b" style="--w:62%"></s></div>
-              <div style="--i:1"><i class="pl pl-googleads"></i><s style="--w:54%"></s><s style="--w:70%"></s><s class="b" style="--w:46%"></s></div>
-              <div style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><s style="--w:20%"></s><s style="--w:36%"></s><s class="b" style="--w:32%"></s></div>
+              <div style="--i:0"><i class="tl" style="--c:#0866FF"><i class="pl pl-meta"></i></i><s style="--w:72%"></s><s style="--w:90%"></s><s class="b" style="--w:62%"></s></div>
+              <div style="--i:1"><i class="tl" style="--c:#FBBC04;--t:#0A0A0F"><i class="pl pl-googleads"></i></i><s style="--w:54%"></s><s style="--w:70%"></s><s class="b" style="--w:46%"></s></div>
+              <div style="--i:2"><i class="tl" style="--c:#F25C3B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></i><s style="--w:20%"></s><s style="--w:36%"></s><s class="b" style="--w:32%"></s></div>
             </div>
           </div>
         </div>
         <div class="txt">
-          <h3 data-lit="h">Tracking your ads can learn from.</h3>
+          <h3>Tracking your ads <span>can learn from.</span></h3>
           <p class="sub">Meta and Google spend your budget on the sales they're told about. We make sure they're told the truth.</p>
           <ul class="pts"><li class=on><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></i><div><b>Ad platforms</b><span>Meta Conversions API, Google enhanced conversions and the right conversion settings.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></i><div><b>Every link</b><span>Campaign tags on every ad, email and SMS, so each order has a source.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5M3 20h18"/></svg></i><div><b>One report</b><span>Ad spend, platform numbers and store orders side by side.</span></div></li></ul>
         </div>
@@ -899,16 +1016,16 @@ main>.brands+section,main>.say+section,main>.any+section{border-top:0}
           </div>
           <div class="sc">
             <div class="card ban"><span>Winter sale</span><b>Up to 50% off</b></div>
-            <div class="card rows chk"><p style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Sale pages<u class="ck"></u></p><p style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2.500"/></svg>Discount codes<u class="ck"></u></p><p style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg>Banners<u class="ck"></u></p></div>
+            <div class="card rows chk"><p style="--i:0"><i class="tl" style="--c:#2AC4C2;--t:#0A0A0F"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i>Sale pages<u class="ck"></u></p><p style="--i:1"><i class="tl" style="--c:#E683AC;--t:#0A0A0F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2.500"/></svg></i>Discount codes<u class="ck"></u></p><p style="--i:2"><i class="tl" style="--c:#EDDD6F;--t:#0A0A0F"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg></i>Banners<u class="ck"></u></p></div>
           </div>
           <div class="sc">
             <div class="card wf"><i class="wf-n"></i><i class="wf-h"></i><i class="wf-new"><span>New section</span></i><i class="wf-g"></i></div>
-            <div class="card apps"><u style="--i:0"></u><u class="b" style="--i:1"></u><u style="--i:2"></u><u style="--i:3"></u></div>
+            <div class="card apps"><u style="--i:0;--c:#E683AC"></u><u style="--i:1;--c:#2563EB"></u><u style="--i:2;--c:#EDDD6F"></u><u style="--i:3;--c:#2AC4C2"></u></div>
             <div class="card spd"><span>Speed</span><i><b></b></i></div>
           </div>
         </div>
         <div class="txt">
-          <h3 data-lit="h">Your store, managed.</h3>
+          <h3>Your store, <span>managed.</span></h3>
           <p class="sub">Ads only work if the page they land on sells. We run the store side too.</p>
           <ul class="pts"><li class=on><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></i><div><b>Product and collection pages</b><span>Copy, photos and product order, set up for the ads that point to them.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/></svg></i><div><b>Sales and discounts</b><span>Sale pages, discount codes and banners, checked before every sale goes live.</span></div></li><li><i class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="1.500"/><path d="M17.250 14v7M13.750 17.500h7"/></svg></i><div><b>Theme and apps</b><span>New sections, fixes, speed and the apps your store runs on.</span></div></li></ul>
         </div>
@@ -1000,15 +1117,14 @@ function run(){tick=false;for(const f of onScroll)f();}
 function ask(){if(!tick){tick=true;requestAnimationFrame(run);}}
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
 
-/* hero wall shifts a little as you scroll; the line under the nav shows how far down the page you are */
+/* hero wall shifts a little as you scroll */
 (function(){
-  const hero=$('.hero'),prog=$('.nav-prog'),nav=$('.nav'),lights=$$('.sheet.bone,.fcard,.any,.say');
+  const hero=$('.hero'),nav=$('.nav');
   onScroll.push(()=>{const y=window.scrollY,h=hero.offsetHeight;
     /* the nav is clear at the top and glass after that */
     nav.classList.toggle('scrolled',y>12);
 
-    if(!RM&&y<=h)hero.style.setProperty('--p',(y/h).toFixed(3));
-    if(prog){const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';}});
+    if(!RM&&y<=h)hero.style.setProperty('--p',(y/h).toFixed(3));});
   if('IntersectionObserver' in window)new IntersectionObserver(e=>hero.classList.toggle('off',!e[0].isIntersecting)).observe(hero);
 })();
 
@@ -1087,13 +1203,13 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   jobs.forEach(j=>{
     if(RM||!('IntersectionObserver' in window)){j.out.textContent=j.words[0];j.match(0);return;}
     const t=typer(j.out,j.words,j.match,j.clear);new IntersectionObserver(e=>{e[0].isIntersecting?t.start():t.stop();},{threshold:.45}).observe(j.card);});
-  /* stack only when both cards fit under the nav; otherwise they just follow each other */
-  if(RM||cards.length<2)return;let stack=null;
-  onScroll.push(()=>{const top=Math.round(Math.min(128,Math.max(88,innerWidth*.065))),fit=Math.max(cards[0].offsetHeight,cards[1].offsetHeight)+top+24<innerHeight;
-    sec.style.setProperty('--st',top+'px');
-    if(fit!==stack){stack=fit;sec.classList.toggle('stack',fit);if(!fit)cards[0].style.removeProperty('--sc');}
-    if(!fit)return;const p=Math.min(1,Math.max(0,1-(cards[1].getBoundingClientRect().top-top)/(innerHeight-top)));
+  /* the second card always slides up over the first. A card taller than the window sticks by its bottom edge instead of its top, so the next one still covers it */
+  if(RM||cards.length<2)return;sec.classList.add('stack');
+  onScroll.push(()=>{const vh=innerHeight,top=Math.round(Math.min(128,Math.max(88,innerWidth*.065)));sec.style.setProperty('--st',top+'px');
+    const tops=cards.map(c=>Math.min(top,vh-c.offsetHeight-16));cards.forEach((c,i)=>c.style.setProperty('--ct',tops[i]+'px'));
+    const p=Math.min(1,Math.max(0,1-(cards[1].getBoundingClientRect().top-tops[1])/(vh-tops[1])));
     cards[0].style.setProperty('--sc',(1-.05*p).toFixed(4));});
+  addEventListener('load',ask);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
 })();
 
 /* the six services in the nav (a floating bar on small screens) light up as their sections pass */
@@ -1136,6 +1252,9 @@ if(!RM&&'IntersectionObserver' in window){
   onScroll.push(upd);upd();
 })();
 
+/* tracking and store: the small pictures grow with their panel */
+if('ResizeObserver' in window){const ro=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--z',(innerWidth>860?Math.min(1.8,Math.max(1,e.contentRect.width/480)):1).toFixed(3))));$$('.stage').forEach(s=>ro.observe(s));}
+
 /* tracking and store: every point has its own picture. They take turns while the panel is on screen; point at one (or tap it) to hold it */
 $$('.ops>div').forEach(op=>{
   const stage=op.querySelector('.stage'),scs=Array.from(op.querySelectorAll('.sc')),list=op.querySelector('.pts'),pts=Array.from(list.children);
@@ -1161,10 +1280,15 @@ $$('.ops>div').forEach(op=>{
     if(n!==s.n){s.n=n;s.ws.forEach((w,i)=>w.classList.toggle('lit',i<n));}});});
 })();
 
-/* the five videos on a turning ring of phones: it pauses under the pointer and while a video plays; a silent preview on hover, sound on click */
+/* the five videos on a turning ring of phones: it slows right down under the pointer and stops while a video plays; a silent preview on hover, sound on click */
 (function(){
   const car=$('.car');if(!car)return;const ring=$('.ring'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   if('IntersectionObserver' in window)new IntersectionObserver(e=>car.classList.toggle('off',!e[0].isIntersecting)).observe(car);
+  const DUR=200000;let anim=null,rate=1,want=1,raf=0; /* DUR: one turn, the same as in the CSS */
+  const turn=()=>anim||(anim=(ring.getAnimations?ring.getAnimations()[0]:null)||null);
+  function ease(){raf=0;const a=turn();if(!a)return;rate+=(want-rate)*.1;if(Math.abs(want-rate)<.005)rate=want;a.playbackRate=rate;if(rate!==want)raf=requestAnimationFrame(ease);}
+  function speed(v){want=v;if(!raf)raf=requestAnimationFrame(ease);}
+  if(fine&&!RM){car.addEventListener('pointerenter',()=>speed(.2));car.addEventListener('pointerleave',()=>speed(1));}
   $$('.car .pc[aria-hidden] .pm').forEach(b=>b.tabIndex=-1);
   $$('.car .pm').forEach(b=>{const card=b.closest('.pc'),img=b.querySelector('img');let pv=null,t=0;
     if(fine&&!RM){
@@ -1173,7 +1297,7 @@ $$('.ops>div').forEach(op=>{
       b.addEventListener('pointerleave',()=>{clearTimeout(t);if(pv){pv.pause();pv.removeAttribute('src');pv.remove();pv=null;}});
     }
     /* keyboard: bring the focused phone to the front and hold the ring there */
-    b.addEventListener('focus',()=>{if(!b.matches(':focus-visible'))return;const i=+getComputedStyle(card).getPropertyValue('--i');ring.style.animationDelay=(-((360-i*24)%360)/360*307)+'s';car.classList.add('busy');});
+    b.addEventListener('focus',()=>{if(!b.matches(':focus-visible'))return;const i=+getComputedStyle(card).getPropertyValue('--i');const a=turn();if(a)a.currentTime=((360-i*24)%360)/360*DUR;car.classList.add('busy');});
     b.addEventListener('blur',()=>{if(!$('.car .pc.playing'))car.classList.remove('busy');});
     b.addEventListener('click',()=>{clearTimeout(t);if(card.classList.contains('playing'))return;if(pv){pv.remove();pv=null;}
       $$('.car .pc.playing video').forEach(v=>v.pause());
@@ -1202,8 +1326,13 @@ $$('.ops>div').forEach(op=>{
   });
 })();
 
+/* Hookd creators' videos play silently while their card is on screen; the files are only fetched then */
+(function(){const fan=$('.fan');if(!fan||RM||!('IntersectionObserver' in window))return;const vids=$$('.fan video');
+  new IntersectionObserver(e=>{const on=e[0].isIntersecting;vids.forEach(v=>{if(on){if(!v.getAttribute('src'))v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();});},{rootMargin:'240px 0px'}).observe(fan);
+})();
+
 /* the nav turns light while a light section is under it. Runs last, once the statement above has set its own state */
-(function(){const nav=$('.nav'),lights=$$('.sheet.bone,.fcard,.any,.say');
+(function(){const nav=$('.nav'),lights=$$('.sheet.bone,.fcard,.any,.say,.hkd');
   onScroll.push(()=>nav.classList.toggle('on-light',lights.some(el=>{if(el.id==='say'&&!el.classList.contains('lit'))return false;const r=el.getBoundingClientRect();return r.top<=40&&r.bottom>=34;})));})();
 
 /* a soft light follows the pointer across the cards */
